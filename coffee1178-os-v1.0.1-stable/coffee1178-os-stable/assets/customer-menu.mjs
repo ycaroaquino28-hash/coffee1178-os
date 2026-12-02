@@ -240,13 +240,6 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Absolut & Red Bull",
-      "price": 2690,
-      "note": "Vodka Absolut com Red Bull.",
-      "productId": "1a24b80e-fa11-4e8d-a11c-048e953cbde5",
-      "mappingReviewed": true
-    },
-    {
       "name": "Caffè d’Oro",
       "price": 3290,
       "note": "Espresso recém-extraído, Amarula e Licor 43: cremoso, aromático e de sabor intenso.",
