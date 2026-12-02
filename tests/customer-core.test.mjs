@@ -14,9 +14,9 @@ test('payload excludes browser prices, table and session; bounds are enforced',(
  assert.throws(()=>buildItems({}));
 });
 test('SQL product IDs are associated while photos and Caffè price remain approved',()=>{
- const p=menus.house.find(p=>p.name==='Caffè d’Oro');assert.equal(p.price,3290);assert.equal(p.productId,'8b19f66e-a480-4ad3-af32-ebb95e94e696');
- assert.equal(photoFileMap['Gin Tônica'],'./assets/menu/gin-tonica.png');
- assert.equal(photoFileMap['Aperol Spritz'],'aperol.jpg');assert.equal(photoFileMap['Caffè d’Oro'],'caffe-doro.jpg');
+ const p=menus.house.find(p=>p.name==="Caffè d'Oro 43");assert.equal(p.price,3290);assert.equal(p.productId,'8b19f66e-a480-4ad3-af32-ebb95e94e696');
+ assert.equal(photoFileMap["Gin Beefeater & Tônica"],'./assets/menu/gin-tonica.png');
+ assert.equal(photoFileMap['Aperol Spritz'],'aperol.jpg');assert.equal(photoFileMap["Caffè d'Oro 43"],'caffe-doro.jpg');
 });
 test('inactive/absent products, unresolved aliases and changed prices fail closed',()=>{
  const p=menus.cafe.find(p=>p.name==='Croissant Canastra');
@@ -72,13 +72,13 @@ test('expected checkout total is only sent as a consent guard',async()=>{
 
 test('approved commercial products use exact names, prices and UUIDs and can be ordered',()=>{
  const catalog=JSON.parse(fs.readFileSync(new URL('fixtures/products.json',import.meta.url),'utf8'));
- const approved=[['Coca-Cola Original 350 ml',700,'145c5004-b381-4061-a431-2e3185251b1d'],['Coca-Cola Zero 350 ml',700,'bf586ace-5b11-4b38-9002-1cc693f42a1f'],['Suco de Uva em Lata',700,'6f951d49-cab7-4382-ba98-000f345d0645'],['Latte & Cannella',890,'120ca94f-5925-420c-8522-972555a27b4a']];
+ const approved=[['Coca-Cola Original 350 ml',700,'145c5004-b381-4061-a431-2e3185251b1d'],['Coca-Cola Zero 350 ml',700,'bf586ace-5b11-4b38-9002-1cc693f42a1f'],['Suco de Uva em Lata',700,'6f951d49-cab7-4382-ba98-000f345d0645'],["Leite e Canela",890,'120ca94f-5925-420c-8522-972555a27b4a']];
  for(const [name,price,id] of approved){
   const entries=Object.values(menus).flat().filter(p=>p.name===name);assert(entries.length);
   for(const item of entries){assert.equal(item.productId,id);assert.equal(item.price,price);assert.equal(item.mappingReviewed,true);assert.equal(availability(item,catalog,true).ok,true);}
-  const p=catalog.find(p=>p.id===id);assert.equal(p.name,name==='Latte & Cannella'?'Leite e Canela':name);assert.equal(p.price_cents,price);assert.equal(p.active,true);
+  const p=catalog.find(p=>p.id===id);assert.equal(p.name,name);assert.equal(p.price_cents,price);assert.equal(p.active,true);
  }
- assert.equal(photoFileMap['Latte & Cannella'],'latte-cannella.webp');
+ assert.equal(photoFileMap["Leite e Canela"],'latte-cannella.webp');
 });
 test('all confirmed products are available and reconciliation has no price/missing differences',()=>{
  const blocked=[];
@@ -87,32 +87,38 @@ test('all confirmed products are available and reconciliation has no price/missi
  assert.deepEqual(unique.filter(p=>!availability(p,catalog,true).ok).map(p=>p.name).sort(),blocked);
  const rows=JSON.parse(fs.readFileSync(new URL('../docs/product-reconciliation.json',import.meta.url),'utf8'));
  assert.equal(rows.length,41);assert.equal(catalog.length,41);
- assert.equal(rows.filter(r=>r.situation==='igual').length,19);
- assert.equal(rows.filter(r=>r.situation==='nome diferente').length,22);
- for(const item of unique){const r=rows.find(r=>r.product_id===item.productId);assert.equal(r.product_id,item.productId);assert.equal(r.site_price_cents,item.price);assert.equal(r.supabase_price_cents,item.price);}
+ assert.equal(rows.filter(r=>r.situation==='igual').length,41);
+ assert.equal(rows.filter(r=>r.situation==='nome diferente').length,0);
+ for(const item of unique){const r=rows.find(r=>r.product_id===item.productId);assert.equal(r.product_id,item.productId);assert.equal(item.name,r.supabase);assert.equal(r.site,item.name);assert.equal(r.site_price_cents,item.price);assert.equal(r.supabase_price_cents,item.price);}
 });
 
 test('tortinha is available with the active staging UUID and unchanged price',()=>{
  const catalog=JSON.parse(fs.readFileSync(new URL('fixtures/products.json',import.meta.url),'utf8'));
- const item=menus.cafe.find(p=>p.name==='Tortinha de Frango com Requeijão');
+ const item=menus.cafe.find(p=>p.name==="Tortinha de Frango");
  assert.equal(item.productId,'8abb0c24-242d-4e95-96a1-d79f0c1ccde2');assert.equal(item.price,790);assert.equal(item.mappingReviewed,true);assert.equal(availability(item,catalog,true).ok,true);
 });
 
-test('approved bread fillings and nonalcoholic apple drink remain distinct from Misto and gin',()=>{
+test('approved bread fillings and renamed nonalcoholic drink remain distinct from Misto and gin',()=>{
  const catalog=JSON.parse(fs.readFileSync(new URL('fixtures/products.json',import.meta.url),'utf8'));
  const bread=menus.cafe.find(p=>p.productId==='74aba9dc-3324-4fcb-90a9-8bfc933e145b');
  const cream=menus.cafe.find(p=>p.productId==='9e0d939a-eb61-4b83-a29a-93bc0a1b8656');
  const misto=menus.cafe.find(p=>p.productId==='da53e562-0d92-43e1-861d-cd741ed21b78');
  const apple=menus.house.find(p=>p.productId==='49a1f1d3-6944-4286-a2e4-97cffc2dc7a2');
  const gin=menus.house.find(p=>p.productId==='e56b12e0-23b8-46b5-9533-cb2fae3ede78');
- assert.equal(bread.price,990);assert.match(bread.name,/Queijo Canastra e Presunto/);assert.equal(misto.price,2190);assert.notEqual(bread.productId,misto.productId);
- assert.equal(cream.price,790);assert.equal(apple.price,1490);assert.match(apple.note,/gaseificado.*maçã verde.*especiarias.*sem álcool/);assert.equal(gin.price,2490);assert.notEqual(apple.productId,gin.productId);
+ assert.equal(bread.price,990);assert.match(bread.name,/Queijo Canastra & Presunto/);assert.equal(misto.price,1890);assert.notEqual(bread.productId,misto.productId);
+ assert.equal(cream.price,790);assert.equal(apple.price,1490);assert.match(apple.note,/Drink sem álcool/);assert.equal(gin.price,2490);assert.notEqual(apple.productId,gin.productId);
  for(const p of [bread,cream,apple])assert.equal(availability(p,catalog,true).ok,true);
  assert.equal(photoFileMap[bread.name],'image-8-.jpg');assert.equal(photoFileMap[cream.name],'image-7-.jpg');
 });
 
-test('carrot cake is released as Calda with its original image, UUID and price',()=>{
+test('carrot cake follows the current Ganache name with its original image, UUID and price',()=>{
  const catalog=JSON.parse(fs.readFileSync(new URL('fixtures/products.json',import.meta.url),'utf8'));
  const p=menus.cafe.find(p=>p.productId==='98e0913e-3ce3-4c63-a9b1-10c3c3a70d49');
- assert.equal(p.name,'Bolo de Cenoura com Calda');assert.equal(p.price,990);assert.equal(p.mappingReviewed,true);assert.equal(availability(p,catalog,true).ok,true);assert.equal(photoFileMap[p.name],'image-20261103-145520-.jpg');
+ assert.equal(p.name,"Bolo de Cenoura com Ganache");assert.equal(p.price,990);assert.equal(p.mappingReviewed,true);assert.equal(availability(p,catalog,true).ok,true);assert.equal(photoFileMap[p.name],'image-20261103-145520-.jpg');
+});
+
+test('Jamerson uses the existing UUID and official price without the previous vodka photo',()=>{
+ const p=menus.house.find(p=>p.productId==='1a24b80e-fa11-4e8d-a11c-048e953cbde5');
+ assert.equal(p.name,'Jamerson Pêssego & Lime');assert.equal(p.price,2990);assert.equal(photoFileMap[p.name],undefined);assert.match(p.note,/Whisky/);
+ const drink=menus.house.find(p=>p.productId==='49a1f1d3-6944-4286-a2e4-97cffc2dc7a2');assert.equal(drink.name,'Moranguete Tropical');assert.equal(photoFileMap[drink.name],undefined);assert(!drink.note.includes('maçã'));
 });

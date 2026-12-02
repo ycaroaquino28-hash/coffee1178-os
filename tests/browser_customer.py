@@ -56,10 +56,10 @@ with sync_playwright() as p:
  assert '?t=' not in page.url
  assert page.locator('h2#title').inner_text()=='Cafeteria 1178'
  # Approved products are enabled in the live UI; unresolved associations stay disabled.
- for name in ['Coca-Cola Original 350 ml','Coca-Cola Zero 350 ml','Suco de Uva em Lata','Leite e Canela','Tortinha de Frango com Requeijão','Pão Francês na Chapa com Requeijão','Pão Francês na Chapa com Queijo Canastra e Presunto']:
+ for name in ['Coca-Cola Original 350 ml','Coca-Cola Zero 350 ml','Suco de Uva em Lata','Leite e Canela',"Tortinha de Frango","Pão Francês na Chapa com requeijão","Pão francês com Queijo Canastra & Presunto"]:
   product=page.locator('article.product').filter(has=page.get_by_role('heading',name=name,exact=True))
   assert product.get_by_role('button',name='Adicionar +').is_enabled(),name
- for name in ['Bolo de Cenoura com Calda']:
+ for name in ["Bolo de Cenoura com Ganache"]:
   product=page.locator('article.product').filter(has=page.get_by_role('heading',name=name,exact=True))
   assert product.get_by_role('button',name='Adicionar +').is_enabled(),name
  page.get_by_role('button',name='Coffee & House',exact=True).click()
@@ -67,23 +67,23 @@ with sync_playwright() as p:
  for name in ['Coca-Cola Original 350 ml','Coca-Cola Zero 350 ml','Suco de Uva em Lata']:
   product=page.locator('article.product').filter(has=page.get_by_role('heading',name=name,exact=True))
   assert product.get_by_role('button',name='Adicionar +').is_enabled(),name
- blocked=page.locator('article.product').filter(has=page.get_by_role('heading',name='Drink de Maçã Verde sem Álcool',exact=True))
+ blocked=page.locator('article.product').filter(has=page.get_by_role('heading',name="Moranguete Tropical",exact=True))
  assert blocked.get_by_role('button',name='Adicionar +').is_enabled()
- assert 'gaseificado de maçã verde com especiarias, sem álcool' in blocked.inner_text()
+ assert 'Drink sem álcool.' in blocked.inner_text()
 
- doro=page.locator('article.product').filter(has=page.get_by_role('heading',name='Caffè d’Oro',exact=True))
+ doro=page.locator('article.product').filter(has=page.get_by_role('heading',name="Caffè d'Oro 43",exact=True))
  assert '32,90' in doro.inner_text();assert doro.locator('img').count()==1
- gin=page.locator('article.product').filter(has=page.get_by_role('heading',name='Gin Tônica',exact=True))
+ gin=page.locator('article.product').filter(has=page.get_by_role('heading',name="Gin Beefeater & Tônica",exact=True))
  assert gin.locator('img').get_attribute('src')=='./assets/menu/gin-tonica.png'
  gin.locator('img').scroll_into_view_if_needed()
- page.wait_for_function("[...document.querySelectorAll('img')].filter(i=>i.alt==='Gin Tônica').every(i=>i.complete&&i.naturalWidth>0)")
+ page.wait_for_function("[...document.querySelectorAll('img')].filter(i=>i.alt==='Gin Beefeater & Tônica').every(i=>i.complete&&i.naturalWidth>0)")
  page.eval_on_selector_all('img', '(imgs)=>Promise.all(imgs.map(img=>{img.loading="eager";return img.decode()}))')
  page.screenshot(path='/tmp/coffee-customer-house-mobile.png',full_page=True)
  page.get_by_role('button',name='Cafeteria 1178',exact=True).click()
- tortinha=page.locator('article.product').filter(has=page.get_by_role('heading',name='Tortinha de Frango com Requeijão',exact=True))
+ tortinha=page.locator('article.product').filter(has=page.get_by_role('heading',name="Tortinha de Frango",exact=True))
  tortinha.get_by_role('button',name='Adicionar +').click()
  page.locator('#cartBtn').click()
- assert 'Tortinha de Frango com Requeijão' in page.locator('#cartItems').inner_text()
+ assert "Tortinha de Frango" in page.locator('#cartItems').inner_text()
  assert '7,90' in page.locator('#cartTotal').inner_text()
  page.locator('[data-minus]').click()
  page.locator('#closeCart').click()

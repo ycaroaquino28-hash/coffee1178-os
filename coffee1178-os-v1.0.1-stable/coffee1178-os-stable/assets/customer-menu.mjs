@@ -1,4 +1,4 @@
-// Catálogo visual e correspondências confirmados pelo proprietário em 2026-11-06.
+// Nomes e preços sincronizados com o catálogo de produção em 2026-12-02.
 export const menus = {
   "cafe": [
     {
@@ -16,15 +16,15 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Café Espresso",
-      "price": 1090,
+      "name": "Espresso",
+      "price": 1290,
       "note": "Café espresso servido em dose individual.",
       "productId": "54457f0f-63f0-4981-b759-812ec1cf5274",
       "mappingReviewed": true
     },
     {
-      "name": "Latte Art",
-      "price": 1290,
+      "name": "Latte Art 1178",
+      "price": 1390,
       "note": "Espresso com leite vaporizado e finalização em latte art.",
       "productId": "8338f8da-e433-40d0-bd51-f2fc4ba002db",
       "mappingReviewed": true
@@ -44,14 +44,14 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Chocolate Quente",
+      "name": "Chocolate Quente Artesanal",
       "price": 1290,
       "note": "Bebida quente à base de chocolate.",
       "productId": "625c931d-31c9-40ee-a05f-c0d97b9456bc",
       "mappingReviewed": true
     },
     {
-      "name": "Latte & Cannella",
+      "name": "Leite e Canela",
       "price": 890,
       "note": "Leite com canela e açúcar · 300 ml.",
       "productId": "120ca94f-5925-420c-8522-972555a27b4a",
@@ -65,8 +65,8 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Croissant com Nutella",
-      "price": 2290,
+      "name": "Croissant Nutella",
+      "price": 1990,
       "note": "Croissant amanteigado com recheio generoso de Nutella, cremoso e intenso.",
       "productId": "7e97283d-fc7f-4675-956b-02665d540da4",
       "mappingReviewed": true
@@ -79,14 +79,14 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Pão de Queijo",
-      "price": 450,
+      "name": "Pão de Queijo 90 g",
+      "price": 400,
       "note": "Pão de queijo 90 g, assado e servido quente.",
       "productId": "7f891078-afbb-4baa-905b-dfc925e15e0c",
       "mappingReviewed": true
     },
     {
-      "name": "Tortinha de Frango com Requeijão",
+      "name": "Tortinha de Frango",
       "price": 790,
       "note": "Tortinha salgada de frango com requeijão.",
       "productId": "8abb0c24-242d-4e95-96a1-d79f0c1ccde2",
@@ -100,22 +100,22 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Pão Francês na Chapa com Requeijão",
+      "name": "Pão Francês na Chapa com requeijão",
       "price": 790,
       "note": "Pão francês na chapa com requeijão.",
       "productId": "9e0d939a-eb61-4b83-a29a-93bc0a1b8656",
       "mappingReviewed": true
     },
     {
-      "name": "Pão Francês na Chapa com Queijo Canastra e Presunto",
+      "name": "Pão francês com Queijo Canastra & Presunto",
       "price": 990,
       "note": "Pão francês na chapa com queijo Canastra e presunto.",
       "productId": "74aba9dc-3324-4fcb-90a9-8bfc933e145b",
       "mappingReviewed": true
     },
     {
-      "name": "Misto Canastra",
-      "price": 2190,
+      "name": "Misto Canastra 1178",
+      "price": 1890,
       "note": "Pão rústico com queijo Canastra e presunto selecionado.",
       "productId": "da53e562-0d92-43e1-861d-cd741ed21b78",
       "mappingReviewed": true
@@ -128,14 +128,14 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Brownie de Castanhas",
+      "name": "Brownie de Castanha",
       "price": 1290,
       "note": "Brownie de castanha com a opção com ou sem Nutella. Nutella adicionada apenas no consumo local; não embalamos para viagem.",
       "productId": "13597198-e5f9-46c5-aec3-04a71c910f84",
       "mappingReviewed": true
     },
     {
-      "name": "Pão de Mel com Doce de Leite",
+      "name": "Mini Pão de Mel de Doce de Leite",
       "price": 990,
       "note": "Pão de mel individual com doce de leite.",
       "photo": null,
@@ -144,7 +144,7 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Pão de Mel com Café",
+      "name": "Mini Pão de Mel de Café",
       "price": 990,
       "note": "Pão de mel individual com café.",
       "photo": null,
@@ -153,14 +153,14 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Bolo de Cenoura com Calda",
+      "name": "Bolo de Cenoura com Ganache",
       "price": 990,
-      "note": "Fatia de bolo de cenoura com calda.",
+      "note": "Fatia de bolo de cenoura com ganache.",
       "productId": "98e0913e-3ce3-4c63-a9b1-10c3c3a70d49",
       "mappingReviewed": true
     },
     {
-      "name": "Bolo de Laranja",
+      "name": "Bolo de Laranja Artesanal",
       "price": 790,
       "note": "Fatia de bolo de laranja.",
       "productId": "e0213e28-2f63-4b77-bd84-8917c4780a5d",
@@ -174,14 +174,14 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Água sem Gás 500 ml",
+      "name": "Água Mineral sem gás 500 ml",
       "price": 350,
       "note": "Água mineral sem gás · 500 ml.",
       "productId": "7f50294c-65d9-428b-9be0-4f25f3a07ff7",
       "mappingReviewed": true
     },
     {
-      "name": "Água com Gás 500 ml",
+      "name": "Água com gás 500 ml",
       "price": 450,
       "note": "Água mineral com gás · 500 ml.",
       "productId": "9d49763c-b353-426e-9643-13c6e30dbec3",
@@ -218,35 +218,37 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Absolut & Red Bull",
-      "price": 2690,
-      "note": "Vodka Absolut com Red Bull.",
+      "name": "Jamerson Pêssego & Lime",
+      "price": 2990,
+      "note": "Whisky com pêssego e lime.",
       "productId": "1a24b80e-fa11-4e8d-a11c-048e953cbde5",
-      "mappingReviewed": true
+      "mappingReviewed": true,
+      "photo": null,
+      "photoStatus": "Foto em atualização"
     },
     {
-      "name": "Caffè d’Oro",
+      "name": "Caffè d'Oro 43",
       "price": 3290,
       "note": "Espresso recém-extraído, Amarula e Licor 43: cremoso, aromático e de sabor intenso.",
       "productId": "8b19f66e-a480-4ad3-af32-ebb95e94e696",
       "mappingReviewed": true
     },
     {
-      "name": "Firenze Gin",
+      "name": "Gin Beefeater & Limão",
       "price": 2490,
       "note": "Preparado com Beefeater London Dry Gin, de perfil clássico e marcante.",
       "productId": "e56b12e0-23b8-46b5-9533-cb2fae3ede78",
       "mappingReviewed": true
     },
     {
-      "name": "Gin Tônica",
+      "name": "Gin Beefeater & Tônica",
       "price": 2390,
       "note": "Beefeater London Dry Gin com água tônica, leve, aromático e refrescante.",
       "productId": "44aad30e-1f6a-4b45-b425-901ae7da1caf",
       "mappingReviewed": true
     },
     {
-      "name": "Tropical Gin",
+      "name": "Gin Beefeater tropical",
       "price": 2490,
       "note": "Beefeater London Dry Gin em uma combinação tropical, refrescante e aromática.",
       "photo": null,
@@ -255,8 +257,8 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Maracujá Spritz (sem álcool)",
-      "price": 1090,
+      "name": "Maracujá Tropical",
+      "price": 1390,
       "note": "Drink sem álcool com maracujá.",
       "photo": null,
       "photoStatus": "Foto em conferência",
@@ -264,31 +266,31 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Limone di Sicilia (sem álcool)",
+      "name": "Limão Tropical",
       "price": 1390,
       "note": "Drink sem álcool com limão siciliano.",
       "productId": "b0d1ba24-9688-4d18-9b39-263e55a2367c",
       "mappingReviewed": true
     },
     {
-      "name": "Drink de Maçã Verde sem Álcool",
+      "name": "Moranguete Tropical",
       "price": 1490,
-      "note": "Drink gaseificado de maçã verde com especiarias, sem álcool.",
+      "note": "Drink sem álcool.",
       "photo": null,
-      "photoStatus": "Foto correta pendente",
+      "photoStatus": "Foto em atualização",
       "productId": "49a1f1d3-6944-4286-a2e4-97cffc2dc7a2",
       "mappingReviewed": true
     },
     {
-      "name": "Tábua 1178 — Grande",
-      "price": 5990,
+      "name": "Tábua 1178 — Para Compartilhar",
+      "price": 4590,
       "note": "Doritos, queijo meia cura, salaminho italiano, azeitona, pão de alho, onion rings (anéis de cebola) e molho agridoce.",
       "productId": "a1606d63-1b55-47da-915b-e1554bcfc80f",
       "mappingReviewed": true
     },
     {
-      "name": "Tábua 1178 — Pequena",
-      "price": 3990,
+      "name": "Tábua 1178 — Individual",
+      "price": 2590,
       "note": "Doritos, queijo meia cura, salaminho italiano, azeitona, pão de alho, onion rings (anéis de cebola) e molho agridoce.",
       "photo": null,
       "photoStatus": "Foto correta pendente",
@@ -303,14 +305,14 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Água sem Gás 500 ml",
+      "name": "Água Mineral sem gás 500 ml",
       "price": 350,
       "note": "Água mineral sem gás · 500 ml.",
       "productId": "7f50294c-65d9-428b-9be0-4f25f3a07ff7",
       "mappingReviewed": true
     },
     {
-      "name": "Água com Gás 500 ml",
+      "name": "Água com gás 500 ml",
       "price": 450,
       "note": "Água mineral com gás · 500 ml.",
       "productId": "9d49763c-b353-426e-9643-13c6e30dbec3",
@@ -342,38 +344,36 @@ export const menus = {
 export const photoFileMap = {
   "Café Tradicional": "image-6-.jpg",
   "Café Especial 1178": "image-20261103-143703-.jpg",
-  "Café Espresso": "image-20261103-144331-.jpg",
-  "Latte Art": "img_20261011_111901_707.jpg",
+  "Espresso": "image-20261103-144331-.jpg",
+  "Latte Art 1178": "img_20261011_111901_707.jpg",
   "Cappuccino Tradicional": "cappuccino-tradicional.webp",
   "Cappuccino com Nutella": "img_20260920_153126_589.jpg",
-  "Chocolate Quente": "image-20261103-145327-.jpg",
+  "Chocolate Quente Artesanal": "image-20261103-145327-.jpg",
+  "Leite e Canela": "latte-cannella.webp",
   "Croissant Canastra": "img-20261015-wa0020.jpg",
-  "Croissant com Nutella": "croissant-nutella-correto.webp",
+  "Croissant Nutella": "croissant-nutella-correto.webp",
   "Croissant com Nutella e Morango": "./assets/menu/croissant-nutella-morango.jpg",
-  "Pão de Queijo": "image-10-.jpg",
-  "Tortinha de Frango com Requeijão": "image-20261103-143315-.jpg",
+  "Pão de Queijo 90 g": "image-10-.jpg",
+  "Tortinha de Frango": "image-20261103-143315-.jpg",
   "Pão de Batata com Requeijão": "image-20261103-143504-.jpg",
-  "Misto Canastra": "misto-canastra.jpg",
+  "Pão Francês na Chapa com requeijão": "image-7-.jpg",
+  "Pão francês com Queijo Canastra & Presunto": "image-8-.jpg",
+  "Misto Canastra 1178": "misto-canastra.jpg",
   "Brownie Meio Amargo": "image-9-.jpg",
-  "Brownie de Castanhas": "img_20261030_080045_749.jpg",
-  "Pão de Mel com Doce de Leite": "image-5-.jpg",
-  "Pão de Mel com Café": "image-5-.jpg",
-  "Bolo de Cenoura com Calda": "image-20261103-145520-.jpg",
-  "Bolo de Laranja": "image-20261103-145643-.jpg",
+  "Brownie de Castanha": "img_20261030_080045_749.jpg",
+  "Mini Pão de Mel de Doce de Leite": "image-5-.jpg",
+  "Mini Pão de Mel de Café": "image-5-.jpg",
+  "Bolo de Cenoura com Ganache": "image-20261103-145520-.jpg",
+  "Bolo de Laranja Artesanal": "image-20261103-145643-.jpg",
   "Bolo de Chocolate Artesanal": "image-20261103-145752-.jpg",
   "Aperol Spritz": "aperol.jpg",
-  "Absolut & Red Bull": "absolut.jpg",
-  "Caffè d’Oro": "caffe-doro.jpg",
-  "Firenze Gin": "firenze.jpg",
-  "Gin Tônica": "./assets/menu/gin-tonica.png",
-  "Tropical Gin": "tropical.jpg",
-  "Maracujá Spritz (sem álcool)": "tabua-p.jpg",
-  "Limone di Sicilia (sem álcool)": "limone-sicilia.webp",
-  "Drink de Maçã Verde sem Álcool": "firenze.jpg",
-  "Tábua 1178 — Grande": "tabua-g.jpg",
-  "Tábua 1178 — Pequena": "verde.jpg",
-  "Batatas Crocantes 1178": "batatas.jpg",
-  "Latte & Cannella": "latte-cannella.webp",
-  "Pão Francês na Chapa com Requeijão": "image-7-.jpg",
-  "Pão Francês na Chapa com Queijo Canastra e Presunto": "image-8-.jpg"
+  "Caffè d'Oro 43": "caffe-doro.jpg",
+  "Gin Beefeater & Limão": "firenze.jpg",
+  "Gin Beefeater & Tônica": "./assets/menu/gin-tonica.png",
+  "Gin Beefeater tropical": "tropical.jpg",
+  "Maracujá Tropical": "tabua-p.jpg",
+  "Limão Tropical": "limone-sicilia.webp",
+  "Tábua 1178 — Para Compartilhar": "tabua-g.jpg",
+  "Tábua 1178 — Individual": "verde.jpg",
+  "Batatas Crocantes 1178": "batatas.jpg"
 };

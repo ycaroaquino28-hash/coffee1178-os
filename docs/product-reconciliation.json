@@ -18,21 +18,21 @@
     "review": "mapeado"
   },
   {
-    "site": "Café Espresso",
-    "site_price_cents": 1090,
+    "site": "Espresso",
+    "site_price_cents": 1290,
     "supabase": "Espresso",
-    "supabase_price_cents": 1090,
+    "supabase_price_cents": 1290,
     "product_id": "54457f0f-63f0-4981-b759-812ec1cf5274",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Latte Art",
-    "site_price_cents": 1290,
+    "site": "Latte Art 1178",
+    "site_price_cents": 1390,
     "supabase": "Latte Art 1178",
-    "supabase_price_cents": 1290,
+    "supabase_price_cents": 1390,
     "product_id": "8338f8da-e433-40d0-bd51-f2fc4ba002db",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
@@ -54,12 +54,12 @@
     "review": "mapeado"
   },
   {
-    "site": "Chocolate Quente",
+    "site": "Chocolate Quente Artesanal",
     "site_price_cents": 1290,
     "supabase": "Chocolate Quente Artesanal",
     "supabase_price_cents": 1290,
     "product_id": "625c931d-31c9-40ee-a05f-c0d97b9456bc",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
@@ -81,30 +81,39 @@
     "review": "mapeado"
   },
   {
-    "site": "Croissant com Nutella",
-    "site_price_cents": 2290,
+    "site": "Croissant Nutella",
+    "site_price_cents": 1990,
     "supabase": "Croissant Nutella",
-    "supabase_price_cents": 2290,
+    "supabase_price_cents": 1990,
     "product_id": "7e97283d-fc7f-4675-956b-02665d540da4",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Pão de Queijo",
-    "site_price_cents": 450,
+    "site": "Croissant com Nutella e Morango",
+    "site_price_cents": 2490,
+    "supabase": "Croissant com Nutella e Morango",
+    "supabase_price_cents": 2490,
+    "product_id": "355c51fc-ae57-4390-b9b0-94e50d36ba31",
+    "situation": "igual",
+    "review": "mapeado"
+  },
+  {
+    "site": "Pão de Queijo 90 g",
+    "site_price_cents": 400,
     "supabase": "Pão de Queijo 90 g",
-    "supabase_price_cents": 450,
+    "supabase_price_cents": 400,
     "product_id": "7f891078-afbb-4baa-905b-dfc925e15e0c",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Tortinha de Frango com Requeijão",
+    "site": "Tortinha de Frango",
     "site_price_cents": 790,
     "supabase": "Tortinha de Frango",
     "supabase_price_cents": 790,
     "product_id": "8abb0c24-242d-4e95-96a1-d79f0c1ccde2",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
@@ -117,30 +126,30 @@
     "review": "mapeado"
   },
   {
-    "site": "Pão Francês na Chapa com Requeijão",
+    "site": "Pão Francês na Chapa com requeijão",
     "site_price_cents": 790,
-    "supabase": "Pão Francês na Chapa",
+    "supabase": "Pão Francês na Chapa com requeijão",
     "supabase_price_cents": 790,
     "product_id": "9e0d939a-eb61-4b83-a29a-93bc0a1b8656",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Pão Francês na Chapa com Queijo Canastra e Presunto",
+    "site": "Pão francês com Queijo Canastra & Presunto",
     "site_price_cents": 990,
-    "supabase": "Pão na Chapa com Queijo Canastra",
+    "supabase": "Pão francês com Queijo Canastra & Presunto",
     "supabase_price_cents": 990,
     "product_id": "74aba9dc-3324-4fcb-90a9-8bfc933e145b",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Misto Canastra",
-    "site_price_cents": 2190,
+    "site": "Misto Canastra 1178",
+    "site_price_cents": 1890,
     "supabase": "Misto Canastra 1178",
-    "supabase_price_cents": 2190,
+    "supabase_price_cents": 1890,
     "product_id": "da53e562-0d92-43e1-861d-cd741ed21b78",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
@@ -153,48 +162,48 @@
     "review": "mapeado"
   },
   {
-    "site": "Brownie de Castanhas",
+    "site": "Brownie de Castanha",
     "site_price_cents": 1290,
     "supabase": "Brownie de Castanha",
     "supabase_price_cents": 1290,
     "product_id": "13597198-e5f9-46c5-aec3-04a71c910f84",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Pão de Mel com Doce de Leite",
+    "site": "Mini Pão de Mel de Doce de Leite",
     "site_price_cents": 990,
     "supabase": "Mini Pão de Mel de Doce de Leite",
     "supabase_price_cents": 990,
     "product_id": "560729aa-9072-4fbc-b306-f3e53e24fd48",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Pão de Mel com Café",
+    "site": "Mini Pão de Mel de Café",
     "site_price_cents": 990,
     "supabase": "Mini Pão de Mel de Café",
     "supabase_price_cents": 990,
     "product_id": "c406974b-65ab-4289-9a47-1e0ac2d06832",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Bolo de Cenoura com Calda",
+    "site": "Bolo de Cenoura com Ganache",
     "site_price_cents": 990,
     "supabase": "Bolo de Cenoura com Ganache",
     "supabase_price_cents": 990,
     "product_id": "98e0913e-3ce3-4c63-a9b1-10c3c3a70d49",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Bolo de Laranja",
+    "site": "Bolo de Laranja Artesanal",
     "site_price_cents": 790,
     "supabase": "Bolo de Laranja Artesanal",
     "supabase_price_cents": 790,
     "product_id": "e0213e28-2f63-4b77-bd84-8917c4780a5d",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
@@ -207,21 +216,21 @@
     "review": "mapeado"
   },
   {
-    "site": "Água sem Gás 500 ml",
+    "site": "Água Mineral sem gás 500 ml",
     "site_price_cents": 350,
     "supabase": "Água Mineral sem gás 500 ml",
     "supabase_price_cents": 350,
     "product_id": "7f50294c-65d9-428b-9be0-4f25f3a07ff7",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Água com Gás 500 ml",
+    "site": "Água com gás 500 ml",
     "site_price_cents": 450,
     "supabase": "Água com gás 500 ml",
     "supabase_price_cents": 450,
     "product_id": "9d49763c-b353-426e-9643-13c6e30dbec3",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
@@ -261,93 +270,93 @@
     "review": "mapeado"
   },
   {
-    "site": "Absolut & Red Bull",
-    "site_price_cents": 2690,
-    "supabase": "Absolut & Red Bull",
-    "supabase_price_cents": 2690,
+    "site": "Jamerson Pêssego & Lime",
+    "site_price_cents": 2990,
+    "supabase": "Jamerson Pêssego & Lime",
+    "supabase_price_cents": 2990,
     "product_id": "1a24b80e-fa11-4e8d-a11c-048e953cbde5",
     "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Caffè d’Oro",
+    "site": "Caffè d'Oro 43",
     "site_price_cents": 3290,
     "supabase": "Caffè d'Oro 43",
     "supabase_price_cents": 3290,
     "product_id": "8b19f66e-a480-4ad3-af32-ebb95e94e696",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Firenze Gin",
+    "site": "Gin Beefeater & Limão",
     "site_price_cents": 2490,
-    "supabase": "Firenze Gin",
+    "supabase": "Gin Beefeater & Limão",
     "supabase_price_cents": 2490,
     "product_id": "e56b12e0-23b8-46b5-9533-cb2fae3ede78",
     "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Gin Tônica",
+    "site": "Gin Beefeater & Tônica",
     "site_price_cents": 2390,
-    "supabase": "Gin Tônica",
+    "supabase": "Gin Beefeater & Tônica",
     "supabase_price_cents": 2390,
     "product_id": "44aad30e-1f6a-4b45-b425-901ae7da1caf",
     "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Tropical Gin",
+    "site": "Gin Beefeater tropical",
     "site_price_cents": 2490,
-    "supabase": "Tropical Gin",
+    "supabase": "Gin Beefeater tropical",
     "supabase_price_cents": 2490,
     "product_id": "40e7d6d1-b5b3-46e8-9153-e87be940642c",
     "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Maracujá Spritz (sem álcool)",
-    "site_price_cents": 1090,
-    "supabase": "Maracujá Spritz",
-    "supabase_price_cents": 1090,
+    "site": "Maracujá Tropical",
+    "site_price_cents": 1390,
+    "supabase": "Maracujá Tropical",
+    "supabase_price_cents": 1390,
     "product_id": "b811a7d6-25ee-4a2b-a50f-4cf2bacfbacf",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Limone di Sicilia (sem álcool)",
+    "site": "Limão Tropical",
     "site_price_cents": 1390,
-    "supabase": "Limone di Sicília",
+    "supabase": "Limão Tropical",
     "supabase_price_cents": 1390,
     "product_id": "b0d1ba24-9688-4d18-9b39-263e55a2367c",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Drink de Maçã Verde sem Álcool",
+    "site": "Moranguete Tropical",
     "site_price_cents": 1490,
-    "supabase": "Verde Firenze",
+    "supabase": "Moranguete Tropical",
     "supabase_price_cents": 1490,
     "product_id": "49a1f1d3-6944-4286-a2e4-97cffc2dc7a2",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Tábua 1178 — Grande",
-    "site_price_cents": 5990,
+    "site": "Tábua 1178 — Para Compartilhar",
+    "site_price_cents": 4590,
     "supabase": "Tábua 1178 — Para Compartilhar",
-    "supabase_price_cents": 5990,
+    "supabase_price_cents": 4590,
     "product_id": "a1606d63-1b55-47da-915b-e1554bcfc80f",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
-    "site": "Tábua 1178 — Pequena",
-    "site_price_cents": 3990,
+    "site": "Tábua 1178 — Individual",
+    "site_price_cents": 2590,
     "supabase": "Tábua 1178 — Individual",
-    "supabase_price_cents": 3990,
+    "supabase_price_cents": 2590,
     "product_id": "953a9be2-83fd-49cd-92f9-d32d18a70446",
-    "situation": "nome diferente",
+    "situation": "igual",
     "review": "mapeado"
   },
   {
@@ -358,14 +367,5 @@
     "product_id": "b78a24f3-44c5-4ba0-a7b5-c000e8dceffc",
     "situation": "igual",
     "review": "mapeado"
-  },
-{
-  "site": "Croissant com Nutella e Morango",
-  "site_price_cents": 2490,
-  "supabase": "Croissant com Nutella e Morango",
-  "supabase_price_cents": 2490,
-  "product_id": "355c51fc-ae57-4390-b9b0-94e50d36ba31",
-  "situation": "igual",
-  "review": "mapeado"
-}
+  }
 ]
