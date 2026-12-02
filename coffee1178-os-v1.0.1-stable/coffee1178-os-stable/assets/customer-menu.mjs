@@ -9,6 +9,14 @@ export const menus = {
       "mappingReviewed": true
     },
     {
+      "name": "Chá — erva-cidreira ou erva-doce",
+      "price": 590,
+      "note": "Sabores: erva-cidreira ou erva-doce.",
+      "reservePhoto": true,
+      "productId": null,
+      "mappingReviewed": false
+    },
+    {
       "name": "Café Especial 1178",
       "price": 990,
       "note": "Café especial preparado na hora.",
@@ -56,14 +64,6 @@ export const menus = {
       "note": "Leite com canela e açúcar · 300 ml.",
       "productId": "120ca94f-5925-420c-8522-972555a27b4a",
       "mappingReviewed": true
-    },
-    {
-      "name": "Chá — erva-cidreira ou erva-doce",
-      "price": 590,
-      "note": "Sabores: erva-cidreira ou erva-doce.",
-      "category": "Chás",
-      "productId": null,
-      "mappingReviewed": false
     },
     {
       "name": "Croissant Canastra",
