@@ -1,5 +1,5 @@
 import {isOrderingEntry} from './customer-entry.mjs?v=public-menu-20261106-01';
-import {menus,photoFileMap} from './customer-menu.mjs?v=gin-rickey-20261202-02';
+import {menus,photoFileMap} from './customer-menu.mjs?v=morango-20261202-01';
 import {availability,buildItems,OrderSender,money,escapeHtml as esc,statusLabel,MAX_UNITS,MAX_LINES,MAX_QUANTITY,MAX_NOTE} from './customer-core.mjs?v=tracking-20261106-01';
 import {renderOrderTracking,mergeAcknowledgedOrders,POLL_INTERVAL_MS} from './customer-tracking.mjs?v=tracking-20261106-01';
 const $=id=>document.getElementById(id);
@@ -21,7 +21,7 @@ function render(){
  document.querySelector('.tag').textContent=active==='house'?'ENTRE O CAFÉ E A NOITE':'UMA NOVA FORMA DE VIVER O CAFÉ';
  ui.products.innerHTML=menus[active].map((p,i)=>{
   const file=photoFileMap[p.name],src=file?((file.startsWith('./')||file.startsWith('data:image/webp;base64,'))?file:window.COFFEE_PHOTOS?.[file]):null;
-  const full=['Gin Rickey','Whisky Jameson, Pêssego & Limão','Caffè d’Oro','Aperol Spritz','Gin Tônica'].includes(p.name);
+  const full=['Morango Tropical','Gin Beefeater & Morango','Gin Rickey','Whisky Jameson, Pêssego & Limão','Caffè d’Oro','Aperol Spritz','Gin Tônica'].includes(p.name);
   const available=availability(p,catalog,connected);
   const media=src?`<div class="product-media${full?' drink-full':''}"><img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>`:p.reservePhoto?'<div class="product-media" aria-hidden="true"></div>':'';
   return `<article class="product">${media}<h3>${esc(p.name)}</h3>${p.note?`<p>${esc(p.note)}</p>`:''}${p.photoStatus&&!src?`<div class="photo-note">${esc(p.photoStatus)}</div>`:''}<div class="bottom"><span class="price">${money(p.price)}</span>${orderingMode?`<button class="add" data-add="${i}" ${!available.ok||sender?.pending?'disabled':''}>Adicionar +</button>`:''}</div>${!orderingMode||available.ok?'':`<span class="unavailable">${esc(available.reason)}</span>`}</article>`;
