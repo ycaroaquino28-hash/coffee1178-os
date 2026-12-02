@@ -86,8 +86,8 @@ test('all confirmed products are available and reconciliation has no price/missi
  const unique=[...new Map(Object.values(menus).flat().map(p=>[p.name,p])).values()];
  assert.deepEqual(unique.filter(p=>!availability(p,catalog,true).ok).map(p=>p.name).sort(),blocked);
  const rows=JSON.parse(fs.readFileSync(new URL('../docs/product-reconciliation.json',import.meta.url),'utf8'));
- assert.equal(rows.length,41);assert.equal(catalog.length,41);
- assert.equal(rows.filter(r=>r.situation==='igual').length,41);
+ assert.equal(rows.length,42);assert.equal(catalog.length,42);
+ assert.equal(rows.filter(r=>r.situation==='igual').length,42);
  assert.equal(rows.filter(r=>r.situation==='nome diferente').length,0);
  for(const item of unique){const r=rows.find(r=>r.product_id===item.productId);assert.equal(r.product_id,item.productId);assert.equal(item.name,r.supabase);assert.equal(r.site,item.name);assert.equal(r.site_price_cents,item.price);assert.equal(r.supabase_price_cents,item.price);}
 });
@@ -121,4 +121,9 @@ test('Jamerson uses the existing UUID and official price without the previous vo
  const p=menus.house.find(p=>p.productId==='1a24b80e-fa11-4e8d-a11c-048e953cbde5');
  assert.equal(p.name,'Jamerson Pêssego & Lime');assert.equal(p.price,2990);assert.equal(photoFileMap[p.name],'./assets/menu/jamerson-pessego-lime.png');assert.match(p.note,/Whisky/);
  const drink=menus.house.find(p=>p.productId==='49a1f1d3-6944-4286-a2e4-97cffc2dc7a2');assert.equal(drink.name,'Moranguete Tropical');assert.equal(photoFileMap[drink.name],undefined);assert(!drink.note.includes('maçã'));
+});
+
+test('Tial Kids is available in both sections at 450 cents without photo',()=>{
+ const catalog=JSON.parse(fs.readFileSync(new URL('fixtures/products.json',import.meta.url),'utf8'));
+ for(const section of ['cafe','house']){const p=menus[section].find(x=>x.name==='Tial Kids');assert.equal(p.productId,'47f9e7fc-7c6f-415d-b67a-534142ec76e6');assert.equal(p.price,450);assert.equal(photoFileMap[p.name],undefined);assert.equal(availability(p,catalog,true).ok,true);}
 });

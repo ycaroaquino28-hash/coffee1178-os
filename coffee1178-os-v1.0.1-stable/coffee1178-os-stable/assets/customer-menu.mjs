@@ -207,6 +207,13 @@ export const menus = {
       "note": "Suco de uva em lata.",
       "productId": "6f951d49-cab7-4382-ba98-000f345d0645",
       "mappingReviewed": true
+    },
+    {
+      "name": "Tial Kids",
+      "price": 450,
+      "note": "",
+      "productId": "47f9e7fc-7c6f-415d-b67a-534142ec76e6",
+      "mappingReviewed": true
     }
   ],
   "house": [
@@ -335,6 +342,13 @@ export const menus = {
       "price": 700,
       "note": "Suco de uva em lata.",
       "productId": "6f951d49-cab7-4382-ba98-000f345d0645",
+      "mappingReviewed": true
+    },
+    {
+      "name": "Tial Kids",
+      "price": 450,
+      "note": "",
+      "productId": "47f9e7fc-7c6f-415d-b67a-534142ec76e6",
       "mappingReviewed": true
     }
   ]

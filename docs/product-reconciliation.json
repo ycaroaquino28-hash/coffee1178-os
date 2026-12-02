@@ -261,6 +261,15 @@
     "review": "mapeado"
   },
   {
+    "site": "Tial Kids",
+    "site_price_cents": 450,
+    "supabase": "Tial Kids",
+    "supabase_price_cents": 450,
+    "product_id": "47f9e7fc-7c6f-415d-b67a-534142ec76e6",
+    "situation": "igual",
+    "review": "mapeado"
+  },
+  {
     "site": "Aperol Spritz",
     "site_price_cents": 2590,
     "supabase": "Aperol Spritz",

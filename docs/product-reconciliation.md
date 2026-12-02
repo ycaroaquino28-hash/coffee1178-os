@@ -2,7 +2,7 @@
 
 Fonte: consulta somente de leitura ao catálogo de produção utilizado pelo Coffee 1178 OS (vljmywnyzgbssqeyxtbq). Nomes e preços do site sincronizados por UUID, sem alterar o banco, os QR Codes ou o aplicativo operacional.
 
-41 produtos únicos conferidos. Resultado: {"igual":41}.
+42 produtos únicos conferidos. Resultado: {"igual":42}.
 
 O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R$ 29,90. A fotografia anterior não representa esse produto e foi retirada; a foto original enviada pelo proprietário foi adicionada em 2026-12-02. O antigo drink de maçã verde agora é Moranguete Tropical; a descrição e a foto antigas não foram reaproveitadas para uma receita diferente. As fotos dos demais produtos foram preservadas por UUID.
 
@@ -37,6 +37,7 @@ O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R
 | Coca-Cola Original 350 ml | R$ 7,00 | Coca-Cola Original 350 ml | R$ 7,00 | igual | mapeado |
 | Coca-Cola Zero 350 ml | R$ 7,00 | Coca-Cola Zero 350 ml | R$ 7,00 | igual | mapeado |
 | Suco de Uva em Lata | R$ 7,00 | Suco de Uva em Lata | R$ 7,00 | igual | mapeado |
+| Tial Kids | R$ 4,50 | Tial Kids | R$ 4,50 | igual | mapeado |
 | Aperol Spritz | R$ 25,90 | Aperol Spritz | R$ 25,90 | igual | mapeado |
 | Jamerson Pêssego & Lime | R$ 29,90 | Jamerson Pêssego & Lime | R$ 29,90 | igual | mapeado |
 | Caffè d'Oro 43 | R$ 32,90 | Caffè d'Oro 43 | R$ 32,90 | igual | mapeado |

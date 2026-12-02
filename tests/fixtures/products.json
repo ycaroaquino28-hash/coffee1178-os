@@ -326,5 +326,13 @@
     "price_cents": 4590,
     "active": true,
     "sort_order": 0
+  },
+  {
+    "id": "47f9e7fc-7c6f-415d-b67a-534142ec76e6",
+    "name": "Tial Kids",
+    "category": "COFFEE HOUSE • Bebidas",
+    "price_cents": 450,
+    "active": true,
+    "sort_order": 0
   }
 ]
