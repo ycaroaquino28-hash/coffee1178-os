@@ -14,7 +14,6 @@ const cartCount=()=>Object.values(cart).reduce((sum,item)=>sum+item.quantity,0);
 const visualById=id=>Object.values(menus).flat().find(p=>p.productId===id);
 function render(){
  document.body.classList.toggle('house',active==='house');
- document.querySelector('meta[name="theme-color"]').content=active==='house'?'#241914':'#F1E8D8';
  ui.cafeTab.classList.toggle('active',active==='cafe');ui.houseTab.classList.toggle('active',active==='house');
  ui.cafeTab.setAttribute('aria-pressed',active==='cafe');ui.houseTab.setAttribute('aria-pressed',active==='house');
  ui.title.textContent=active==='cafe'?'Cafeteria 1178':'Coffee & House';
@@ -53,7 +52,27 @@ function renderCart(){
 }
 function openCart(){if(!orderingMode)return;lastFocus=document.activeElement;renderCart();ui.overlay.classList.add('open');ui.overlay.setAttribute('aria-hidden','false');document.body.classList.add('cart-open');ui.closeCart.focus();}
 function closeCart(){ui.overlay.classList.remove('open');ui.overlay.setAttribute('aria-hidden','true');document.body.classList.remove('cart-open');lastFocus?.focus();}
-ui.cafeTab.onclick=()=>{active='cafe';render();};ui.houseTab.onclick=()=>{active='house';render();};
+let menuTransition;
+function selectMenu(next){
+ if(next===active||menuTransition)return;
+ const showMenu=()=>{
+  active=next;
+  render();
+  window.scrollTo({top:0,behavior:'instant'});
+ };
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){showMenu();return;}
+ if(typeof document.startViewTransition==='function'){
+  const transition=document.startViewTransition(showMenu);
+  menuTransition=transition;
+  const clear=()=>{menuTransition=null;};
+  transition.finished.then(clear,clear);
+  return;
+ }
+ showMenu();
+ document.querySelector('.hero').animate?.([{opacity:.88},{opacity:1}],{duration:200,easing:'ease-out'});
+}
+ui.cafeTab.onclick=()=>selectMenu('cafe');
+ui.houseTab.onclick=()=>selectMenu('house');
 ui.cartBtn.onclick=openCart;ui.closeCart.onclick=closeCart;ui.overlay.onclick=e=>{if(e.target===ui.overlay)closeCart();};
 document.addEventListener('keydown',e=>{
  if(!ui.overlay.classList.contains('open'))return;
