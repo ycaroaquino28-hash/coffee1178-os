@@ -272,7 +272,7 @@ export const menus = {
     {
       "name": "Gin Rickey",
       "price": 2390,
-      "note": "Gelo, gin Beefeater, xarope de açúcar e hortelã.",
+      "note": "Gelo, gin Beefeater, limão, xarope de açúcar e hortelã.",
       "productId": null,
       "mappingReviewed": false
     },
