@@ -119,6 +119,6 @@ test('carrot cake follows the current Ganache name with its original image, UUID
 
 test('Jamerson uses the existing UUID and official price without the previous vodka photo',()=>{
  const p=menus.house.find(p=>p.productId==='1a24b80e-fa11-4e8d-a11c-048e953cbde5');
- assert.equal(p.name,'Jamerson Pêssego & Lime');assert.equal(p.price,2990);assert.equal(photoFileMap[p.name],undefined);assert.match(p.note,/Whisky/);
+ assert.equal(p.name,'Jamerson Pêssego & Lime');assert.equal(p.price,2990);assert.equal(photoFileMap[p.name],'./assets/menu/jamerson-pessego-lime.png');assert.match(p.note,/Whisky/);
  const drink=menus.house.find(p=>p.productId==='49a1f1d3-6944-4286-a2e4-97cffc2dc7a2');assert.equal(drink.name,'Moranguete Tropical');assert.equal(photoFileMap[drink.name],undefined);assert(!drink.note.includes('maçã'));
 });

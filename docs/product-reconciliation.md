@@ -4,7 +4,7 @@ Fonte: consulta somente de leitura ao catálogo de produção utilizado pelo Cof
 
 41 produtos únicos conferidos. Resultado: {"igual":41}.
 
-O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R$ 29,90. A fotografia anterior não representa esse produto e foi retirada; a foto nova aguarda envio do proprietário. O antigo drink de maçã verde agora é Moranguete Tropical; a descrição e a foto antigas não foram reaproveitadas para uma receita diferente. As fotos dos demais produtos foram preservadas por UUID.
+O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R$ 29,90. A fotografia anterior não representa esse produto e foi retirada; a foto original enviada pelo proprietário foi adicionada em 2026-12-02. O antigo drink de maçã verde agora é Moranguete Tropical; a descrição e a foto antigas não foram reaproveitadas para uma receita diferente. As fotos dos demais produtos foram preservadas por UUID.
 
 | Produto do site | Preço do site | Produto Supabase | Preço Supabase | Situação | Associação |
 |---|---:|---|---:|---|---|

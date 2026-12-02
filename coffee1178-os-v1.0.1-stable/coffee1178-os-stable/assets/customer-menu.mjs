@@ -222,9 +222,7 @@ export const menus = {
       "price": 2990,
       "note": "Whisky com pêssego e lime.",
       "productId": "1a24b80e-fa11-4e8d-a11c-048e953cbde5",
-      "mappingReviewed": true,
-      "photo": null,
-      "photoStatus": "Foto em atualização"
+      "mappingReviewed": true
     },
     {
       "name": "Caffè d'Oro 43",
@@ -342,6 +340,7 @@ export const menus = {
   ]
 };
 export const photoFileMap = {
+  "Jamerson Pêssego & Lime": "./assets/menu/jamerson-pessego-lime.png",
   "Café Tradicional": "image-6-.jpg",
   "Café Especial 1178": "image-20261103-143703-.jpg",
   "Espresso": "image-20261103-144331-.jpg",
