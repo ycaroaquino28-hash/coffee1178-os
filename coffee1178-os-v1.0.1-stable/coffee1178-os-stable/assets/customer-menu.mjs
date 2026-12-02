@@ -309,14 +309,14 @@ export const menus = {
     {
       "name": "Tábua 1178 — Grande",
       "price": 5990,
-      "note": "Porção de amendoim salgado, queijo meia cura, salaminho italiano, azeitona, pão de alho, onion rings (anéis de cebola) e molho.",
+      "note": "Porção de amendoim salgado sabor cebola e salsa, queijo meia cura, salaminho italiano, azeitona, pão de alho, onion rings (anéis de cebola) e molho.",
       "productId": "a1606d63-1b55-47da-915b-e1554bcfc80f",
       "mappingReviewed": true
     },
     {
       "name": "Tábua 1178 — Pequena",
       "price": 3990,
-      "note": "Queijo meia cura, salaminho italiano, azeitona, pão de alho, onion rings (anéis de cebola) e molho.",
+      "note": "Porção de amendoim salgado sabor cebola e salsa, queijo meia cura, salaminho italiano, azeitona, pão de alho, onion rings (anéis de cebola) e molho.",
       "photo": null,
       "productId": "953a9be2-83fd-49cd-92f9-d32d18a70446",
       "mappingReviewed": true
