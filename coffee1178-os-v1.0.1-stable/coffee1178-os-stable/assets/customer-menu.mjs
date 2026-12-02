@@ -318,7 +318,6 @@ export const menus = {
       "price": 3990,
       "note": "Queijo meia cura, salaminho italiano, azeitona, pão de alho, onion rings (anéis de cebola) e molho.",
       "photo": null,
-      "photoStatus": "Foto correta pendente",
       "productId": "953a9be2-83fd-49cd-92f9-d32d18a70446",
       "mappingReviewed": true
     },
