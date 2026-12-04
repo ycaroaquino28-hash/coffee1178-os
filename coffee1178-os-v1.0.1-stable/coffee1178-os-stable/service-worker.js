@@ -1,28 +1,11 @@
-const CACHE = "coffee1178-stable-v5";
-const SHELL = [
-  "./","./index.html","./config.js","./manifest.webmanifest",
-  "./assets/styles.css","./assets/app.js","./assets/icon-house.svg"
-];
-
-self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
-  self.skipWaiting();
+// Retire the legacy operational worker on the CUSTOMER site's root only.
+// The operational app and /operacional-staging/ have their own deployments/scopes.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith('coffee1178-stable-')).map(key => caches.delete(key)));
+    await self.registration.unregister();
+  })());
 });
-
-self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-  ));
-  self.clients.claim();
-});
-
-self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
-  event.respondWith(
-    fetch(event.request).then(response => {
-      const copy = response.clone();
-      caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {});
-      return response;
-    }).catch(() => caches.match(event.request).then(hit => hit || caches.match("./index.html")))
-  );
-});
+// No fetch handler: menu, photos and orders use the network instead of an old shell.

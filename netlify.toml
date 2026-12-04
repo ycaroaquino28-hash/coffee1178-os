@@ -60,3 +60,9 @@
   [headers.values]
     Cache-Control = "no-cache"
     Service-Worker-Allowed = "/operacional-staging/"
+
+# Retired customer-root worker must never be kept as a stale offline shell.
+[[headers]]
+  for = "/service-worker.js"
+  [headers.values]
+    Cache-Control = "no-store"
