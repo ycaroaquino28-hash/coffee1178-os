@@ -85,7 +85,7 @@ with sync_playwright() as p:
  for name in ['Coca-Cola Original 350 ml','Coca-Cola Zero 350 ml','Suco de Uva em Lata']:
   product=page.locator('article.product').filter(has=page.get_by_role('heading',name=name,exact=True))
   assert product.get_by_role('button',name='Adicionar +').is_enabled(),name
- blocked=page.locator('article.product').filter(has=page.get_by_role('heading',name="Moranguete Tropical",exact=True))
+ blocked=page.locator('article.product').filter(has=page.get_by_role('heading',name="Morango Tropical",exact=True))
  assert blocked.get_by_role('button',name='Adicionar +').is_enabled()
  assert 'Drink sem álcool.' in blocked.inner_text()
 

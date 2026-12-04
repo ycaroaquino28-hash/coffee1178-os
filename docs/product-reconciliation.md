@@ -1,10 +1,10 @@
-# Conferência de produtos — 2026-12-02
+# Conferência de produtos — 2026-12-04
 
-Fonte: consulta somente de leitura ao catálogo de produção utilizado pelo Coffee 1178 OS (vljmywnyzgbssqeyxtbq). Nomes e preços do site sincronizados por UUID, sem alterar o banco, os QR Codes ou o aplicativo operacional.
+Fonte: consulta somente de leitura ao catálogo de produção utilizado pelo Coffee 1178 OS (vljmywnyzgbssqeyxtbq). Nomes e preços do site sincronizados por UUID. Em 2026-12-04, somente o nome Moranguete Tropical foi corrigido para Morango Tropical no banco, por autorização do proprietário. Preços, UUIDs, QR Codes e código do aplicativo operacional preservados.
 
 42 produtos únicos conferidos. Resultado: {"igual":42}.
 
-O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R$ 29,90. A fotografia anterior não representa esse produto e foi retirada; a foto original enviada pelo proprietário foi adicionada em 2026-12-02. O antigo drink de maçã verde agora é Moranguete Tropical; a descrição e a foto antigas não foram reaproveitadas para uma receita diferente. As fotos dos demais produtos foram preservadas por UUID.
+O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R$ 29,90. A fotografia anterior não representa esse produto e foi retirada; a foto original enviada pelo proprietário foi adicionada em 2026-12-02. O antigo drink de maçã verde agora é Morango Tropical; a descrição e a foto antigas não foram reaproveitadas para uma receita diferente. As fotos dos demais produtos foram preservadas por UUID.
 
 | Produto do site | Preço do site | Produto Supabase | Preço Supabase | Situação | Associação |
 |---|---:|---|---:|---|---|
@@ -46,7 +46,7 @@ O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R
 | Gin Beefeater tropical | R$ 24,90 | Gin Beefeater tropical | R$ 24,90 | igual | mapeado |
 | Maracujá Tropical | R$ 13,90 | Maracujá Tropical | R$ 13,90 | igual | mapeado |
 | Limão Tropical | R$ 13,90 | Limão Tropical | R$ 13,90 | igual | mapeado |
-| Moranguete Tropical | R$ 14,90 | Moranguete Tropical | R$ 14,90 | igual | mapeado |
+| Morango Tropical | R$ 14,90 | Morango Tropical | R$ 14,90 | igual | mapeado |
 | Tábua 1178 — Para Compartilhar | R$ 45,90 | Tábua 1178 — Para Compartilhar | R$ 45,90 | igual | mapeado |
 | Tábua 1178 — Individual | R$ 25,90 | Tábua 1178 — Individual | R$ 25,90 | igual | mapeado |
 | Batatas Crocantes 1178 | R$ 12,90 | Batatas Crocantes 1178 | R$ 12,90 | igual | mapeado |

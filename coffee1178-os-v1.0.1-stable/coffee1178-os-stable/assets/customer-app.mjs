@@ -1,5 +1,5 @@
 import {isOrderingEntry} from './customer-entry.mjs?v=public-menu-20261106-01';
-import {menus,photoFileMap} from './customer-menu.mjs?v=tial-kids-20261202-01';
+import {menus,photoFileMap} from './customer-menu.mjs?v=tabuas-morango-20261204-01';
 import {availability,buildItems,OrderSender,money,escapeHtml as esc,statusLabel,MAX_UNITS,MAX_LINES,MAX_QUANTITY,MAX_NOTE} from './customer-core.mjs?v=tracking-20261106-01';
 import {renderOrderTracking,mergeAcknowledgedOrders,POLL_INTERVAL_MS} from './customer-tracking.mjs?v=tracking-20261106-01';
 const $=id=>document.getElementById(id);
@@ -22,10 +22,11 @@ function render(){
  document.querySelector('.tag').textContent=active==='house'?'ENTRE O CAFÉ E A NOITE':'UMA NOVA FORMA DE VIVER O CAFÉ';
  ui.products.innerHTML=menus[active].map((p,i)=>{
   const file=photoFileMap[p.name],src=file?(file.startsWith('./')?file:window.COFFEE_PHOTOS?.[file]):null;
-  const full=["Caffè d'Oro 43",'Aperol Spritz','Jamerson Pêssego & Lime','Moranguete Tropical','Gin Beefeater & Tônica'].includes(p.name);
+  const full=["Caffè d'Oro 43",'Aperol Spritz','Jamerson Pêssego & Lime','Morango Tropical','Gin Beefeater & Tônica'].includes(p.name);
   const available=availability(p,catalog,connected);
+  const fullNote=['a1606d63-1b55-47da-915b-e1554bcfc80f','953a9be2-83fd-49cd-92f9-d32d18a70446'].includes(p.productId);
   const media=src?`<div class="product-media${full?' drink-full':''}"><img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>`:'';
-  return `<article class="product">${media}<h3>${esc(p.name)}</h3>${p.note?`<p>${esc(p.note)}</p>`:''}${p.photoStatus&&!src?`<div class="photo-note">${esc(p.photoStatus)}</div>`:''}<div class="bottom"><span class="price">${money(p.price)}</span>${orderingMode?`<button class="add" data-add="${i}" ${!available.ok||sender?.pending?'disabled':''}>Adicionar +</button>`:''}</div>${!orderingMode||available.ok?'':`<span class="unavailable">${esc(available.reason)}</span>`}</article>`;
+  return `<article class="product">${media}<h3>${esc(p.name)}</h3>${p.note?`<p${fullNote?' class="full-note"':''}>${esc(p.note)}</p>`:''}${p.photoStatus&&!src?`<div class="photo-note">${esc(p.photoStatus)}</div>`:''}<div class="bottom"><span class="price">${money(p.price)}</span>${orderingMode?`<button class="add" data-add="${i}" ${!available.ok||sender?.pending?'disabled':''}>Adicionar +</button>`:''}</div>${!orderingMode||available.ok?'':`<span class="unavailable">${esc(available.reason)}</span>`}</article>`;
  }).join('');
  ui.products.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
   if(sender?.pending||sender?.busy)return;

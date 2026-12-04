@@ -120,10 +120,17 @@ test('carrot cake follows the current Ganache name with its original image, UUID
 test('Jamerson uses the existing UUID and official price without the previous vodka photo',()=>{
  const p=menus.house.find(p=>p.productId==='1a24b80e-fa11-4e8d-a11c-048e953cbde5');
  assert.equal(p.name,'Jamerson Pêssego & Lime');assert.equal(p.price,2990);assert.equal(photoFileMap[p.name],'./assets/menu/jamerson-pessego-lime.png');assert.match(p.note,/Whisky/);
- const drink=menus.house.find(p=>p.productId==='49a1f1d3-6944-4286-a2e4-97cffc2dc7a2');assert.equal(drink.name,'Moranguete Tropical');assert.equal(photoFileMap[drink.name],undefined);assert(!drink.note.includes('maçã'));
+ const drink=menus.house.find(p=>p.productId==='49a1f1d3-6944-4286-a2e4-97cffc2dc7a2');assert.equal(drink.name,'Morango Tropical');assert.equal(photoFileMap[drink.name],undefined);assert(!drink.note.includes('maçã'));
 });
 
 test('Tial Kids is available in both sections at 450 cents without photo',()=>{
  const catalog=JSON.parse(fs.readFileSync(new URL('fixtures/products.json',import.meta.url),'utf8'));
  for(const section of ['cafe','house']){const p=menus[section].find(x=>x.name==='Tial Kids');assert.equal(p.productId,'47f9e7fc-7c6f-415d-b67a-534142ec76e6');assert.equal(p.price,450);assert.equal(photoFileMap[p.name],undefined);assert.equal(availability(p,catalog,true).ok,true);}
+});
+
+test('both tables describe only the confirmed current accompaniments',()=>{
+ for(const p of menus.house.filter(p=>['a1606d63-1b55-47da-915b-e1554bcfc80f','953a9be2-83fd-49cd-92f9-d32d18a70446'].includes(p.productId))){
+  for(const text of ['Queijo em cubos','amendoim crocante verde','anéis de cebola','salaminho','pão de alho','azeitonas','biscoitos redondos de água e sal','maionese e ketchup picante'])assert(p.note.includes(text));
+  assert(!p.note.includes('Doritos'));assert(!p.note.includes('agridoce'));
+ }
 });
