@@ -87,7 +87,7 @@ with sync_playwright() as p:
   assert product.get_by_role('button',name='Adicionar +').is_enabled(),name
  blocked=page.locator('article.product').filter(has=page.get_by_role('heading',name="Morango Tropical",exact=True))
  assert blocked.get_by_role('button',name='Adicionar +').is_enabled()
- assert 'Drink sem álcool.' in blocked.inner_text()
+ assert 'polpa de morango, hortelã, gelo e água com gás' in blocked.inner_text()
 
  doro=page.locator('article.product').filter(has=page.get_by_role('heading',name="Caffè d'Oro 43",exact=True))
  assert '32,90' in doro.inner_text();assert doro.locator('img').count()==1

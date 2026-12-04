@@ -106,7 +106,7 @@ test('approved bread fillings and renamed nonalcoholic drink remain distinct fro
  const apple=menus.house.find(p=>p.productId==='49a1f1d3-6944-4286-a2e4-97cffc2dc7a2');
  const gin=menus.house.find(p=>p.productId==='e56b12e0-23b8-46b5-9533-cb2fae3ede78');
  assert.equal(bread.price,990);assert.match(bread.name,/Queijo Canastra & Presunto/);assert.equal(misto.price,1890);assert.notEqual(bread.productId,misto.productId);
- assert.equal(cream.price,790);assert.equal(apple.price,1490);assert.match(apple.note,/Drink sem álcool/);assert.equal(gin.price,2390);assert.notEqual(apple.productId,gin.productId);
+ assert.equal(cream.price,790);assert.equal(apple.price,1490);assert.match(apple.note,/Drink sem álcool.*polpa de morango.*hortelã.*gelo.*água com gás/);assert.equal(gin.price,2390);assert.notEqual(apple.productId,gin.productId);
  for(const p of [bread,cream,apple])assert.equal(availability(p,catalog,true).ok,true);
  assert.equal(photoFileMap[bread.name],'image-8-.jpg');assert.equal(photoFileMap[cream.name],'image-7-.jpg');
 });
@@ -154,4 +154,10 @@ test('approved brownie has a real active UUID and 1590-cent price',()=>{
 test('tea uses the same active database product at 590 cents in Cafeteria only',()=>{
  const p=menus.cafe.find(p=>p.productId==='dfcfa6f2-3cc4-42a0-a254-38c26b8f86c1');assert.equal(p.name,'Chá');assert.equal(p.price,590);assert.equal(photoFileMap[p.name],undefined);assert(!menus.house.some(x=>x.productId===p.productId));
  const db=JSON.parse(fs.readFileSync(new URL('fixtures/products.json',import.meta.url),'utf8'));const real=db.find(x=>x.id===p.productId);assert.equal(real.category,'CAFÉ • Cafés e Bebidas Quentes');assert.equal(availability(p,db,true).ok,true);
+});
+
+test('confirmed drink recipes use Tahiti lime and the stated strawberry ingredients',()=>{
+ const items=Object.values(menus).flat();
+ const r=items.find(p=>p.productId==='e56b12e0-23b8-46b5-9533-cb2fae3ede78');for(const v of ['Gin Beefeater','suco de limão','gelo','água com gás','seco'])assert(r.note.includes(v));
+ const l=items.find(p=>p.productId==='b0d1ba24-9688-4d18-9b39-263e55a2367c');assert(l.note.includes('limão Tahiti'));assert(!l.note.includes('siciliano'));
 });

@@ -255,7 +255,7 @@ export const menus = {
     {
       "name": "Gin Rickey",
       "price": 2390,
-      "note": "Preparado com Beefeater London Dry Gin, de perfil clássico e marcante.",
+      "note": "Gin Beefeater, suco de limão, gelo e água com gás. Um drink seco, equilibrado e refrescante.",
       "productId": "e56b12e0-23b8-46b5-9533-cb2fae3ede78",
       "mappingReviewed": true
     },
@@ -287,14 +287,14 @@ export const menus = {
     {
       "name": "Limão Tropical",
       "price": 1390,
-      "note": "Drink sem álcool com limão siciliano.",
+      "note": "Drink sem álcool com limão Tahiti, de sabor cítrico e refrescante.",
       "productId": "b0d1ba24-9688-4d18-9b39-263e55a2367c",
       "mappingReviewed": true
     },
     {
       "name": "Morango Tropical",
       "price": 1490,
-      "note": "Drink sem álcool.",
+      "note": "Drink sem álcool com polpa de morango, hortelã, gelo e água com gás. Leve e refrescante.",
       "productId": "49a1f1d3-6944-4286-a2e4-97cffc2dc7a2",
       "mappingReviewed": true
     },
