@@ -13,10 +13,15 @@
   to = "/operacional-staging/index.html"
   status = 200
 
+
+# The old Instagram demo is no longer a separate customer menu.
+# Netlify preserves incoming query parameters, including QR token t.
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
+  to = "https://coffee1178-autoatendimento.netlify.app/:splat"
+  status = 302
+  force = true
+
 
 [[headers]]
   for = "/*"
