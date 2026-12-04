@@ -292,15 +292,17 @@ export const menus = {
       "note": "Queijo em cubos, amendoim crocante verde, anéis de cebola, salaminho, pão de alho, azeitonas, biscoitos redondos de água e sal, morangos, uvas, torradinhas, peito de peru, tomatinhos e molho rosé picante (maionese e ketchup picante).",
       "productId": "a1606d63-1b55-47da-915b-e1554bcfc80f",
       "mappingReviewed": true,
-      "photoStatus": "Imagem ilustrativa"
+      "photoStatus": "Foto em atualização",
+      "photo": null
     },
     {
       "name": "Tábua 1178 — Individual",
       "price": 3590,
       "note": "Queijo em cubos, amendoim crocante verde, anéis de cebola, salaminho, pão de alho, azeitonas, biscoitos redondos de água e sal, morangos, uvas, torradinhas, peito de peru, tomatinhos e molho rosé picante (maionese e ketchup picante).",
-      "photoStatus": "Imagem ilustrativa",
+      "photoStatus": "Foto em atualização",
       "productId": "953a9be2-83fd-49cd-92f9-d32d18a70446",
-      "mappingReviewed": true
+      "mappingReviewed": true,
+      "photo": null
     },
     {
       "name": "Batatas Crocantes 1178",
@@ -386,7 +388,5 @@ export const photoFileMap = {
   "Gin Beefeater tropical": "tropical.jpg",
   "Maracujá Tropical": "tabua-p.jpg",
   "Limão Tropical": "limone-sicilia.webp",
-  "Tábua 1178 — Para Compartilhar": "./assets/menu/tabua-g-montagem.png",
-  "Tábua 1178 — Individual": "./assets/menu/tabua-p-montagem.png",
   "Batatas Crocantes 1178": "batatas.jpg"
 };

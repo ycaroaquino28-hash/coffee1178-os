@@ -141,8 +141,7 @@ test('approved G and P prices preserve IDs and omit quail eggs',()=>{
  for(const p of boards){assert.equal(p.price,prices[p.productId]);assert(!/ovo|codorna/i.test(p.note));}
 });
 
-test('G and P have distinct local illustrative images with unchanged prices',()=>{
- const paths=['./assets/menu/tabua-g-montagem.png','./assets/menu/tabua-p-montagem.png'];
+test('G and P have no image until owner supplies real photos',()=>{
  const boards=menus.house.filter(p=>p.name.startsWith('Tábua 1178'));assert.equal(boards.length,2);
- for(const [index,p] of boards.entries()){assert.equal(photoFileMap[p.name],paths[index]);assert.equal(p.photoStatus,'Imagem ilustrativa');assert(fs.existsSync(new URL('../coffee1178-os-v1.0.1-stable/coffee1178-os-stable/'+paths[index].slice(2),import.meta.url)));}
+ for(const p of boards){assert.equal(photoFileMap[p.name],undefined);assert.equal(p.photo,null);assert.equal(p.photoStatus,'Foto em atualização');}
 });
