@@ -23,7 +23,7 @@ with sync_playwright() as p:
   page.goto(url+('/pedido?t='+'a'*64 if mode=='qr' else '/'),wait_until='networkidle')
   if mode=='qr':page.wait_for_function("document.getElementById('tableLabel').textContent==='Mesa 01'")
   else:assert page.locator('#tableLabel').inner_text()=='Cardápio'
-  tea=page.locator('.product').filter(has=page.get_by_role('heading',name='Chá',exact=True));assert tea.count()==1;assert '5,90' in tea.inner_text();assert tea.locator('img').count()==0
+  tea=page.locator('.product').filter(has=page.get_by_role('heading',name='Chá',exact=True));assert tea.count()==1;assert '5,90' in tea.inner_text();assert tea.locator('img').get_attribute('src').endswith('cha-sache.png')
   if mode=='qr':
    tea.get_by_role('button',name='Adicionar +').click();page.locator('#cartBtn').click();assert '5,90' in page.locator('#cartTotal').inner_text();page.locator('[data-minus]').click();page.locator('#closeCart').click()
   brownie=page.locator('.product').filter(has=page.get_by_role('heading',name='Brownie Meio Amargo com Nutella e Morango',exact=True))
@@ -40,7 +40,7 @@ with sync_playwright() as p:
   for img in page.locator('.product-media img').all():
    assert img.evaluate('i=>Math.abs(i.clientWidth/i.clientHeight-i.naturalWidth/i.naturalHeight)<.03')
    assert img.locator('..').evaluate('m=>getComputedStyle(m).padding==="0px"&&getComputedStyle(m).backgroundColor==="rgba(0, 0, 0, 0)"')
-  for title,photo in [('Morango Tropical','morango-tropical-aprovado.webp'),('Limão Tropical','limao-tropical-aprovado.webp'),('Jamerson Pêssego & Lime','jamerson-pessego-lime.png')]:
+  for title,photo in [('Gin Rickey','gin-rickey-oficial.jpg'),('Morango Tropical','morango-tropical-aprovado.webp'),('Limão Tropical','limao-tropical-aprovado.webp'),('Jamerson Pêssego & Lime','jamerson-pessego-lime.png')]:
    card=page.locator('.product').filter(has=page.get_by_role('heading',name=title,exact=True));assert card.locator('img').get_attribute('src').endswith(photo)
   for title,price in [('Tábua 1178 — Individual','35,90'),('Tábua 1178 — Para Compartilhar','53,90')]:
    card=page.locator('.product').filter(has=page.get_by_role('heading',name=title,exact=True));assert card.locator('img').count()==0;assert price in card.inner_text();assert 'maionese' not in card.inner_text()

@@ -368,6 +368,7 @@ export const menus = {
   ]
 };
 export const photoFileMap = {
+  "Chá": "./assets/menu/cha-sache.png",
   "Jamerson Pêssego & Lime": "./assets/menu/jamerson-pessego-lime.png",
   "Café Tradicional": "image-6-.jpg",
   "Café Especial 1178": "image-20261103-143703-.jpg",
@@ -395,7 +396,7 @@ export const photoFileMap = {
   "Bolo de Chocolate Artesanal": "image-20261103-145752-.jpg",
   "Aperol Spritz": "aperol.jpg",
   "Caffè d'Oro 43": "caffe-doro.jpg",
-  "Gin Rickey": "firenze.jpg",
+  "Gin Rickey": "./assets/menu/gin-rickey-oficial.jpg",
   "Gin Beefeater & Tônica": "./assets/menu/gin-tonica.png",
   "Gin Beefeater tropical": "tropical.jpg",
   "Maracujá Tropical": "tabua-p.jpg",
