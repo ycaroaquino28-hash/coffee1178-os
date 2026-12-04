@@ -130,7 +130,13 @@ test('Tial Kids is available in both sections at 450 cents without photo',()=>{
 
 test('both tables describe only the confirmed current accompaniments',()=>{
  for(const p of menus.house.filter(p=>['a1606d63-1b55-47da-915b-e1554bcfc80f','953a9be2-83fd-49cd-92f9-d32d18a70446'].includes(p.productId))){
-  for(const text of ['Queijo em cubos','amendoim crocante verde','anéis de cebola','salaminho','pão de alho','azeitonas','biscoitos redondos de água e sal','maionese e ketchup picante'])assert(p.note.includes(text));
+  for(const text of ['Queijo em cubos','amendoim crocante verde','anéis de cebola','salaminho','pão de alho','azeitonas','biscoitos redondos de água e sal','maionese e ketchup picante','morangos','uvas','torradinhas','peito de peru','tomatinhos'])assert(p.note.includes(text));
   assert(!p.note.includes('Doritos'));assert(!p.note.includes('agridoce'));
  }
+});
+
+test('approved G and P prices preserve IDs and omit quail eggs',()=>{
+ const prices={'a1606d63-1b55-47da-915b-e1554bcfc80f':5390,'953a9be2-83fd-49cd-92f9-d32d18a70446':3590};
+ const boards=menus.house.filter(p=>p.productId in prices);assert.equal(boards.length,2);assert.equal(boards[0].note,boards[1].note);
+ for(const p of boards){assert.equal(p.price,prices[p.productId]);assert(!/ovo|codorna/i.test(p.note));}
 });

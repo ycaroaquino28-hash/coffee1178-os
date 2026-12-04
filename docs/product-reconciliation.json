@@ -352,18 +352,18 @@
   },
   {
     "site": "Tábua 1178 — Para Compartilhar",
-    "site_price_cents": 4590,
+    "site_price_cents": 5390,
     "supabase": "Tábua 1178 — Para Compartilhar",
-    "supabase_price_cents": 4590,
+    "supabase_price_cents": 5390,
     "product_id": "a1606d63-1b55-47da-915b-e1554bcfc80f",
     "situation": "igual",
     "review": "mapeado"
   },
   {
     "site": "Tábua 1178 — Individual",
-    "site_price_cents": 2590,
+    "site_price_cents": 3590,
     "supabase": "Tábua 1178 — Individual",
-    "supabase_price_cents": 2590,
+    "supabase_price_cents": 3590,
     "product_id": "953a9be2-83fd-49cd-92f9-d32d18a70446",
     "situation": "igual",
     "review": "mapeado"

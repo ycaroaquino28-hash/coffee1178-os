@@ -315,7 +315,7 @@
     "id": "953a9be2-83fd-49cd-92f9-d32d18a70446",
     "category": "COFFEE HOUSE • Petiscos — Tábuas",
     "name": "Tábua 1178 — Individual",
-    "price_cents": 2590,
+    "price_cents": 3590,
     "active": true,
     "sort_order": 0
   },
@@ -323,7 +323,7 @@
     "id": "a1606d63-1b55-47da-915b-e1554bcfc80f",
     "category": "COFFEE HOUSE • Petiscos — Tábuas",
     "name": "Tábua 1178 — Para Compartilhar",
-    "price_cents": 4590,
+    "price_cents": 5390,
     "active": true,
     "sort_order": 0
   },
