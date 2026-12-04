@@ -58,10 +58,17 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Chá",
+      "name": "Chá de Erva-doce",
       "price": 590,
-      "note": "",
+      "note": "Chá de erva-doce preparado em sachê, servido quente.",
       "productId": "dfcfa6f2-3cc4-42a0-a254-38c26b8f86c1",
+      "mappingReviewed": true
+    },
+    {
+      "name": "Chá de Erva-cidreira",
+      "price": 590,
+      "note": "Chá de erva-cidreira preparado em sachê, servido quente.",
+      "productId": "9da87a77-8e24-4c74-9314-47b9a32edc7e",
       "mappingReviewed": true
     },
     {
@@ -260,6 +267,13 @@ export const menus = {
       "mappingReviewed": true
     },
     {
+      "name": "Gin Beefeater com Morango",
+      "price": 2590,
+      "note": "Gin Beefeater, polpa de morango, xarope de açúcar, hortelã, gelo e água tônica. Frutado e refrescante.",
+      "productId": "add78d8f-6844-41f0-8779-8edc396b2035",
+      "mappingReviewed": true
+    },
+    {
       "name": "Gin Beefeater & Tônica",
       "price": 2390,
       "note": "Beefeater London Dry Gin com água tônica, leve, aromático e refrescante.",
@@ -368,7 +382,6 @@ export const menus = {
   ]
 };
 export const photoFileMap = {
-  "Chá": "./assets/menu/cha-sache.png",
   "Jamerson Pêssego & Lime": "./assets/menu/jamerson-pessego-lime.png",
   "Café Tradicional": "image-6-.jpg",
   "Café Especial 1178": "image-20261103-143703-.jpg",
@@ -403,5 +416,8 @@ export const photoFileMap = {
   "Limão Tropical": "./assets/menu/limao-tropical-aprovado.webp",
   "Batatas Crocantes 1178": "batatas.jpg",
   "Brownie Meio Amargo com Nutella e Morango": "./assets/menu/brownie-nutella-morango-aprovado.webp",
-  "Morango Tropical": "./assets/menu/morango-tropical-aprovado.webp"
+  "Morango Tropical": "./assets/menu/morango-tropical-aprovado.webp",
+  "Chá de Erva-doce": "./assets/menu/cha-erva-doce-sache.png",
+  "Chá de Erva-cidreira": "./assets/menu/cha-erva-cidreira-sache.png",
+  "Gin Beefeater com Morango": "./assets/menu/gin-beefeater-com-morango.png"
 };

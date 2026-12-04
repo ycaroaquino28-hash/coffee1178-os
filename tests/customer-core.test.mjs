@@ -86,8 +86,8 @@ test('all confirmed products are available and reconciliation has no price/missi
  const unique=[...new Map(Object.values(menus).flat().map(p=>[p.name,p])).values()];
  assert.deepEqual(unique.filter(p=>!availability(p,catalog,true).ok).map(p=>p.name).sort(),blocked);
  const rows=JSON.parse(fs.readFileSync(new URL('../docs/product-reconciliation.json',import.meta.url),'utf8'));
- assert.equal(rows.length,44);assert.equal(catalog.length,44);
- assert.equal(rows.filter(r=>r.situation==='igual').length,44);
+ assert.equal(rows.length,46);assert.equal(catalog.length,46);
+ assert.equal(rows.filter(r=>r.situation==='igual').length,46);
  assert.equal(rows.filter(r=>r.situation==='nome diferente').length,0);
  for(const item of unique){const r=rows.find(r=>r.product_id===item.productId);assert.equal(r.product_id,item.productId);assert.equal(item.name,r.supabase);assert.equal(r.site,item.name);assert.equal(r.site_price_cents,item.price);assert.equal(r.supabase_price_cents,item.price);}
 });
@@ -152,7 +152,7 @@ test('approved brownie has a real active UUID and 1590-cent price',()=>{
 });
 
 test('tea uses the same active database product at 590 cents in Cafeteria only',()=>{
- const p=menus.cafe.find(p=>p.productId==='dfcfa6f2-3cc4-42a0-a254-38c26b8f86c1');assert.equal(p.name,'Chá');assert.equal(p.price,590);assert.equal(photoFileMap[p.name],'./assets/menu/cha-sache.png');assert(!menus.house.some(x=>x.productId===p.productId));
+ const p=menus.cafe.find(p=>p.productId==='dfcfa6f2-3cc4-42a0-a254-38c26b8f86c1');assert.equal(p.name,'Chá de Erva-doce');assert.equal(p.price,590);assert.equal(photoFileMap[p.name],'./assets/menu/cha-erva-doce-sache.png');assert(!menus.house.some(x=>x.productId===p.productId));
  const db=JSON.parse(fs.readFileSync(new URL('fixtures/products.json',import.meta.url),'utf8'));const real=db.find(x=>x.id===p.productId);assert.equal(real.category,'CAFÉ • Cafés e Bebidas Quentes');assert.equal(availability(p,db,true).ok,true);
 });
 
@@ -163,5 +163,11 @@ test('confirmed drink recipes use Tahiti lime and the stated strawberry ingredie
 });
 
 test('official Rickey and approved tea image use exact local assets',()=>{
- assert.equal(photoFileMap['Gin Rickey'],'./assets/menu/gin-rickey-oficial.jpg');assert.equal(photoFileMap['Chá'],'./assets/menu/cha-sache.png');
+ assert.equal(photoFileMap['Gin Rickey'],'./assets/menu/gin-rickey-oficial.jpg');assert.equal(photoFileMap['Chá de Erva-doce'],'./assets/menu/cha-erva-doce-sache.png');
+});
+
+test('separate teas and strawberry Beefeater use confirmed names, prices and ingredients',()=>{
+ const teas=menus.cafe.filter(p=>p.name.startsWith('Chá de '));assert.equal(teas.length,2);assert.notEqual(teas[0].productId,teas[1].productId);for(const p of teas)assert.equal(p.price,590);assert.notEqual(photoFileMap[teas[0].name],photoFileMap[teas[1].name]);
+ const p=menus.house.find(p=>p.productId==='add78d8f-6844-41f0-8779-8edc396b2035');assert.equal(p.name,'Gin Beefeater com Morango');assert.equal(p.price,2590);for(const v of ['Gin Beefeater','polpa de morango','xarope de açúcar','hortelã','gelo','água tônica'])assert(p.note.includes(v));assert(!p.note.includes('água com gás'));
+ const soft=menus.house.find(p=>p.productId==='49a1f1d3-6944-4286-a2e4-97cffc2dc7a2');assert.notEqual(soft.productId,p.productId);assert(soft.note.includes('água com gás'));
 });

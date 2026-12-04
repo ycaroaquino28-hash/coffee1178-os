@@ -23,9 +23,12 @@ with sync_playwright() as p:
   page.goto(url+('/pedido?t='+'a'*64 if mode=='qr' else '/'),wait_until='networkidle')
   if mode=='qr':page.wait_for_function("document.getElementById('tableLabel').textContent==='Mesa 01'")
   else:assert page.locator('#tableLabel').inner_text()=='Cardápio'
-  tea=page.locator('.product').filter(has=page.get_by_role('heading',name='Chá',exact=True));assert tea.count()==1;assert '5,90' in tea.inner_text();assert tea.locator('img').get_attribute('src').endswith('cha-sache.png')
+  tea=page.locator('.product').filter(has=page.get_by_role('heading',name='Chá de Erva-doce',exact=True));assert tea.count()==1;assert '5,90' in tea.inner_text();assert tea.locator('img').get_attribute('src').endswith('cha-erva-doce-sache.png')
+  cidreira=page.locator('.product').filter(has=page.get_by_role('heading',name='Chá de Erva-cidreira',exact=True));assert cidreira.count()==1;assert '5,90' in cidreira.inner_text();assert cidreira.locator('img').get_attribute('src').endswith('cha-erva-cidreira-sache.png')
   if mode=='qr':
-   tea.get_by_role('button',name='Adicionar +').click();page.locator('#cartBtn').click();assert '5,90' in page.locator('#cartTotal').inner_text();page.locator('[data-minus]').click();page.locator('#closeCart').click()
+   tea.get_by_role('button',name='Adicionar +').click();cidreira.get_by_role('button',name='Adicionar +').click();page.locator('#cartBtn').click();assert '11,80' in page.locator('#cartTotal').inner_text();assert page.locator('.cartrow').count()==2
+   while page.locator('[data-minus]').count():page.locator('[data-minus]').first.click()
+   page.locator('#closeCart').click()
   brownie=page.locator('.product').filter(has=page.get_by_role('heading',name='Brownie Meio Amargo com Nutella e Morango',exact=True))
   assert '15,90' in brownie.locator('.price').inner_text();assert brownie.locator('img').get_attribute('src').endswith('brownie-nutella-morango-aprovado.webp')
   if mode=='qr':
@@ -40,12 +43,15 @@ with sync_playwright() as p:
   for img in page.locator('.product-media img').all():
    assert img.evaluate('i=>Math.abs(i.clientWidth/i.clientHeight-i.naturalWidth/i.naturalHeight)<.03')
    assert img.locator('..').evaluate('m=>getComputedStyle(m).padding==="0px"&&getComputedStyle(m).backgroundColor==="rgba(0, 0, 0, 0)"')
+  gin=page.locator('.product').filter(has=page.get_by_role('heading',name='Gin Beefeater com Morango',exact=True));assert '25,90' in gin.inner_text();assert 'água tônica' in gin.inner_text();assert gin.locator('img').get_attribute('src').endswith('gin-beefeater-com-morango.png')
+  if mode=='qr':
+   gin.get_by_role('button',name='Adicionar +').click();page.locator('#cartBtn').click();assert '25,90' in page.locator('#cartTotal').inner_text();assert 'Gin Beefeater com Morango' in page.locator('#cartItems').inner_text();page.locator('[data-minus]').click();page.locator('#closeCart').click()
   for title,photo in [('Gin Rickey','gin-rickey-oficial.jpg'),('Morango Tropical','morango-tropical-aprovado.webp'),('Limão Tropical','limao-tropical-aprovado.webp'),('Jamerson Pêssego & Lime','jamerson-pessego-lime.png')]:
    card=page.locator('.product').filter(has=page.get_by_role('heading',name=title,exact=True));assert card.locator('img').get_attribute('src').endswith(photo)
   for title,price in [('Tábua 1178 — Individual','35,90'),('Tábua 1178 — Para Compartilhar','53,90')]:
    card=page.locator('.product').filter(has=page.get_by_role('heading',name=title,exact=True));assert card.locator('img').count()==0;assert price in card.inner_text();assert 'maionese' not in card.inner_text()
   page.locator('.product').first.scroll_into_view_if_needed();page.screenshot(path='/tmp/house-complete-photos-'+mode+'.png')
  assert not errors,errors
- print('PASS public/QR share approved complete photos without frames; brownie mock order uses real mapped UUID and 1590-cent consent total; mobile checkout accessible; Jamerson/tables/auth gates preserved. No live orders created.')
+ print('PASS current catalog verified against database snapshot; local mock ordering only: separate teas at 5.90, strawberry gin at 25.90; public/QR share approved complete photos without frames; brownie mock order uses real mapped UUID and 1590-cent consent total; mobile checkout accessible; Jamerson/tables/auth gates preserved. No live orders created.')
  browser.close()
 server.shutdown()

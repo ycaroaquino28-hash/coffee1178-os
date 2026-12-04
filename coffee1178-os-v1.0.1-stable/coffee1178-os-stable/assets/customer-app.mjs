@@ -1,5 +1,5 @@
 import {isOrderingEntry} from './customer-entry.mjs?v=public-menu-20261106-01';
-import {menus,photoFileMap} from './customer-menu.mjs?v=fotos-cha-rickey-20261204-09';
+import {menus,photoFileMap} from './customer-menu.mjs?v=chas-beefeater-20261204-10';
 import {availability,buildItems,OrderSender,money,escapeHtml as esc,statusLabel,MAX_UNITS,MAX_LINES,MAX_QUANTITY,MAX_NOTE} from './customer-core.mjs?v=tracking-20261106-01';
 import {renderOrderTracking,mergeAcknowledgedOrders,POLL_INTERVAL_MS} from './customer-tracking.mjs?v=tracking-20261106-01';
 const $=id=>document.getElementById(id);
@@ -22,7 +22,7 @@ function render(){
  document.querySelector('.tag').textContent=active==='house'?'ENTRE O CAFÉ E A NOITE':'UMA NOVA FORMA DE VIVER O CAFÉ';
  ui.products.innerHTML=menus[active].map((p,i)=>{
   const file=photoFileMap[p.name],src=file?(file.startsWith('./')?file:window.COFFEE_PHOTOS?.[file]):null;
-  const full=["Caffè d'Oro 43",'Aperol Spritz','Jamerson Pêssego & Lime','Morango Tropical','Brownie Meio Amargo com Nutella e Morango','Chá','Gin Beefeater & Tônica'].includes(p.name);
+  const full=["Caffè d'Oro 43",'Aperol Spritz','Jamerson Pêssego & Lime','Morango Tropical','Brownie Meio Amargo com Nutella e Morango','Chá de Erva-doce','Chá de Erva-cidreira','Gin Beefeater com Morango','Gin Beefeater & Tônica'].includes(p.name);
   const available=availability(p,catalog,connected);
   const fullNote=['a1606d63-1b55-47da-915b-e1554bcfc80f','953a9be2-83fd-49cd-92f9-d32d18a70446'].includes(p.productId);
   const media=src?`<div class="product-media${full?' drink-full':''}"><img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>`:'';

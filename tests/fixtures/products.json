@@ -120,8 +120,16 @@
     "sort_order": 4
   },
   {
+    "id": "9da87a77-8e24-4c74-9314-47b9a32edc7e",
+    "name": "Chá de Erva-cidreira",
+    "category": "CAFÉ • Cafés e Bebidas Quentes",
+    "price_cents": 590,
+    "active": true,
+    "sort_order": 10
+  },
+  {
     "id": "dfcfa6f2-3cc4-42a0-a254-38c26b8f86c1",
-    "name": "Chá",
+    "name": "Chá de Erva-doce",
     "category": "CAFÉ • Cafés e Bebidas Quentes",
     "price_cents": 590,
     "active": true,
@@ -188,6 +196,14 @@
     "name": "Gin Beefeater & Tônica",
     "category": "COFFEE HOUSE • Drinks Alcoólicos",
     "price_cents": 2390,
+    "active": true,
+    "sort_order": 0
+  },
+  {
+    "id": "add78d8f-6844-41f0-8779-8edc396b2035",
+    "name": "Gin Beefeater com Morango",
+    "category": "COFFEE HOUSE • Drinks Alcoólicos",
+    "price_cents": 2590,
     "active": true,
     "sort_order": 0
   },

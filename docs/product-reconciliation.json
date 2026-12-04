@@ -72,11 +72,20 @@
     "review": "mapeado"
   },
   {
-    "site": "Chá",
+    "site": "Chá de Erva-doce",
     "site_price_cents": 590,
-    "supabase": "Chá",
+    "supabase": "Chá de Erva-doce",
     "supabase_price_cents": 590,
     "product_id": "dfcfa6f2-3cc4-42a0-a254-38c26b8f86c1",
+    "situation": "igual",
+    "review": "mapeado"
+  },
+  {
+    "site": "Chá de Erva-cidreira",
+    "site_price_cents": 590,
+    "supabase": "Chá de Erva-cidreira",
+    "supabase_price_cents": 590,
+    "product_id": "9da87a77-8e24-4c74-9314-47b9a32edc7e",
     "situation": "igual",
     "review": "mapeado"
   },
@@ -320,6 +329,15 @@
     "supabase": "Gin Rickey",
     "supabase_price_cents": 2390,
     "product_id": "e56b12e0-23b8-46b5-9533-cb2fae3ede78",
+    "situation": "igual",
+    "review": "mapeado"
+  },
+  {
+    "site": "Gin Beefeater com Morango",
+    "site_price_cents": 2590,
+    "supabase": "Gin Beefeater com Morango",
+    "supabase_price_cents": 2590,
+    "product_id": "add78d8f-6844-41f0-8779-8edc396b2035",
     "situation": "igual",
     "review": "mapeado"
   },
