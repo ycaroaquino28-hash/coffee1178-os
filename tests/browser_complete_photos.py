@@ -1,0 +1,48 @@
+"""Current photos in public and QR entry; local mock ordering only."""
+from pathlib import Path
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from threading import Thread
+from functools import partial
+import json
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1];site=root/'coffee1178-os-v1.0.1-stable/coffee1178-os-stable'
+products=json.loads((root/'tests/fixtures/products.json').read_text())
+class Handler(SimpleHTTPRequestHandler):
+ def log_message(self,*args):pass
+ def do_GET(self):
+  if self.path.split('?')[0].rstrip('/')=='/pedido':self.path='/index.html'
+  return super().do_GET()
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(site)));Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}'
+sdk='''export function createClient(){return {auth:{getSession:async()=>({data:{session:{user:{id:'mock-photo-user',is_anonymous:true}}}})},rpc:async(name,args)=>{if(name==='start_customer_session')return {data:{table_number:1}};if(name==='get_customer_menu')return {data:PRODUCTS};if(name==='get_customer_orders')return {data:[]};if(name==='create_customer_order'){window.testPayload=args;return {data:{id:'mock-brownie-order',number:88,total_cents:1590}}}throw Error(name)}}}'''.replace('PRODUCTS',json.dumps(products))
+with sync_playwright() as p:
+ browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);context=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+ context.route('**/config.js',lambda r:r.fulfill(content_type='application/javascript',body="window.COFFEE1178_CONFIG={SUPABASE_URL:'https://mock.supabase.co',SUPABASE_KEY:'public-test-key'};"))
+ context.route('https://cdn.jsdelivr.net/**',lambda r:r.fulfill(content_type='application/javascript',body=sdk,headers={'Access-Control-Allow-Origin':'*'}))
+ page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+ for mode in ['public','qr']:
+  page.goto(url+('/pedido?t='+'a'*64 if mode=='qr' else '/'),wait_until='networkidle')
+  if mode=='qr':page.wait_for_function("document.getElementById('tableLabel').textContent==='Mesa 01'")
+  else:assert page.locator('#tableLabel').inner_text()=='Cardápio'
+  brownie=page.locator('.product').filter(has=page.get_by_role('heading',name='Brownie Meio Amargo com Nutella e Morango',exact=True))
+  assert '15,90' in brownie.locator('.price').inner_text();assert brownie.locator('img').get_attribute('src').endswith('brownie-nutella-morango-aprovado.webp')
+  if mode=='qr':
+   brownie.get_by_role('button',name='Adicionar +').click();page.locator('#cartBtn').click();assert '15,90' in page.locator('#cartTotal').inner_text()
+   for width,height in [(320,568),(390,844),(844,390)]:
+    page.set_viewport_size({'width':width,'height':height});page.wait_for_timeout(50)
+    assert page.locator('#sendOrder').evaluate('e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===e}')
+   page.locator('#sendOrder').click();page.wait_for_function("window.testPayload!==undefined")
+   payload=page.evaluate('window.testPayload');assert payload['p_items']==[{'product_id':'f63c4966-9988-4347-8c77-1a61913f4f99','quantity':1,'note':None}];assert payload['p_expected_total_cents']==1590
+  page.set_viewport_size({'width':390,'height':844});page.get_by_role('button',name='Coffee & House',exact=True).click()
+  page.eval_on_selector_all('img','imgs=>Promise.all(imgs.map(i=>{i.loading="eager";return i.decode()}))')
+  for img in page.locator('.product-media img').all():
+   assert img.evaluate('i=>Math.abs(i.clientWidth/i.clientHeight-i.naturalWidth/i.naturalHeight)<.03')
+   assert img.locator('..').evaluate('m=>getComputedStyle(m).padding==="0px"&&getComputedStyle(m).backgroundColor==="rgba(0, 0, 0, 0)"')
+  for title,photo in [('Morango Tropical','morango-tropical-aprovado.webp'),('Limão Tropical','limao-tropical-aprovado.webp'),('Jamerson Pêssego & Lime','jamerson-pessego-lime.png')]:
+   card=page.locator('.product').filter(has=page.get_by_role('heading',name=title,exact=True));assert card.locator('img').get_attribute('src').endswith(photo)
+  for title,price in [('Tábua 1178 — Individual','35,90'),('Tábua 1178 — Para Compartilhar','53,90')]:
+   card=page.locator('.product').filter(has=page.get_by_role('heading',name=title,exact=True));assert card.locator('img').count()==0;assert price in card.inner_text();assert 'maionese' not in card.inner_text()
+  page.locator('.product').first.scroll_into_view_if_needed();page.screenshot(path='/tmp/house-complete-photos-'+mode+'.png')
+ assert not errors,errors
+ print('PASS public/QR share approved complete photos without frames; brownie mock order uses real mapped UUID and 1590-cent consent total; mobile checkout accessible; Jamerson/tables/auth gates preserved. No live orders created.')
+ browser.close()
+server.shutdown()

@@ -334,5 +334,13 @@
     "price_cents": 450,
     "active": true,
     "sort_order": 0
+  },
+  {
+    "id": "f63c4966-9988-4347-8c77-1a61913f4f99",
+    "name": "Brownie Meio Amargo com Nutella e Morango",
+    "category": "CAFÉ • Confeitaria",
+    "price_cents": 1590,
+    "active": true,
+    "sort_order": 0
   }
 ]

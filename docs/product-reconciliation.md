@@ -1,10 +1,10 @@
 # Conferência de produtos — 2026-12-04
 
-Fonte: consulta somente de leitura ao catálogo de produção utilizado pelo Coffee 1178 OS (vljmywnyzgbssqeyxtbq). Nomes e preços do site sincronizados por UUID. Em 2026-12-04, o proprietário autorizou a correção para Morango Tropical e os preços das tábuas: G/Para Compartilhar a R$ 53,90 e P/Individual a R$ 35,90. As duas descrições incluem os acompanhamentos e frutas confirmados, sem ovo de codorna. UUIDs, fotos, QR Codes e código do aplicativo operacional preservados.
+Fonte: consulta somente de leitura ao catálogo de produção utilizado pelo Coffee 1178 OS (vljmywnyzgbssqeyxtbq). Nomes e preços do site sincronizados por UUID. Em 2026-12-04, o proprietário autorizou a correção para Morango Tropical e os preços das tábuas: G/Para Compartilhar a R$ 53,90 e P/Individual a R$ 35,90. As duas descrições incluem os acompanhamentos e frutas confirmados, sem ovo de codorna. Incluído Brownie Meio Amargo com Nutella e Morango a R$ 15,90 com UUID real, autorizado pelo proprietário. Fotos aprovadas da prévia aplicadas a Morango Tropical e Limão Tropical, preservando a foto real do Jamerson. QR Codes e código do aplicativo operacional preservados.
 
-42 produtos únicos conferidos. Resultado: {"igual":42}.
+43 produtos únicos conferidos. Resultado: {"igual":43}.
 
-O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R$ 29,90. A fotografia anterior não representa esse produto e foi retirada; a foto original enviada pelo proprietário foi adicionada em 2026-12-02. O antigo drink de maçã verde agora é Morango Tropical; a descrição e a foto antigas não foram reaproveitadas para uma receita diferente. As fotos dos demais produtos foram preservadas por UUID.
+O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R$ 29,90. A fotografia anterior não representa esse produto e foi retirada; a foto original enviada pelo proprietário foi adicionada em 2026-12-02. O antigo drink de maçã verde agora é Morango Tropical; a descrição antiga não foi reaproveitada para uma receita diferente e a foto aprovada de morango foi aplicada. As fotos dos demais produtos foram preservadas por UUID.
 
 | Produto do site | Preço do site | Produto Supabase | Preço Supabase | Situação | Associação |
 |---|---:|---|---:|---|---|
@@ -26,6 +26,7 @@ O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R
 | Pão francês com Queijo Canastra & Presunto | R$ 9,90 | Pão francês com Queijo Canastra & Presunto | R$ 9,90 | igual | mapeado |
 | Misto Canastra 1178 | R$ 18,90 | Misto Canastra 1178 | R$ 18,90 | igual | mapeado |
 | Brownie Meio Amargo | R$ 12,90 | Brownie Meio Amargo | R$ 12,90 | igual | mapeado |
+| Brownie Meio Amargo com Nutella e Morango | R$ 15,90 | Brownie Meio Amargo com Nutella e Morango | R$ 15,90 | igual | mapeado |
 | Brownie de Castanha | R$ 12,90 | Brownie de Castanha | R$ 12,90 | igual | mapeado |
 | Mini Pão de Mel de Doce de Leite | R$ 9,90 | Mini Pão de Mel de Doce de Leite | R$ 9,90 | igual | mapeado |
 | Mini Pão de Mel de Café | R$ 9,90 | Mini Pão de Mel de Café | R$ 9,90 | igual | mapeado |

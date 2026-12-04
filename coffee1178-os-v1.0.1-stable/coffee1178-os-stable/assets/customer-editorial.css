@@ -121,3 +121,7 @@ body:not(.house) .hero .brand,body:not(.house) .hero .tag {opacity:0}
 
 /* Match the approved banner switch without blending the previous background. */
 body .hero,body.house .hero{transition:none}
+
+/* Preserve each drink's complete photograph, with no dark padded frame. */
+body.house .product-media,.product-media.drink-full{padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;aspect-ratio:auto}
+body.house .product-media img,.product-media.drink-full img{display:block;width:100%;height:auto;object-fit:contain}

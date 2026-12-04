@@ -128,6 +128,13 @@ export const menus = {
       "mappingReviewed": true
     },
     {
+      "name": "Brownie Meio Amargo com Nutella e Morango",
+      "price": 1590,
+      "note": "Brownie de chocolate meio amargo com Nutella e morangos frescos.",
+      "productId": "f63c4966-9988-4347-8c77-1a61913f4f99",
+      "mappingReviewed": true
+    },
+    {
       "name": "Brownie de Castanha",
       "price": 1290,
       "note": "Brownie de castanha com a opção com ou sem Nutella. Nutella adicionada apenas no consumo local; não embalamos para viagem.",
@@ -281,8 +288,6 @@ export const menus = {
       "name": "Morango Tropical",
       "price": 1490,
       "note": "Drink sem álcool.",
-      "photo": null,
-      "photoStatus": "Foto em atualização",
       "productId": "49a1f1d3-6944-4286-a2e4-97cffc2dc7a2",
       "mappingReviewed": true
     },
@@ -387,6 +392,8 @@ export const photoFileMap = {
   "Gin Beefeater & Tônica": "./assets/menu/gin-tonica.png",
   "Gin Beefeater tropical": "tropical.jpg",
   "Maracujá Tropical": "tabua-p.jpg",
-  "Limão Tropical": "limone-sicilia.webp",
-  "Batatas Crocantes 1178": "batatas.jpg"
+  "Limão Tropical": "./assets/menu/limao-tropical-aprovado.webp",
+  "Batatas Crocantes 1178": "batatas.jpg",
+  "Brownie Meio Amargo com Nutella e Morango": "./assets/menu/brownie-nutella-morango-aprovado.webp",
+  "Morango Tropical": "./assets/menu/morango-tropical-aprovado.webp"
 };

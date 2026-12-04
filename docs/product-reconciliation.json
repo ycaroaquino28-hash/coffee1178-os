@@ -162,6 +162,15 @@
     "review": "mapeado"
   },
   {
+    "site": "Brownie Meio Amargo com Nutella e Morango",
+    "site_price_cents": 1590,
+    "supabase": "Brownie Meio Amargo com Nutella e Morango",
+    "supabase_price_cents": 1590,
+    "product_id": "f63c4966-9988-4347-8c77-1a61913f4f99",
+    "situation": "igual",
+    "review": "mapeado"
+  },
+  {
     "site": "Brownie de Castanha",
     "site_price_cents": 1290,
     "supabase": "Brownie de Castanha",

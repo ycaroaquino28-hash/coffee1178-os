@@ -86,8 +86,8 @@ test('all confirmed products are available and reconciliation has no price/missi
  const unique=[...new Map(Object.values(menus).flat().map(p=>[p.name,p])).values()];
  assert.deepEqual(unique.filter(p=>!availability(p,catalog,true).ok).map(p=>p.name).sort(),blocked);
  const rows=JSON.parse(fs.readFileSync(new URL('../docs/product-reconciliation.json',import.meta.url),'utf8'));
- assert.equal(rows.length,42);assert.equal(catalog.length,42);
- assert.equal(rows.filter(r=>r.situation==='igual').length,42);
+ assert.equal(rows.length,43);assert.equal(catalog.length,43);
+ assert.equal(rows.filter(r=>r.situation==='igual').length,43);
  assert.equal(rows.filter(r=>r.situation==='nome diferente').length,0);
  for(const item of unique){const r=rows.find(r=>r.product_id===item.productId);assert.equal(r.product_id,item.productId);assert.equal(item.name,r.supabase);assert.equal(r.site,item.name);assert.equal(r.site_price_cents,item.price);assert.equal(r.supabase_price_cents,item.price);}
 });
@@ -120,7 +120,7 @@ test('carrot cake follows the current Ganache name with its original image, UUID
 test('Jamerson uses the existing UUID and official price without the previous vodka photo',()=>{
  const p=menus.house.find(p=>p.productId==='1a24b80e-fa11-4e8d-a11c-048e953cbde5');
  assert.equal(p.name,'Jamerson Pêssego & Lime');assert.equal(p.price,2990);assert.equal(photoFileMap[p.name],'./assets/menu/jamerson-pessego-lime.png');assert.match(p.note,/Whisky/);
- const drink=menus.house.find(p=>p.productId==='49a1f1d3-6944-4286-a2e4-97cffc2dc7a2');assert.equal(drink.name,'Morango Tropical');assert.equal(photoFileMap[drink.name],undefined);assert(!drink.note.includes('maçã'));
+ const drink=menus.house.find(p=>p.productId==='49a1f1d3-6944-4286-a2e4-97cffc2dc7a2');assert.equal(drink.name,'Morango Tropical');assert.equal(photoFileMap[drink.name],'./assets/menu/morango-tropical-aprovado.webp');assert(!drink.note.includes('maçã'));
 });
 
 test('Tial Kids is available in both sections at 450 cents without photo',()=>{
@@ -144,4 +144,9 @@ test('approved G and P prices preserve IDs and omit quail eggs',()=>{
 test('G and P have no image until owner supplies real photos',()=>{
  const boards=menus.house.filter(p=>p.name.startsWith('Tábua 1178'));assert.equal(boards.length,2);
  for(const p of boards){assert.equal(photoFileMap[p.name],undefined);assert.equal(p.photo,null);assert.equal(p.photoStatus,'Foto em atualização');}
+});
+
+test('approved brownie has a real active UUID and 1590-cent price',()=>{
+ const p=menus.cafe.find(p=>p.productId==='f63c4966-9988-4347-8c77-1a61913f4f99');assert.equal(p.name,'Brownie Meio Amargo com Nutella e Morango');assert.equal(p.price,1590);assert.equal(p.mappingReviewed,true);
+ const catalog=JSON.parse(fs.readFileSync(new URL('fixtures/products.json',import.meta.url),'utf8'));assert.equal(availability(p,catalog,true).ok,true);assert.equal(photoFileMap[p.name],'./assets/menu/brownie-nutella-morango-aprovado.webp');
 });
