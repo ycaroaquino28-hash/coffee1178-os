@@ -1,8 +1,8 @@
 # Conferência de produtos — 2026-12-04
 
-Fonte: consulta somente de leitura ao catálogo de produção utilizado pelo Coffee 1178 OS (vljmywnyzgbssqeyxtbq). Nomes e preços do site sincronizados por UUID. Em 2026-12-04, o proprietário autorizou a correção para Morango Tropical e os preços das tábuas: G/Para Compartilhar a R$ 53,90 e P/Individual a R$ 35,90. As duas descrições incluem os acompanhamentos e frutas confirmados, sem ovo de codorna. Incluído Brownie Meio Amargo com Nutella e Morango a R$ 15,90 com UUID real, autorizado pelo proprietário. Fotos aprovadas da prévia aplicadas a Morango Tropical e Limão Tropical, preservando a foto real do Jamerson. QR Codes e código do aplicativo operacional preservados.
+Fonte: consulta somente de leitura ao catálogo de produção utilizado pelo Coffee 1178 OS (vljmywnyzgbssqeyxtbq). Nomes e preços do site sincronizados por UUID. Em 2026-12-04, o proprietário autorizou a correção para Morango Tropical e os preços das tábuas: G/Para Compartilhar a R$ 53,90 e P/Individual a R$ 35,90. As duas descrições incluem os acompanhamentos e frutas confirmados, sem ovo de codorna. Incluídos Brownie Meio Amargo com Nutella e Morango a R$ 15,90 e Chá a R$ 5,90 com UUIDs reais, autorizados pelo proprietário. Fotos aprovadas da prévia aplicadas a Morango Tropical e Limão Tropical, preservando a foto real do Jamerson. Gin Rickey sincronizado com o cadastro atual do app a R$ 23,90. QR Codes e código do aplicativo operacional preservados.
 
-43 produtos únicos conferidos. Resultado: {"igual":43}.
+44 produtos únicos conferidos. Resultado: {"igual":44}.
 
 O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R$ 29,90. A fotografia anterior não representa esse produto e foi retirada; a foto original enviada pelo proprietário foi adicionada em 2026-12-02. O antigo drink de maçã verde agora é Morango Tropical; a descrição antiga não foi reaproveitada para uma receita diferente e a foto aprovada de morango foi aplicada. As fotos dos demais produtos foram preservadas por UUID.
 
@@ -16,6 +16,7 @@ O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R
 | Cappuccino com Nutella | R$ 15,90 | Cappuccino com Nutella | R$ 15,90 | igual | mapeado |
 | Chocolate Quente Artesanal | R$ 12,90 | Chocolate Quente Artesanal | R$ 12,90 | igual | mapeado |
 | Leite e Canela | R$ 8,90 | Leite e Canela | R$ 8,90 | igual | mapeado |
+| Chá | R$ 5,90 | Chá | R$ 5,90 | igual | mapeado |
 | Croissant Canastra | R$ 19,90 | Croissant Canastra | R$ 19,90 | igual | mapeado |
 | Croissant Nutella | R$ 19,90 | Croissant Nutella | R$ 19,90 | igual | mapeado |
 | Croissant com Nutella e Morango | R$ 24,90 | Croissant com Nutella e Morango | R$ 24,90 | igual | mapeado |
@@ -42,7 +43,7 @@ O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R
 | Aperol Spritz | R$ 25,90 | Aperol Spritz | R$ 25,90 | igual | mapeado |
 | Jamerson Pêssego & Lime | R$ 29,90 | Jamerson Pêssego & Lime | R$ 29,90 | igual | mapeado |
 | Caffè d'Oro 43 | R$ 32,90 | Caffè d'Oro 43 | R$ 32,90 | igual | mapeado |
-| Gin Beefeater & Limão | R$ 24,90 | Gin Beefeater & Limão | R$ 24,90 | igual | mapeado |
+| Gin Rickey | R$ 23,90 | Gin Rickey | R$ 23,90 | igual | mapeado |
 | Gin Beefeater & Tônica | R$ 23,90 | Gin Beefeater & Tônica | R$ 23,90 | igual | mapeado |
 | Gin Beefeater tropical | R$ 24,90 | Gin Beefeater tropical | R$ 24,90 | igual | mapeado |
 | Maracujá Tropical | R$ 13,90 | Maracujá Tropical | R$ 13,90 | igual | mapeado |

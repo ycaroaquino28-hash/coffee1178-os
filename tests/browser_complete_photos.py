@@ -23,6 +23,9 @@ with sync_playwright() as p:
   page.goto(url+('/pedido?t='+'a'*64 if mode=='qr' else '/'),wait_until='networkidle')
   if mode=='qr':page.wait_for_function("document.getElementById('tableLabel').textContent==='Mesa 01'")
   else:assert page.locator('#tableLabel').inner_text()=='Cardápio'
+  tea=page.locator('.product').filter(has=page.get_by_role('heading',name='Chá',exact=True));assert tea.count()==1;assert '5,90' in tea.inner_text();assert tea.locator('img').count()==0
+  if mode=='qr':
+   tea.get_by_role('button',name='Adicionar +').click();page.locator('#cartBtn').click();assert '5,90' in page.locator('#cartTotal').inner_text();page.locator('[data-minus]').click();page.locator('#closeCart').click()
   brownie=page.locator('.product').filter(has=page.get_by_role('heading',name='Brownie Meio Amargo com Nutella e Morango',exact=True))
   assert '15,90' in brownie.locator('.price').inner_text();assert brownie.locator('img').get_attribute('src').endswith('brownie-nutella-morango-aprovado.webp')
   if mode=='qr':

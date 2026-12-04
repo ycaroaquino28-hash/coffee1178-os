@@ -1,328 +1,336 @@
 [
   {
-    "id": "72d6bb60-9bc5-4575-b93a-94f43badc2bb",
-    "category": "CAFÉ • Cafés e Bebidas Quentes",
-    "name": "Café Tradicional",
-    "price_cents": 300,
+    "id": "9d49763c-b353-426e-9643-13c6e30dbec3",
+    "name": "Água com gás 500 ml",
+    "category": "COFFEE HOUSE • Bebidas",
+    "price_cents": 450,
     "active": true,
-    "sort_order": 1
+    "sort_order": 20
   },
   {
-    "id": "54457f0f-63f0-4981-b759-812ec1cf5274",
-    "category": "CAFÉ • Cafés e Bebidas Quentes",
-    "name": "Espresso",
+    "id": "7f50294c-65d9-428b-9be0-4f25f3a07ff7",
+    "name": "Água Mineral sem gás 500 ml",
+    "category": "COFFEE HOUSE • Bebidas",
+    "price_cents": 350,
+    "active": true,
+    "sort_order": 19
+  },
+  {
+    "id": "1b7c2332-0e8a-430d-977d-6fa3b4a48750",
+    "name": "Aperol Spritz",
+    "category": "COFFEE HOUSE • Drinks Alcoólicos",
+    "price_cents": 2590,
+    "active": true,
+    "sort_order": 0
+  },
+  {
+    "id": "b78a24f3-44c5-4ba0-a7b5-c000e8dceffc",
+    "name": "Batatas Crocantes 1178",
+    "category": "COFFEE HOUSE • Petiscos — Batatas",
     "price_cents": 1290,
     "active": true,
-    "sort_order": 2
+    "sort_order": 0
   },
   {
-    "id": "4f9bdb33-e5c5-4f67-bd52-111684f34046",
-    "category": "CAFÉ • Cafés e Bebidas Quentes",
-    "name": "Café Especial 1178",
+    "id": "98e0913e-3ce3-4c63-a9b1-10c3c3a70d49",
+    "name": "Bolo de Cenoura com Ganache",
+    "category": "CAFÉ • Confeitaria",
     "price_cents": 990,
     "active": true,
-    "sort_order": 3
+    "sort_order": 17
   },
   {
-    "id": "3b46f49a-2621-4a5f-8c87-537d523c67c4",
-    "category": "CAFÉ • Cafés e Bebidas Quentes",
-    "name": "Cappuccino Tradicional",
-    "price_cents": 1190,
+    "id": "7823ab39-50fb-4b05-925d-ac43bca21a6d",
+    "name": "Bolo de Chocolate Artesanal",
+    "category": "CAFÉ • Confeitaria",
+    "price_cents": 790,
     "active": true,
-    "sort_order": 4
+    "sort_order": 16
   },
   {
-    "id": "bae4dc90-af5a-4a33-8471-4575ced09a8a",
-    "category": "CAFÉ • Cafés e Bebidas Quentes",
-    "name": "Cappuccino com Nutella",
-    "price_cents": 1590,
+    "id": "e0213e28-2f63-4b77-bd84-8917c4780a5d",
+    "name": "Bolo de Laranja Artesanal",
+    "category": "CAFÉ • Confeitaria",
+    "price_cents": 790,
     "active": true,
-    "sort_order": 5
-  },
-  {
-    "id": "625c931d-31c9-40ee-a05f-c0d97b9456bc",
-    "category": "CAFÉ • Cafés e Bebidas Quentes",
-    "name": "Chocolate Quente Artesanal",
-    "price_cents": 1290,
-    "active": true,
-    "sort_order": 6
-  },
-  {
-    "id": "8338f8da-e433-40d0-bd51-f2fc4ba002db",
-    "category": "CAFÉ • Cafés e Bebidas Quentes",
-    "name": "Latte Art 1178",
-    "price_cents": 1390,
-    "active": true,
-    "sort_order": 7
-  },
-  {
-    "id": "120ca94f-5925-420c-8522-972555a27b4a",
-    "category": "CAFÉ • Cafés e Bebidas Quentes",
-    "name": "Leite e Canela",
-    "price_cents": 890,
-    "active": true,
-    "sort_order": 8
+    "sort_order": 15
   },
   {
     "id": "13597198-e5f9-46c5-aec3-04a71c910f84",
-    "category": "CAFÉ • Confeitaria",
     "name": "Brownie de Castanha",
+    "category": "CAFÉ • Confeitaria",
     "price_cents": 1290,
     "active": true,
     "sort_order": 0
   },
   {
     "id": "beb6a672-52ec-4ca8-a861-0f192970dac4",
-    "category": "CAFÉ • Confeitaria",
     "name": "Brownie Meio Amargo",
+    "category": "CAFÉ • Confeitaria",
     "price_cents": 1290,
     "active": true,
     "sort_order": 0
   },
   {
-    "id": "c406974b-65ab-4289-9a47-1e0ac2d06832",
+    "id": "f63c4966-9988-4347-8c77-1a61913f4f99",
+    "name": "Brownie Meio Amargo com Nutella e Morango",
     "category": "CAFÉ • Confeitaria",
-    "name": "Mini Pão de Mel de Café",
-    "price_cents": 990,
+    "price_cents": 1590,
     "active": true,
     "sort_order": 0
   },
   {
-    "id": "560729aa-9072-4fbc-b306-f3e53e24fd48",
-    "category": "CAFÉ • Confeitaria",
-    "name": "Mini Pão de Mel de Doce de Leite",
+    "id": "4f9bdb33-e5c5-4f67-bd52-111684f34046",
+    "name": "Café Especial 1178",
+    "category": "CAFÉ • Cafés e Bebidas Quentes",
     "price_cents": 990,
+    "active": true,
+    "sort_order": 3
+  },
+  {
+    "id": "72d6bb60-9bc5-4575-b93a-94f43badc2bb",
+    "name": "Café Tradicional",
+    "category": "CAFÉ • Cafés e Bebidas Quentes",
+    "price_cents": 300,
+    "active": true,
+    "sort_order": 1
+  },
+  {
+    "id": "8b19f66e-a480-4ad3-af32-ebb95e94e696",
+    "name": "Caffè d'Oro 43",
+    "category": "COFFEE HOUSE • Drinks Alcoólicos",
+    "price_cents": 3290,
     "active": true,
     "sort_order": 0
   },
   {
-    "id": "e0213e28-2f63-4b77-bd84-8917c4780a5d",
-    "category": "CAFÉ • Confeitaria",
-    "name": "Bolo de Laranja Artesanal",
-    "price_cents": 790,
+    "id": "bae4dc90-af5a-4a33-8471-4575ced09a8a",
+    "name": "Cappuccino com Nutella",
+    "category": "CAFÉ • Cafés e Bebidas Quentes",
+    "price_cents": 1590,
     "active": true,
-    "sort_order": 15
+    "sort_order": 5
   },
   {
-    "id": "7823ab39-50fb-4b05-925d-ac43bca21a6d",
-    "category": "CAFÉ • Confeitaria",
-    "name": "Bolo de Chocolate Artesanal",
-    "price_cents": 790,
+    "id": "3b46f49a-2621-4a5f-8c87-537d523c67c4",
+    "name": "Cappuccino Tradicional",
+    "category": "CAFÉ • Cafés e Bebidas Quentes",
+    "price_cents": 1190,
     "active": true,
-    "sort_order": 16
+    "sort_order": 4
   },
   {
-    "id": "98e0913e-3ce3-4c63-a9b1-10c3c3a70d49",
-    "category": "CAFÉ • Confeitaria",
-    "name": "Bolo de Cenoura com Ganache",
-    "price_cents": 990,
+    "id": "dfcfa6f2-3cc4-42a0-a254-38c26b8f86c1",
+    "name": "Chá",
+    "category": "CAFÉ • Cafés e Bebidas Quentes",
+    "price_cents": 590,
     "active": true,
-    "sort_order": 17
+    "sort_order": 9
   },
   {
-    "id": "355c51fc-ae57-4390-b9b0-94e50d36ba31",
-    "category": "CAFÉ • Croissants",
-    "name": "Croissant com Nutella e Morango",
-    "price_cents": 2490,
+    "id": "625c931d-31c9-40ee-a05f-c0d97b9456bc",
+    "name": "Chocolate Quente Artesanal",
+    "category": "CAFÉ • Cafés e Bebidas Quentes",
+    "price_cents": 1290,
     "active": true,
-    "sort_order": 0
-  },
-  {
-    "id": "8a451ca7-c780-40ba-ad3d-00a5675cb298",
-    "category": "CAFÉ • Croissants",
-    "name": "Croissant Canastra",
-    "price_cents": 1990,
-    "active": true,
-    "sort_order": 8
-  },
-  {
-    "id": "7e97283d-fc7f-4675-956b-02665d540da4",
-    "category": "CAFÉ • Croissants",
-    "name": "Croissant Nutella",
-    "price_cents": 1990,
-    "active": true,
-    "sort_order": 18
-  },
-  {
-    "id": "74aba9dc-3324-4fcb-90a9-8bfc933e145b",
-    "category": "CAFÉ • Salgados",
-    "name": "Pão francês com Queijo Canastra & Presunto",
-    "price_cents": 990,
-    "active": true,
-    "sort_order": 0
-  },
-  {
-    "id": "7f891078-afbb-4baa-905b-dfc925e15e0c",
-    "category": "CAFÉ • Salgados",
-    "name": "Pão de Queijo 90 g",
-    "price_cents": 400,
-    "active": true,
-    "sort_order": 10
-  },
-  {
-    "id": "8abb0c24-242d-4e95-96a1-d79f0c1ccde2",
-    "category": "CAFÉ • Salgados",
-    "name": "Tortinha de Frango",
-    "price_cents": 790,
-    "active": true,
-    "sort_order": 11
-  },
-  {
-    "id": "f6cec94f-b4dc-4c56-a9bf-49f4e83e23b8",
-    "category": "CAFÉ • Salgados",
-    "name": "Pão de Batata com Requeijão",
-    "price_cents": 690,
-    "active": true,
-    "sort_order": 12
-  },
-  {
-    "id": "9e0d939a-eb61-4b83-a29a-93bc0a1b8656",
-    "category": "CAFÉ • Salgados",
-    "name": "Pão Francês na Chapa com requeijão",
-    "price_cents": 790,
-    "active": true,
-    "sort_order": 13
-  },
-  {
-    "id": "da53e562-0d92-43e1-861d-cd741ed21b78",
-    "category": "CAFÉ • Salgados",
-    "name": "Misto Canastra 1178",
-    "price_cents": 1890,
-    "active": true,
-    "sort_order": 14
+    "sort_order": 6
   },
   {
     "id": "145c5004-b381-4061-a431-2e3185251b1d",
-    "category": "COFFEE HOUSE • Bebidas",
     "name": "Coca-Cola Original 350 ml",
+    "category": "COFFEE HOUSE • Bebidas",
     "price_cents": 700,
     "active": true,
     "sort_order": 0
   },
   {
     "id": "bf586ace-5b11-4b38-9002-1cc693f42a1f",
-    "category": "COFFEE HOUSE • Bebidas",
     "name": "Coca-Cola Zero 350 ml",
+    "category": "COFFEE HOUSE • Bebidas",
     "price_cents": 700,
     "active": true,
     "sort_order": 0
   },
   {
-    "id": "6f951d49-cab7-4382-ba98-000f345d0645",
-    "category": "COFFEE HOUSE • Bebidas",
-    "name": "Suco de Uva em Lata",
-    "price_cents": 700,
+    "id": "8a451ca7-c780-40ba-ad3d-00a5675cb298",
+    "name": "Croissant Canastra",
+    "category": "CAFÉ • Croissants",
+    "price_cents": 1990,
     "active": true,
-    "sort_order": 0
+    "sort_order": 8
   },
   {
-    "id": "7f50294c-65d9-428b-9be0-4f25f3a07ff7",
-    "category": "COFFEE HOUSE • Bebidas",
-    "name": "Água Mineral sem gás 500 ml",
-    "price_cents": 350,
-    "active": true,
-    "sort_order": 19
-  },
-  {
-    "id": "9d49763c-b353-426e-9643-13c6e30dbec3",
-    "category": "COFFEE HOUSE • Bebidas",
-    "name": "Água com gás 500 ml",
-    "price_cents": 450,
-    "active": true,
-    "sort_order": 20
-  },
-  {
-    "id": "1b7c2332-0e8a-430d-977d-6fa3b4a48750",
-    "category": "COFFEE HOUSE • Drinks Alcoólicos",
-    "name": "Aperol Spritz",
-    "price_cents": 2590,
-    "active": true,
-    "sort_order": 0
-  },
-  {
-    "id": "8b19f66e-a480-4ad3-af32-ebb95e94e696",
-    "category": "COFFEE HOUSE • Drinks Alcoólicos",
-    "name": "Caffè d'Oro 43",
-    "price_cents": 3290,
-    "active": true,
-    "sort_order": 0
-  },
-  {
-    "id": "e56b12e0-23b8-46b5-9533-cb2fae3ede78",
-    "category": "COFFEE HOUSE • Drinks Alcoólicos",
-    "name": "Gin Beefeater & Limão",
+    "id": "355c51fc-ae57-4390-b9b0-94e50d36ba31",
+    "name": "Croissant com Nutella e Morango",
+    "category": "CAFÉ • Croissants",
     "price_cents": 2490,
     "active": true,
     "sort_order": 0
   },
   {
+    "id": "7e97283d-fc7f-4675-956b-02665d540da4",
+    "name": "Croissant Nutella",
+    "category": "CAFÉ • Croissants",
+    "price_cents": 1990,
+    "active": true,
+    "sort_order": 18
+  },
+  {
+    "id": "54457f0f-63f0-4981-b759-812ec1cf5274",
+    "name": "Espresso",
+    "category": "CAFÉ • Cafés e Bebidas Quentes",
+    "price_cents": 1290,
+    "active": true,
+    "sort_order": 2
+  },
+  {
     "id": "44aad30e-1f6a-4b45-b425-901ae7da1caf",
-    "category": "COFFEE HOUSE • Drinks Alcoólicos",
     "name": "Gin Beefeater & Tônica",
+    "category": "COFFEE HOUSE • Drinks Alcoólicos",
     "price_cents": 2390,
     "active": true,
     "sort_order": 0
   },
   {
     "id": "40e7d6d1-b5b3-46e8-9153-e87be940642c",
-    "category": "COFFEE HOUSE • Drinks Alcoólicos",
     "name": "Gin Beefeater tropical",
+    "category": "COFFEE HOUSE • Drinks Alcoólicos",
     "price_cents": 2490,
     "active": true,
     "sort_order": 0
   },
   {
-    "id": "1a24b80e-fa11-4e8d-a11c-048e953cbde5",
+    "id": "e56b12e0-23b8-46b5-9533-cb2fae3ede78",
+    "name": "Gin Rickey",
     "category": "COFFEE HOUSE • Drinks Alcoólicos",
+    "price_cents": 2390,
+    "active": true,
+    "sort_order": 0
+  },
+  {
+    "id": "1a24b80e-fa11-4e8d-a11c-048e953cbde5",
     "name": "Jamerson Pêssego & Lime",
+    "category": "COFFEE HOUSE • Drinks Alcoólicos",
     "price_cents": 2990,
     "active": true,
     "sort_order": 0
   },
   {
+    "id": "8338f8da-e433-40d0-bd51-f2fc4ba002db",
+    "name": "Latte Art 1178",
+    "category": "CAFÉ • Cafés e Bebidas Quentes",
+    "price_cents": 1390,
+    "active": true,
+    "sort_order": 7
+  },
+  {
+    "id": "120ca94f-5925-420c-8522-972555a27b4a",
+    "name": "Leite e Canela",
+    "category": "CAFÉ • Cafés e Bebidas Quentes",
+    "price_cents": 890,
+    "active": true,
+    "sort_order": 8
+  },
+  {
     "id": "b0d1ba24-9688-4d18-9b39-263e55a2367c",
-    "category": "COFFEE HOUSE • Drinks sem Álcool",
     "name": "Limão Tropical",
+    "category": "COFFEE HOUSE • Drinks sem Álcool",
     "price_cents": 1390,
     "active": true,
     "sort_order": 0
   },
   {
     "id": "b811a7d6-25ee-4a2b-a50f-4cf2bacfbacf",
-    "category": "COFFEE HOUSE • Drinks sem Álcool",
     "name": "Maracujá Tropical",
+    "category": "COFFEE HOUSE • Drinks sem Álcool",
     "price_cents": 1390,
     "active": true,
     "sort_order": 0
   },
   {
+    "id": "c406974b-65ab-4289-9a47-1e0ac2d06832",
+    "name": "Mini Pão de Mel de Café",
+    "category": "CAFÉ • Confeitaria",
+    "price_cents": 990,
+    "active": true,
+    "sort_order": 0
+  },
+  {
+    "id": "560729aa-9072-4fbc-b306-f3e53e24fd48",
+    "name": "Mini Pão de Mel de Doce de Leite",
+    "category": "CAFÉ • Confeitaria",
+    "price_cents": 990,
+    "active": true,
+    "sort_order": 0
+  },
+  {
+    "id": "da53e562-0d92-43e1-861d-cd741ed21b78",
+    "name": "Misto Canastra 1178",
+    "category": "CAFÉ • Salgados",
+    "price_cents": 1890,
+    "active": true,
+    "sort_order": 14
+  },
+  {
     "id": "49a1f1d3-6944-4286-a2e4-97cffc2dc7a2",
-    "category": "COFFEE HOUSE • Drinks sem Álcool",
     "name": "Morango Tropical",
+    "category": "COFFEE HOUSE • Drinks sem Álcool",
     "price_cents": 1490,
     "active": true,
     "sort_order": 9
   },
   {
-    "id": "b78a24f3-44c5-4ba0-a7b5-c000e8dceffc",
-    "category": "COFFEE HOUSE • Petiscos — Batatas",
-    "name": "Batatas Crocantes 1178",
-    "price_cents": 1290,
+    "id": "f6cec94f-b4dc-4c56-a9bf-49f4e83e23b8",
+    "name": "Pão de Batata com Requeijão",
+    "category": "CAFÉ • Salgados",
+    "price_cents": 690,
+    "active": true,
+    "sort_order": 12
+  },
+  {
+    "id": "7f891078-afbb-4baa-905b-dfc925e15e0c",
+    "name": "Pão de Queijo 90 g",
+    "category": "CAFÉ • Salgados",
+    "price_cents": 400,
+    "active": true,
+    "sort_order": 10
+  },
+  {
+    "id": "74aba9dc-3324-4fcb-90a9-8bfc933e145b",
+    "name": "Pão francês com Queijo Canastra & Presunto",
+    "category": "CAFÉ • Salgados",
+    "price_cents": 990,
+    "active": true,
+    "sort_order": 0
+  },
+  {
+    "id": "9e0d939a-eb61-4b83-a29a-93bc0a1b8656",
+    "name": "Pão Francês na Chapa com requeijão",
+    "category": "CAFÉ • Salgados",
+    "price_cents": 790,
+    "active": true,
+    "sort_order": 13
+  },
+  {
+    "id": "6f951d49-cab7-4382-ba98-000f345d0645",
+    "name": "Suco de Uva em Lata",
+    "category": "COFFEE HOUSE • Bebidas",
+    "price_cents": 700,
     "active": true,
     "sort_order": 0
   },
   {
     "id": "953a9be2-83fd-49cd-92f9-d32d18a70446",
-    "category": "COFFEE HOUSE • Petiscos — Tábuas",
     "name": "Tábua 1178 — Individual",
+    "category": "COFFEE HOUSE • Petiscos — Tábuas",
     "price_cents": 3590,
     "active": true,
     "sort_order": 0
   },
   {
     "id": "a1606d63-1b55-47da-915b-e1554bcfc80f",
-    "category": "COFFEE HOUSE • Petiscos — Tábuas",
     "name": "Tábua 1178 — Para Compartilhar",
+    "category": "COFFEE HOUSE • Petiscos — Tábuas",
     "price_cents": 5390,
     "active": true,
     "sort_order": 0
@@ -336,11 +344,11 @@
     "sort_order": 0
   },
   {
-    "id": "f63c4966-9988-4347-8c77-1a61913f4f99",
-    "name": "Brownie Meio Amargo com Nutella e Morango",
-    "category": "CAFÉ • Confeitaria",
-    "price_cents": 1590,
+    "id": "8abb0c24-242d-4e95-96a1-d79f0c1ccde2",
+    "name": "Tortinha de Frango",
+    "category": "CAFÉ • Salgados",
+    "price_cents": 790,
     "active": true,
-    "sort_order": 0
+    "sort_order": 11
   }
 ]

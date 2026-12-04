@@ -86,8 +86,8 @@ test('all confirmed products are available and reconciliation has no price/missi
  const unique=[...new Map(Object.values(menus).flat().map(p=>[p.name,p])).values()];
  assert.deepEqual(unique.filter(p=>!availability(p,catalog,true).ok).map(p=>p.name).sort(),blocked);
  const rows=JSON.parse(fs.readFileSync(new URL('../docs/product-reconciliation.json',import.meta.url),'utf8'));
- assert.equal(rows.length,43);assert.equal(catalog.length,43);
- assert.equal(rows.filter(r=>r.situation==='igual').length,43);
+ assert.equal(rows.length,44);assert.equal(catalog.length,44);
+ assert.equal(rows.filter(r=>r.situation==='igual').length,44);
  assert.equal(rows.filter(r=>r.situation==='nome diferente').length,0);
  for(const item of unique){const r=rows.find(r=>r.product_id===item.productId);assert.equal(r.product_id,item.productId);assert.equal(item.name,r.supabase);assert.equal(r.site,item.name);assert.equal(r.site_price_cents,item.price);assert.equal(r.supabase_price_cents,item.price);}
 });
@@ -106,7 +106,7 @@ test('approved bread fillings and renamed nonalcoholic drink remain distinct fro
  const apple=menus.house.find(p=>p.productId==='49a1f1d3-6944-4286-a2e4-97cffc2dc7a2');
  const gin=menus.house.find(p=>p.productId==='e56b12e0-23b8-46b5-9533-cb2fae3ede78');
  assert.equal(bread.price,990);assert.match(bread.name,/Queijo Canastra & Presunto/);assert.equal(misto.price,1890);assert.notEqual(bread.productId,misto.productId);
- assert.equal(cream.price,790);assert.equal(apple.price,1490);assert.match(apple.note,/Drink sem álcool/);assert.equal(gin.price,2490);assert.notEqual(apple.productId,gin.productId);
+ assert.equal(cream.price,790);assert.equal(apple.price,1490);assert.match(apple.note,/Drink sem álcool/);assert.equal(gin.price,2390);assert.notEqual(apple.productId,gin.productId);
  for(const p of [bread,cream,apple])assert.equal(availability(p,catalog,true).ok,true);
  assert.equal(photoFileMap[bread.name],'image-8-.jpg');assert.equal(photoFileMap[cream.name],'image-7-.jpg');
 });
@@ -149,4 +149,9 @@ test('G and P have no image until owner supplies real photos',()=>{
 test('approved brownie has a real active UUID and 1590-cent price',()=>{
  const p=menus.cafe.find(p=>p.productId==='f63c4966-9988-4347-8c77-1a61913f4f99');assert.equal(p.name,'Brownie Meio Amargo com Nutella e Morango');assert.equal(p.price,1590);assert.equal(p.mappingReviewed,true);
  const catalog=JSON.parse(fs.readFileSync(new URL('fixtures/products.json',import.meta.url),'utf8'));assert.equal(availability(p,catalog,true).ok,true);assert.equal(photoFileMap[p.name],'./assets/menu/brownie-nutella-morango-aprovado.webp');
+});
+
+test('tea uses the same active database product at 590 cents in Cafeteria only',()=>{
+ const p=menus.cafe.find(p=>p.productId==='dfcfa6f2-3cc4-42a0-a254-38c26b8f86c1');assert.equal(p.name,'Chá');assert.equal(p.price,590);assert.equal(photoFileMap[p.name],undefined);assert(!menus.house.some(x=>x.productId===p.productId));
+ const db=JSON.parse(fs.readFileSync(new URL('fixtures/products.json',import.meta.url),'utf8'));const real=db.find(x=>x.id===p.productId);assert.equal(real.category,'CAFÉ • Cafés e Bebidas Quentes');assert.equal(availability(p,db,true).ok,true);
 });

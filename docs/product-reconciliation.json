@@ -72,6 +72,15 @@
     "review": "mapeado"
   },
   {
+    "site": "Chá",
+    "site_price_cents": 590,
+    "supabase": "Chá",
+    "supabase_price_cents": 590,
+    "product_id": "dfcfa6f2-3cc4-42a0-a254-38c26b8f86c1",
+    "situation": "igual",
+    "review": "mapeado"
+  },
+  {
     "site": "Croissant Canastra",
     "site_price_cents": 1990,
     "supabase": "Croissant Canastra",
@@ -306,10 +315,10 @@
     "review": "mapeado"
   },
   {
-    "site": "Gin Beefeater & Limão",
-    "site_price_cents": 2490,
-    "supabase": "Gin Beefeater & Limão",
-    "supabase_price_cents": 2490,
+    "site": "Gin Rickey",
+    "site_price_cents": 2390,
+    "supabase": "Gin Rickey",
+    "supabase_price_cents": 2390,
     "product_id": "e56b12e0-23b8-46b5-9533-cb2fae3ede78",
     "situation": "igual",
     "review": "mapeado"

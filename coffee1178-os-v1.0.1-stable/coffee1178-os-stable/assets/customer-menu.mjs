@@ -58,6 +58,13 @@ export const menus = {
       "mappingReviewed": true
     },
     {
+      "name": "Chá",
+      "price": 590,
+      "note": "",
+      "productId": "dfcfa6f2-3cc4-42a0-a254-38c26b8f86c1",
+      "mappingReviewed": true
+    },
+    {
       "name": "Croissant Canastra",
       "price": 1990,
       "note": "Croissant amanteigado com queijo Canastra, de sabor marcante e identidade mineira.",
@@ -246,8 +253,8 @@ export const menus = {
       "mappingReviewed": true
     },
     {
-      "name": "Gin Beefeater & Limão",
-      "price": 2490,
+      "name": "Gin Rickey",
+      "price": 2390,
       "note": "Preparado com Beefeater London Dry Gin, de perfil clássico e marcante.",
       "productId": "e56b12e0-23b8-46b5-9533-cb2fae3ede78",
       "mappingReviewed": true
@@ -388,7 +395,7 @@ export const photoFileMap = {
   "Bolo de Chocolate Artesanal": "image-20261103-145752-.jpg",
   "Aperol Spritz": "aperol.jpg",
   "Caffè d'Oro 43": "caffe-doro.jpg",
-  "Gin Beefeater & Limão": "firenze.jpg",
+  "Gin Rickey": "firenze.jpg",
   "Gin Beefeater & Tônica": "./assets/menu/gin-tonica.png",
   "Gin Beefeater tropical": "tropical.jpg",
   "Maracujá Tropical": "tabua-p.jpg",
