@@ -130,8 +130,8 @@ test('Tial Kids is available in both sections at 450 cents without photo',()=>{
 
 test('both tables describe only the confirmed current accompaniments',()=>{
  for(const p of menus.house.filter(p=>['a1606d63-1b55-47da-915b-e1554bcfc80f','953a9be2-83fd-49cd-92f9-d32d18a70446'].includes(p.productId))){
-  for(const text of ['Queijo em cubos','amendoim crocante verde','anéis de cebola','salaminho','pão de alho','azeitonas','biscoitos redondos de água e sal','maionese e ketchup picante','morangos','uvas','torradinhas','peito de peru','tomatinhos'])assert(p.note.includes(text));
-  assert(!p.note.includes('Doritos'));assert(!p.note.includes('agridoce'));
+  for(const text of ['Queijo em cubos','amendoim crocante verde','anéis de cebola','salaminho','pão de alho','azeitonas','biscoitos redondos de água e sal','molho rosé picante','morangos','uvas','torradinhas','peito de peru','tomatinhos'])assert(p.note.includes(text));
+  assert(!p.note.includes('Doritos'));assert(!p.note.includes('agridoce'));assert(!/maionese|ketchup/i.test(p.note));
  }
 });
 

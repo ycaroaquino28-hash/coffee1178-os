@@ -289,7 +289,7 @@ export const menus = {
     {
       "name": "Tábua 1178 — Para Compartilhar",
       "price": 5390,
-      "note": "Queijo em cubos, amendoim crocante verde, anéis de cebola, salaminho, pão de alho, azeitonas, biscoitos redondos de água e sal, morangos, uvas, torradinhas, peito de peru, tomatinhos e molho rosé picante (maionese e ketchup picante).",
+      "note": "Queijo em cubos, amendoim crocante verde, anéis de cebola, salaminho, pão de alho, azeitonas, biscoitos redondos de água e sal, morangos, uvas, torradinhas, peito de peru, tomatinhos e molho rosé picante.",
       "productId": "a1606d63-1b55-47da-915b-e1554bcfc80f",
       "mappingReviewed": true,
       "photoStatus": "Foto em atualização",
@@ -298,7 +298,7 @@ export const menus = {
     {
       "name": "Tábua 1178 — Individual",
       "price": 3590,
-      "note": "Queijo em cubos, amendoim crocante verde, anéis de cebola, salaminho, pão de alho, azeitonas, biscoitos redondos de água e sal, morangos, uvas, torradinhas, peito de peru, tomatinhos e molho rosé picante (maionese e ketchup picante).",
+      "note": "Queijo em cubos, amendoim crocante verde, anéis de cebola, salaminho, pão de alho, azeitonas, biscoitos redondos de água e sal, morangos, uvas, torradinhas, peito de peru, tomatinhos e molho rosé picante.",
       "photoStatus": "Foto em atualização",
       "productId": "953a9be2-83fd-49cd-92f9-d32d18a70446",
       "mappingReviewed": true,
