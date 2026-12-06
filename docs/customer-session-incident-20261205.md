@@ -30,3 +30,12 @@ Banco, RPCs, RLS, schema, preços, produtos, fotos, tokens QR e código do Coffe
 - Regressões locais de QR/mesa, carrinho/observações, botão em mobile/paisagem/tela reduzida, catálogo e status usam mocks; nenhuma dessas rotinas criou pedidos em produção.
 - Chromium com viewport e user agent de iPhone não é um iPhone físico nem Safari/WebKit. Falta observação do próximo atendimento real no aparelho afetado; não se afirma resolução de toda falha possível de operadora/rede.
 - Publicação deve ser conferida na URL oficial, mantendo o redirecionamento antigo do Instagram e a configuração Supabase de produção.
+
+
+## Mesa 03 — reentrada em 6 de dezembro
+
+Consulta somente leitura confirmou QR ativo, sem expiração, e duas sessões revogadas no fechamento da mesa às 12:52 UTC. A visita encerrada continuava persistida no navegador; recarregar `/pedido` não deve reabrir uma visita sem o QR.
+
+A releitura real do QR agora inicia uma nova identidade anônima somente se `start_customer_session` retornar `CUSTOMER_SESSION_INVALID`, após validar o token no servidor, e não houver envio pendente. A tentativa é limitada a uma reinicialização. QR inválido, mesa diferente (`CUSTOMER_TABLE_LOCKED`) ou aguardando pagamento não permitem essa recuperação. Nenhuma sessão revogada é reativada; não há mudanças no banco, RPCs, QR ou app operacional.
+
+Testes com SDK real e HTTP simulado cobrem releitura, recarga sem token, confirmação pendente, QR inválido, mesa diferente e indisponível. Teste em aparelho físico com o QR impresso ainda depende da conferência no local.

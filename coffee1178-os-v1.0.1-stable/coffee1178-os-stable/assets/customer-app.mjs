@@ -159,7 +159,7 @@ function offerRecovery(error){
   };
  }
 }
-async function boot(qrToken){
+async function boot(qrToken, freshVisit=false){
  ui.cartBtn.hidden=!orderingMode;
  ui.cartBtn.disabled=!orderingMode;
  const footer=ui.cartBtn.closest('.bar');if(footer)footer.hidden=!orderingMode;
@@ -189,7 +189,16 @@ async function boot(qrToken){
   // Load the durable confirmation before server validation, so a closed session
   // cannot offer a new identity while an earlier submission is still uncertain.
   if(sender.pending)cart=Object.fromEntries(sender.pending.items.map(i=>[i.product_id,{quantity:i.quantity,note:i.note||''}]));
-  const started=await customerApi.call('start_customer_session',{p_token:token});if(started.error)throw started.error;
+  const started=await customerApi.call('start_customer_session',{p_token:token});
+  // A freshly scanned QR is server-validated before SESSION_INVALID is returned.
+  // Only restart a closed visit on that scan, never on a tokenless reload or
+  // while an earlier submission is uncertain. Never bypass TABLE_LOCKED.
+  if(started.error?.message==='CUSTOMER_SESSION_INVALID' && token && !freshVisit && !sender.pending){
+   const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;
+   sender=null;customerApi=null;orders=[];acknowledgedOrders.clear();renderOrders();
+   return await boot(token,true);
+  }
+  if(started.error)throw started.error;
   const menu=await customerApi.call('get_customer_menu');if(menu.error)throw menu.error;
   catalog=menu.data||[];connected=true;
   ui.tableLabel.textContent=`Mesa ${String(started.data.table_number).padStart(2,'0')}`;

@@ -25,7 +25,10 @@ def handle(route):
  req=route.request;path=urlsplit(req.url).path
  def reply(body,status=200):route.fulfill(status=status,content_type='application/json',body=json.dumps(body),headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
  if req.method=='OPTIONS':return reply({})
- if path=='/auth/v1/signup':return reply(session())
+ if path=='/auth/v1/signup':
+  state['signups']=state.get('signups',0)+1
+  return reply(session())
+ if path=='/auth/v1/logout':return reply({})
  if path=='/auth/v1/token':state['refreshes']+=1;return reply(session())
  if path=='/auth/v1/user':return reply(session()['user'])
  if not path.startswith('/rest/v1/rpc/'):raise AssertionError(path)
@@ -33,6 +36,10 @@ def handle(route):
  state['calls'].append((name,args,bearer))
  if state['deny']:return reply({'code':'42501','message':'permission denied for function '+name},401)
  if name=='start_customer_session':
+  if state.get('start_error'):return reply({'code':'P0001','message':state['start_error']},400)
+  if state.get('rescan_once'):
+   state['rescan_once']=False;state['closed']=False
+   return reply({'code':'P0001','message':'CUSTOMER_SESSION_INVALID'},400)
   if state['closed']:return reply({'code':'P0001','message':'CUSTOMER_SESSION_INVALID'},400)
   return reply({'table_number':1,'table_name':'Mesa 01'})
  if name=='get_customer_menu':
@@ -92,8 +99,32 @@ with sync_playwright() as p:
  assert not page.locator('#newVisit').is_visible()
  assert page.evaluate("JSON.parse(localStorage.getItem('coffee1178.customer.pending.'+"+json.dumps(uid)+"))")['key']==pending_before_reload['key']
  assert len(state['orders'])==2
+ # A rescanned QR must NOT abandon an uncertain submission.
+ signups=state['signups'];page.goto(url+'/pedido?t='+'a'*64)
+ page.wait_for_function("document.getElementById('customerMessage').textContent.includes('envio aguardando confirmação')")
+ assert state['signups']==signups
+ # A closed visit WITHOUT pending submission can restart on an actual rescan.
+ page.evaluate("localStorage.removeItem('coffee1178.customer.pending.'+"+json.dumps(uid)+")")
+ state['rescan_once']=True
+ page.goto(url+'/pedido?t='+'a'*64)
+ page.wait_for_function("document.getElementById('tableLabel').textContent==='Mesa 01'",timeout=60000)
+ assert state['signups']==signups+1
+ assert page.locator('.product button').first.is_enabled()
+ assert len(state['orders'])==2 # No automatic order submission.
+ # Reloading without a QR cannot restart an ended session.
+ state['closed']=True;signups=state['signups'];page.reload()
+ page.wait_for_function("document.getElementById('customerMessage').textContent.includes('sessão expirou')")
+ assert state['signups']==signups
+ for blocked in ['CUSTOMER_QR_INVALID','CUSTOMER_TABLE_LOCKED','CUSTOMER_TABLE_UNAVAILABLE']:
+  state['start_error']=blocked
+  page.goto(url+'/pedido?t='+'a'*64)
+  page.wait_for_timeout(700)
+  assert state['calls'][-1][0]=='start_customer_session'
+  assert state['signups']==signups
+  assert not page.locator('.product button').first.is_enabled()
+ state.pop('start_error')
  assert all(c[2].startswith('Bearer eyJ') for c in state['calls'])
  assert not errors,errors
- print('PASS real Supabase 2.57.4 SDK: explicit bearer, 401/42501 menu recovery; order retry same key with one created mock order; persistent denial preserves cart and shows clickable in-cart recovery; same identity restored. Chromium mobile/iPhone UA, not physical iOS. All HTTP auth/RPCs mocked; no production writes.')
+ print('PASS QR rescan after ended visit; no restart on tokenless reload, pending order, invalid QR, different table or unavailable table. PASS real Supabase 2.57.4 SDK: explicit bearer, 401/42501 menu recovery; order retry same key with one created mock order; persistent denial preserves cart and shows clickable in-cart recovery; same identity restored. Chromium mobile/iPhone UA, not physical iOS. All HTTP auth/RPCs mocked; no production writes.')
  browser.close()
 server.shutdown()
