@@ -1,4 +1,5 @@
 """Two original frontends, shared local mock RPCs. No Supabase writes or live auth."""
+from customer_sdk_mock import with_authorization
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from threading import Thread,Lock
@@ -89,6 +90,7 @@ export function createClient(url,key,options){
  };
 }
 '''
+sdk=with_authorization(sdk)
 with sync_playwright() as p:
  customer_browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
  operator_browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
@@ -147,7 +149,7 @@ with sync_playwright() as p:
  assert customer.evaluate('() => window.testReads')==before
  customer.evaluate("() => {window.testHidden=false;document.dispatchEvent(new Event('visibilitychange'))}")
  customer.wait_for_function('before => window.testReads>before',arg=before,timeout=2500)
- customer.get_by_role('button',name='Coffee & House',exact=True).click();assert card.evaluate("e=>getComputedStyle(e).color==='rgb(247, 239, 230)'");card.screenshot(path='/tmp/coffee-house-delivered-timeline.png')
+ customer.get_by_role('button',name='Coffee & House',exact=True).click();assert card.evaluate("e=>{const p=document.createElement('i');p.style.color='var(--dark)';document.body.append(p);const expected=getComputedStyle(p).color;p.remove();return getComputedStyle(e).color===expected}");card.screenshot(path='/tmp/coffee-house-delivered-timeline.png')
  assert customer.evaluate('() => document.documentElement.scrollWidth<=innerWidth')
  assert not errors,errors
  print('PASS immediate acknowledged order; independent statuses; cancellation; 5s polling; no overlap under a 6.2s response; no client reload. Offline/background polling paused and resumed. LOCAL MOCK ONLY: live staging authentication not exercised.')

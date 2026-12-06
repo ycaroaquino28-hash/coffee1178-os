@@ -1,11 +1,12 @@
+import {CustomerSessionRpc,customerErrorText as errorText} from './customer-session.mjs?v=session-recovery-20261206-01';
 import {isOrderingEntry} from './customer-entry.mjs?v=public-menu-20261106-01';
 import {menus,photoFileMap} from './customer-menu.mjs?v=chas-beefeater-20261204-10';
 import {availability,buildItems,OrderSender,money,escapeHtml as esc,statusLabel,MAX_UNITS,MAX_LINES,MAX_QUANTITY,MAX_NOTE} from './customer-core.mjs?v=tracking-20261106-01';
 import {renderOrderTracking,mergeAcknowledgedOrders,POLL_INTERVAL_MS} from './customer-tracking.mjs?v=tracking-20261106-01';
 const $=id=>document.getElementById(id);
-const ui=Object.fromEntries(['cafeTab','houseTab','title','hint','products','count','cartItems','cartTotal','cartBtn','closeCart','overlay','sendOrder','sendMessage','customerMessage','tableLabel','connectionNote','orderStatus','newVisit'].map(id=>[id,$(id)]));
+const ui=Object.fromEntries(['cafeTab','houseTab','title','hint','products','count','cartItems','cartTotal','cartBtn','closeCart','overlay','sendOrder','sendMessage','customerMessage','tableLabel','connectionNote','orderStatus','newVisit','cartRecovery'].map(id=>[id,$(id)]));
 const orderingMode=isOrderingEntry(location.pathname,location.search);
-let active='cafe',cart={},catalog=[],connected=false,sender=null,client=null,orders=[],statusTimer,refreshing=false;
+let active='cafe',cart={},catalog=[],connected=false,sender=null,client=null,customerApi=null,entryToken=null,orders=[],statusTimer,refreshing=false;
 let lastFocus;
 let statusFailures=0,renderedOrdersMarkup='';
 const acknowledgedOrders=new Map();
@@ -66,14 +67,9 @@ document.addEventListener('keydown',e=>{
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
  }
 });
-function errorText(error){
- const code=error?.message||'';
- const known={CUSTOMER_QR_INVALID:'QR inválido ou desativado. Consulte a equipe.',CUSTOMER_TABLE_LOCKED:'Esta sessão já pertence a outra mesa. Consulte a equipe.',CUSTOMER_SESSION_INVALID:'Sua sessão expirou ou foi encerrada. Leia novamente o QR da mesa para iniciar uma nova visita.',CUSTOMER_TABLE_UNAVAILABLE:'Mesa em fechamento. Consulte a equipe.',CUSTOMER_AUTH_REQUIRED:'Não foi possível validar sua sessão de cliente.',CUSTOMER_PRODUCT_UNAVAILABLE:'Um produto ficou indisponível. Consulte a equipe.',CUSTOMER_RATE_LIMIT:'Aguarde alguns segundos e confirme novamente.',CUSTOMER_ORDER_LIMIT:'Limite de pedidos desta sessão atingido. Consulte a equipe.',CUSTOMER_PRICE_CHANGED:'O preço mudou antes da confirmação. Nenhum pedido foi criado. Consulte a equipe.',CUSTOMER_IDEMPOTENCY_CONFLICT:'O envio anterior precisa ser conferido com a equipe.'};
- return known[code]||'Não foi possível confirmar. Confira a conexão e tente novamente; o mesmo envio não será duplicado.';
-}
 function invalidate(error){
  if(['CUSTOMER_SESSION_INVALID','CUSTOMER_AUTH_REQUIRED','CUSTOMER_TABLE_LOCKED','CUSTOMER_QR_INVALID'].includes(error?.message)){
-  connected=false;clearTimeout(statusTimer);render();renderCart();msg(errorText(error));
+  connected=false;clearTimeout(statusTimer);render();renderCart();msg(errorText(error));offerRecovery(error);
  }
 }
 function renderOrders(){
@@ -85,7 +81,7 @@ async function refreshStatus(){
  if(!connected||refreshing||document.hidden||!navigator.onLine)return;
  refreshing=true;clearTimeout(statusTimer);
  try{
-  const {data,error}=await client.rpc('get_customer_orders');if(error)throw error;
+  const {data,error}=await customerApi.call('get_customer_orders');if(error)throw error;
   orders=mergeAcknowledgedOrders(data||[],acknowledgedOrders);statusFailures=0;
   renderOrders();ui.connectionNote.textContent='Pedidos enviados para a equipe da Coffee 1178.';
  }catch(error){statusFailures++;invalidate(error);ui.connectionNote.textContent='Acompanhamento indisponível. Tentaremos novamente.';}
@@ -103,7 +99,7 @@ ui.sendOrder.onclick=async()=>{
  // the exact original payload/key even if the menu subsequently changed.
  try{
   if(!sender.pending){
-   const {data,error}=await client.rpc('get_customer_menu');if(error)throw error;catalog=data||[];
+   const {data,error}=await customerApi.call('get_customer_menu');if(error)throw error;catalog=data||[];
    buildItems(cart);
    for(const id of Object.keys(cart))if(!availability(visualById(id),catalog,true).ok)throw new Error('CUSTOMER_PRODUCT_UNAVAILABLE');
   }
@@ -125,6 +121,44 @@ ui.sendOrder.onclick=async()=>{
 document.addEventListener('visibilitychange',()=>{clearTimeout(statusTimer);if(!document.hidden)refreshStatus();});
 window.addEventListener('online',()=>{if(connected)refreshStatus();});
 window.addEventListener('offline',()=>{clearTimeout(statusTimer);ui.connectionNote.textContent='Sem conexão. Nenhum pedido será enviado automaticamente.';});
+function offerRecovery(error){
+ if(error?.message==='CUSTOMER_AUTH_REQUIRED' && customerApi){
+  ui.newVisit.textContent='Revalidar sessão';ui.newVisit.hidden=false;ui.cartRecovery.hidden=false;ui.cartRecovery.onclick=()=>ui.newVisit.click();
+  ui.newVisit.onclick=async()=>{
+   ui.newVisit.disabled=true;ui.cartRecovery.disabled=true;
+   try{
+    await customerApi.renew();
+    const started=await customerApi.call('start_customer_session',{p_token:null});if(started.error)throw started.error;
+    const menu=await customerApi.call('get_customer_menu');if(menu.error)throw menu.error;
+    catalog=menu.data||[];connected=true;ui.tableLabel.textContent=`Mesa ${String(started.data.table_number).padStart(2,'0')}`;
+    if(!sender){
+     sender=new OrderSender({rpc:(...args)=>customerApi.call(...args),storage:localStorage,storageKey:`coffee1178.customer.pending.${customerApi.userId}`});
+     if(sender.pending)cart=Object.fromEntries(sender.pending.items.map(i=>[i.product_id,{quantity:i.quantity,note:i.note||''}]));
+    }
+    ui.newVisit.hidden=true;ui.cartRecovery.hidden=true;ui.sendMessage.textContent='';msg('Sessão revalidada. Confira o carrinho e toque em Enviar pedido.');render();renderCart();await refreshStatus();
+   }catch(error){connected=false;ui.sendMessage.textContent=errorText(error);msg(errorText(error));offerRecovery(error);}
+   finally{ui.newVisit.disabled=false;ui.cartRecovery.disabled=false;}
+  };
+ }else if(error?.message==='CUSTOMER_SESSION_INVALID' && client){
+  ui.cartRecovery.hidden=true;
+  if(sender?.pending){
+   ui.newVisit.hidden=true;ui.cartRecovery.hidden=true;const notice='Sua sessão foi encerrada e há um envio aguardando confirmação. Consulte a equipe antes de iniciar outra visita.';msg(notice);ui.sendMessage.textContent=notice;return;
+  }
+  if(!entryToken){ui.newVisit.hidden=true;return;}
+  ui.newVisit.textContent='Iniciar nova visita';ui.newVisit.hidden=false;
+  ui.newVisit.onclick=async()=>{
+   if(sender?.pending)return;
+   ui.newVisit.disabled=true;ui.cartRecovery.disabled=true;
+   try{
+    const token=entryToken;
+    const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;
+    sender=null;customerApi=null;cart={};orders=[];acknowledgedOrders.clear();renderOrders();ui.newVisit.hidden=true;
+    await boot(token);
+   }catch(error){msg(errorText(error));}
+   finally{ui.newVisit.disabled=false;ui.cartRecovery.disabled=false;}
+  };
+ }
+}
 async function boot(qrToken){
  ui.cartBtn.hidden=!orderingMode;
  ui.cartBtn.disabled=!orderingMode;
@@ -138,6 +172,7 @@ async function boot(qrToken){
   return; // Do not load the SDK, read saved auth or call any customer RPC.
  }
  const params=new URLSearchParams(location.search),token=qrToken ?? params.get('t');
+ entryToken=token;
  if(token!==null&&!/^[0-9a-f]{64}$/.test(token)){msg('QR inválido. Use o QR da sua mesa.');return;}
  // Remove the bearer QR from browser history before loading any external SDK.
  if(token!==null){params.delete('t');history.replaceState(null,'','/pedido'+(params.size?'?'+params:'')+location.hash);}
@@ -149,28 +184,21 @@ async function boot(qrToken){
   let {data:{session},error}=await client.auth.getSession();if(error)throw error;
   if(!session){if(!token){msg('Escaneie o QR da sua mesa para iniciar.');return;}const res=await client.auth.signInAnonymously();if(res.error)throw res.error;session=res.data.session;}
   if(!session?.user?.is_anonymous)throw new Error('CUSTOMER_AUTH_REQUIRED');
-  const started=await client.rpc('start_customer_session',{p_token:token});if(started.error)throw started.error;
-  const menu=await client.rpc('get_customer_menu');if(menu.error)throw menu.error;
+  customerApi=new CustomerSessionRpc({auth:client.auth,rpc:(...args)=>client.rpc(...args),userId:session.user.id});
+  sender=new OrderSender({rpc:(...args)=>customerApi.call(...args),storage:localStorage,storageKey:`coffee1178.customer.pending.${session.user.id}`});
+  // Load the durable confirmation before server validation, so a closed session
+  // cannot offer a new identity while an earlier submission is still uncertain.
+  if(sender.pending)cart=Object.fromEntries(sender.pending.items.map(i=>[i.product_id,{quantity:i.quantity,note:i.note||''}]));
+  const started=await customerApi.call('start_customer_session',{p_token:token});if(started.error)throw started.error;
+  const menu=await customerApi.call('get_customer_menu');if(menu.error)throw menu.error;
   catalog=menu.data||[];connected=true;
   ui.tableLabel.textContent=`Mesa ${String(started.data.table_number).padStart(2,'0')}`;
-  sender=new OrderSender({rpc:(...args)=>client.rpc(...args),storage:localStorage,storageKey:`coffee1178.customer.pending.${session.user.id}`});
   if(sender.pending){cart=Object.fromEntries(sender.pending.items.map(i=>[i.product_id,{quantity:i.quantity,note:i.note||''}]));msg('Há um envio aguardando confirmação. Abra o carrinho para confirmar com segurança.');}
   else msg('Escolha seus produtos e envie o pedido.');
   render();await refreshStatus();
  }catch(error){
   connected=false;msg(errorText(error));render();
-  if(error?.message==='CUSTOMER_SESSION_INVALID' && token && client){
-   ui.newVisit.hidden=false;
-   ui.newVisit.onclick=async()=>{
-    ui.newVisit.disabled=true;
-    try{
-     const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;
-     sender=null;cart={};orders=[];acknowledgedOrders.clear();renderOrders();ui.newVisit.hidden=true;
-     await boot(token);
-    }catch(error){msg(errorText(error));}
-    finally{ui.newVisit.disabled=false;}
-   };
-  }
+  offerRecovery(error);
  }
 }
 boot();

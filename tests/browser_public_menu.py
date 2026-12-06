@@ -1,4 +1,5 @@
 """Regression: saved Mesa 02 must not leak into the public Instagram entry."""
+from customer_sdk_mock import with_authorization
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from threading import Thread
@@ -38,6 +39,7 @@ export function createClient(){
  };
 }
 '''.replace('PRODUCTS',json.dumps(products))
+sdk=with_authorization(sdk)
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
  context=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block')

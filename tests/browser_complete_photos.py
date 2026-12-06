@@ -1,4 +1,5 @@
 """Current photos in public and QR entry; local mock ordering only."""
+from customer_sdk_mock import with_authorization
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from threading import Thread
@@ -14,6 +15,7 @@ class Handler(SimpleHTTPRequestHandler):
   return super().do_GET()
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(site)));Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}'
 sdk='''export function createClient(){return {auth:{getSession:async()=>({data:{session:{user:{id:'mock-photo-user',is_anonymous:true}}}})},rpc:async(name,args)=>{if(name==='start_customer_session')return {data:{table_number:1}};if(name==='get_customer_menu')return {data:PRODUCTS};if(name==='get_customer_orders')return {data:[]};if(name==='create_customer_order'){window.testPayload=args;return {data:{id:'mock-brownie-order',number:88,total_cents:1590}}}throw Error(name)}}}'''.replace('PRODUCTS',json.dumps(products))
+sdk=with_authorization(sdk)
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);context=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
  context.route('**/config.js',lambda r:r.fulfill(content_type='application/javascript',body="window.COFFEE1178_CONFIG={SUPABASE_URL:'https://mock.supabase.co',SUPABASE_KEY:'public-test-key'};"))
