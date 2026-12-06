@@ -192,16 +192,22 @@ async function boot(qrToken, freshVisit=false){
   const started=await customerApi.call('start_customer_session',{p_token:token});
   // A QR scan validates the token first. For a different table the server
   // returns TABLE_LOCKED before checking whether the previous visit has ended.
-  // Ask about that existing visit WITHOUT the new token; an active visit still
-  // cannot move tables. A network/auth error must never imply an ended visit.
-  let endedVisit=started.error?.message==='CUSTOMER_SESSION_INVALID';
+  // Ask about that existing visit WITHOUT the new token. It can be left
+  // only if ended, or if the server confirms it has never placed any orders.
+  // This creates a distinct visit; it never reassigns the old session/table.
+  let restartableVisit=started.error?.message==='CUSTOMER_SESSION_INVALID';
   if(started.error?.message==='CUSTOMER_TABLE_LOCKED' && token && !freshVisit && !sender.pending){
    const previous=await customerApi.call('start_customer_session',{p_token:null});
-   endedVisit=previous.error?.message==='CUSTOMER_SESSION_INVALID';
+   restartableVisit=previous.error?.message==='CUSTOMER_SESSION_INVALID';
+   if(!previous.error){
+    const history=await customerApi.call('get_customer_orders');
+    if(history.error)throw history.error;
+    restartableVisit=Array.isArray(history.data) && history.data.length===0;
+   }
   }
-  // Only a server-confirmed ended visit can restart on a freshly scanned QR,
-  // never a tokenless reload or an uncertain submission; retry at most once.
-  if(endedVisit && token && !freshVisit && !sender.pending){
+  // Never infer an empty visit from a failed/malformed response, restart a
+  // tokenless reload or abandon an uncertain submission; retry at most once.
+  if(restartableVisit && token && !freshVisit && !sender.pending){
    const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;
    sender=null;customerApi=null;orders=[];acknowledgedOrders.clear();renderOrders();
    return await boot(token,true);

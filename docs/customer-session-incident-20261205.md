@@ -48,3 +48,12 @@ A mensagem seguinte (`CUSTOMER_TABLE_LOCKED`) revelou um segundo caminho: `start
 Inspeção somente leitura de `close_table_with_payment` e do trigger `customer_table_lifecycle` confirmou que a confirmação do pagamento fecha os pedidos, deixa a mesa livre e revoga as sessões ao transitar para `free`. A regra já existe para todas as mesas. Consultar apenas o cardápio pode ter sessão válida e mesa `free`; isso não representa exclusividade nem impede outro cliente de abrir seu QR.
 
 Testes com SDK real e respostas HTTP simuladas verificam recuperação na Mesa 03 e reentrada nas sete mesas, sem novos envios de pedidos. Não houve alteração em QR, funções, triggers, RLS, produtos ou aplicativo operacional; o teste físico com o QR colado permanece a confirmar no local.
+
+
+### Mesa 05 — visita anterior que apenas consultou o cardápio
+
+Relato seguinte confirmou `CUSTOMER_TABLE_LOCKED`. Inspeção somente leitura encontrou a Mesa 05 ocupada, QR ativo sem expiração, pedido `source=staff` em preparo e sessão de cliente sem pedidos. Nenhum pedido, conta ou sessão foi apagado ou alterado durante a investigação. Não é possível correlacionar o aparelho específico com os registros sem acesso ao seu navegador.
+
+A recuperação passa a consultar `get_customer_orders` da identidade anterior quando essa visita ainda é válida. Somente uma resposta bem-sucedida e exatamente um array vazio autoriza iniciar visita distinta com o QR recém-lido. A sessão antiga nunca muda de mesa. Histórico com pedidos, resposta inválida, erro de serviço, token inválido e envio local pendente continuam impedindo a troca. Pedidos lançados pela equipe na mesa de destino não bloqueiam um cliente de entrar; não são reenviados nem alterados.
+
+Testes do SDK real com HTTP simulado cobrem primeiro Mesa 05 e depois as sete mesas, visitas vazias, histórico indisponível/malformado, envio pendente e preservação dos pedidos existentes. Não houve mudanças em RPCs, schema, RLS, QR, preços ou aplicativo operacional. A confirmação no telefone e QR físicos continua pendente.

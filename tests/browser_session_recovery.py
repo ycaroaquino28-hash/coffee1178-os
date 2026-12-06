@@ -47,7 +47,10 @@ def handle(route):
   if not state['menu_denied']:
    state['menu_denied']=True;return reply({'code':'42501','message':'permission denied for function get_customer_menu'},401)
   return reply(products)
- if name=='get_customer_orders':return reply(list(state['orders'].values()))
+ if name=='get_customer_orders':
+  if state.get('history_error'):return reply({'code':'P0001','message':'HISTORY_TEMPORARILY_UNAVAILABLE'},503)
+  if state.get('history_malformed'):return reply(None)
+  return reply([] if state.get('empty_history') else list(state['orders'].values()))
  if name=='create_customer_order':
   state['writes'].append(args)
   if state['deny_write']:return reply({'code':'42501','message':'permission denied for function create_customer_order'},401)
@@ -121,7 +124,7 @@ with sync_playwright() as p:
   state['start_error']=blocked
   page.goto(url+'/pedido?t='+'a'*64)
   page.wait_for_timeout(700)
-  assert state['calls'][-1][0]=='start_customer_session'
+  assert state['calls'][-1][0] in ['start_customer_session','get_customer_orders']
   assert state['signups']==signups
   assert not page.locator('.product button').first.is_enabled()
  state.pop('start_error')
@@ -145,8 +148,39 @@ with sync_playwright() as p:
   assert state['signups']==signups+1
   assert page.locator('.product button').first.is_enabled()
  assert len(state['writes'])==writes
+ # A pending submission also blocks leaving an ACTIVE empty visit.
+ page.evaluate("p=>localStorage.setItem('coffee1178.customer.pending.'+p.uid,JSON.stringify(p.pending))",{'uid':uid,'pending':pending_before_reload})
+ page.goto('about:blank') # Stop polling in the previous document before counting recovery calls.
+ state.update(start_error='CUSTOMER_TABLE_LOCKED',closed=False,empty_history=True)
+ signups=state['signups'];before=len(state['calls'])
+ page.goto(url+'/pedido?t='+'c'*64)
+ page.wait_for_timeout(900)
+ assert state['signups']==signups
+ assert not any(c[0]=='get_customer_orders' for c in state['calls'][before:])
+ assert page.evaluate("JSON.parse(localStorage.getItem('coffee1178.customer.pending.'+"+json.dumps(uid)+"))")['key']==pending_before_reload['key']
+ page.evaluate("localStorage.removeItem('coffee1178.customer.pending.'+"+json.dumps(uid)+")")
+ # Failed/malformed history is NOT evidence of an empty visit.
+ for failure in ['history_error','history_malformed']:
+  state.update(start_error='CUSTOMER_TABLE_LOCKED',closed=False,empty_history=True)
+  state[failure]=True;signups=state['signups']
+  page.goto(url+'/pedido?t='+'c'*64)
+  page.wait_for_timeout(900)
+  assert state['signups']==signups
+  assert not page.locator('.product button').first.is_enabled()
+  state.pop(failure)
+ # An active visit that only viewed a menu must not trap the next QR scan.
+ # Start a distinct visit for occupied Mesa 05, without touching existing orders.
+ for number in [5,1,2,3,4,6,7]:
+  state.update(start_error='CUSTOMER_TABLE_LOCKED',closed=False,empty_history=True,release_stale=True,table_number=number)
+  signups=state['signups'];before=len(state['calls'])
+  page.goto(url+'/pedido?t='+format(number+10,'064x'))
+  page.wait_for_function("n=>document.getElementById('tableLabel').textContent==='Mesa '+String(n).padStart(2,'0')",arg=number)
+  assert state['signups']==signups+1
+  assert any(c[0]=='get_customer_orders' for c in state['calls'][before:])
+  assert page.locator('.product button').first.is_enabled()
+ assert len(state['writes'])==writes and len(state['orders'])==2
  assert all(c[2].startswith('Bearer eyJ') for c in state['calls'])
  assert not errors,errors
- print('PASS ended visit from a different table recovers Mesa 03 and shared reentry for tables 01–07; active different-table binding stays blocked. PASS QR rescan after ended visit; no restart on tokenless reload, pending order, invalid QR, different table or unavailable table. PASS real Supabase 2.57.4 SDK: explicit bearer, 401/42501 menu recovery; order retry same key with one created mock order; persistent denial preserves cart and shows clickable in-cart recovery; same identity restored. Chromium mobile/iPhone UA, not physical iOS. All HTTP auth/RPCs mocked; no production writes.')
+ print('PASS Mesa 05 and all seven QR entries recover empty visits; failed/malformed history blocks restart; existing mock orders unchanged. PASS ended visit from a different table recovers Mesa 03 and shared reentry for tables 01–07; different-table binding with existing orders stays blocked. PASS QR rescan after ended visit; no restart on tokenless reload, pending order, invalid QR, different table or unavailable table. PASS real Supabase 2.57.4 SDK: explicit bearer, 401/42501 menu recovery; order retry same key with one created mock order; persistent denial preserves cart and shows clickable in-cart recovery; same identity restored. Chromium mobile/iPhone UA, not physical iOS. All HTTP auth/RPCs mocked; no production writes.')
  browser.close()
 server.shutdown()
