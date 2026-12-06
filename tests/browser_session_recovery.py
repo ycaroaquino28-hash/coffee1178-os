@@ -27,6 +27,7 @@ def handle(route):
  if req.method=='OPTIONS':return reply({})
  if path=='/auth/v1/signup':
   state['signups']=state.get('signups',0)+1
+  if state.pop('release_stale',False):state['closed']=False;state['start_error']=None
   return reply(session())
  if path=='/auth/v1/logout':return reply({})
  if path=='/auth/v1/token':state['refreshes']+=1;return reply(session())
@@ -36,12 +37,12 @@ def handle(route):
  state['calls'].append((name,args,bearer))
  if state['deny']:return reply({'code':'42501','message':'permission denied for function '+name},401)
  if name=='start_customer_session':
-  if state.get('start_error'):return reply({'code':'P0001','message':state['start_error']},400)
+  if state.get('start_error') and args.get('p_token'):return reply({'code':'P0001','message':state['start_error']},400)
   if state.get('rescan_once'):
    state['rescan_once']=False;state['closed']=False
    return reply({'code':'P0001','message':'CUSTOMER_SESSION_INVALID'},400)
   if state['closed']:return reply({'code':'P0001','message':'CUSTOMER_SESSION_INVALID'},400)
-  return reply({'table_number':1,'table_name':'Mesa 01'})
+  return reply({'table_number':state.get('table_number',1),'table_name':'Mesa'})
  if name=='get_customer_menu':
   if not state['menu_denied']:
    state['menu_denied']=True;return reply({'code':'42501','message':'permission denied for function get_customer_menu'},401)
@@ -115,6 +116,7 @@ with sync_playwright() as p:
  state['closed']=True;signups=state['signups'];page.reload()
  page.wait_for_function("document.getElementById('customerMessage').textContent.includes('sessão expirou')")
  assert state['signups']==signups
+ state['closed']=False
  for blocked in ['CUSTOMER_QR_INVALID','CUSTOMER_TABLE_LOCKED','CUSTOMER_TABLE_UNAVAILABLE']:
   state['start_error']=blocked
   page.goto(url+'/pedido?t='+'a'*64)
@@ -123,8 +125,28 @@ with sync_playwright() as p:
   assert state['signups']==signups
   assert not page.locator('.product button').first.is_enabled()
  state.pop('start_error')
+ # Different-table binding from a CLOSED visit: probe the old visit without
+ # the new QR, then start a fresh anonymous visit on the server-validated QR.
+ state.update(start_error='CUSTOMER_TABLE_LOCKED',closed=True,release_stale=True,table_number=3)
+ signups=state['signups'];writes=len(state['writes']);before=len(state['calls'])
+ page.goto(url+'/pedido?t='+'b'*64)
+ page.wait_for_function("document.getElementById('tableLabel').textContent==='Mesa 03'",timeout=60000)
+ assert state['signups']==signups+1
+ starts=[c[1]['p_token'] for c in state['calls'][before:] if c[0]=='start_customer_session']
+ assert starts[:3]==['b'*64,None,'b'*64],starts
+ assert page.locator('.product button').first.is_enabled()
+ assert len(state['writes'])==writes
+ # Same shared reentry logic for all seven QR tables (mocked server validation).
+ for number in range(1,8):
+  state.update(start_error='CUSTOMER_TABLE_LOCKED',closed=True,release_stale=True,table_number=number)
+  signups=state['signups']
+  page.goto(url+'/pedido?t='+format(number,'064x'))
+  page.wait_for_function("n=>document.getElementById('tableLabel').textContent==='Mesa '+String(n).padStart(2,'0')",arg=number)
+  assert state['signups']==signups+1
+  assert page.locator('.product button').first.is_enabled()
+ assert len(state['writes'])==writes
  assert all(c[2].startswith('Bearer eyJ') for c in state['calls'])
  assert not errors,errors
- print('PASS QR rescan after ended visit; no restart on tokenless reload, pending order, invalid QR, different table or unavailable table. PASS real Supabase 2.57.4 SDK: explicit bearer, 401/42501 menu recovery; order retry same key with one created mock order; persistent denial preserves cart and shows clickable in-cart recovery; same identity restored. Chromium mobile/iPhone UA, not physical iOS. All HTTP auth/RPCs mocked; no production writes.')
+ print('PASS ended visit from a different table recovers Mesa 03 and shared reentry for tables 01–07; active different-table binding stays blocked. PASS QR rescan after ended visit; no restart on tokenless reload, pending order, invalid QR, different table or unavailable table. PASS real Supabase 2.57.4 SDK: explicit bearer, 401/42501 menu recovery; order retry same key with one created mock order; persistent denial preserves cart and shows clickable in-cart recovery; same identity restored. Chromium mobile/iPhone UA, not physical iOS. All HTTP auth/RPCs mocked; no production writes.')
  browser.close()
 server.shutdown()

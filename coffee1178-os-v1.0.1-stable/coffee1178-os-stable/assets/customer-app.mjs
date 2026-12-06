@@ -190,10 +190,18 @@ async function boot(qrToken, freshVisit=false){
   // cannot offer a new identity while an earlier submission is still uncertain.
   if(sender.pending)cart=Object.fromEntries(sender.pending.items.map(i=>[i.product_id,{quantity:i.quantity,note:i.note||''}]));
   const started=await customerApi.call('start_customer_session',{p_token:token});
-  // A freshly scanned QR is server-validated before SESSION_INVALID is returned.
-  // Only restart a closed visit on that scan, never on a tokenless reload or
-  // while an earlier submission is uncertain. Never bypass TABLE_LOCKED.
-  if(started.error?.message==='CUSTOMER_SESSION_INVALID' && token && !freshVisit && !sender.pending){
+  // A QR scan validates the token first. For a different table the server
+  // returns TABLE_LOCKED before checking whether the previous visit has ended.
+  // Ask about that existing visit WITHOUT the new token; an active visit still
+  // cannot move tables. A network/auth error must never imply an ended visit.
+  let endedVisit=started.error?.message==='CUSTOMER_SESSION_INVALID';
+  if(started.error?.message==='CUSTOMER_TABLE_LOCKED' && token && !freshVisit && !sender.pending){
+   const previous=await customerApi.call('start_customer_session',{p_token:null});
+   endedVisit=previous.error?.message==='CUSTOMER_SESSION_INVALID';
+  }
+  // Only a server-confirmed ended visit can restart on a freshly scanned QR,
+  // never a tokenless reload or an uncertain submission; retry at most once.
+  if(endedVisit && token && !freshVisit && !sender.pending){
    const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;
    sender=null;customerApi=null;orders=[];acknowledgedOrders.clear();renderOrders();
    return await boot(token,true);

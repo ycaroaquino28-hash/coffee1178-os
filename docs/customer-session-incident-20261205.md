@@ -39,3 +39,12 @@ Consulta somente leitura confirmou QR ativo, sem expiração, e duas sessões re
 A releitura real do QR agora inicia uma nova identidade anônima somente se `start_customer_session` retornar `CUSTOMER_SESSION_INVALID`, após validar o token no servidor, e não houver envio pendente. A tentativa é limitada a uma reinicialização. QR inválido, mesa diferente (`CUSTOMER_TABLE_LOCKED`) ou aguardando pagamento não permitem essa recuperação. Nenhuma sessão revogada é reativada; não há mudanças no banco, RPCs, QR ou app operacional.
 
 Testes com SDK real e HTTP simulado cobrem releitura, recarga sem token, confirmação pendente, QR inválido, mesa diferente e indisponível. Teste em aparelho físico com o QR impresso ainda depende da conferência no local.
+
+
+### Visita encerrada em outra mesa
+
+A mensagem seguinte (`CUSTOMER_TABLE_LOCKED`) revelou um segundo caminho: `start_session` valida o novo QR, mas verifica o vínculo a outra mesa antes de verificar a validade da visita antiga. A correção de mesma mesa não cobria esse caminho. Agora, quando existe QR recém-lido e não há envio pendente, o frontend consulta `start_customer_session(NULL)` com a identidade antiga. Somente a resposta explícita `CUSTOMER_SESSION_INVALID` autoriza iniciar uma nova identidade anônima e validar novamente o QR. Uma visita ativa, falha de rede, QR inválido ou mesa em fechamento não autorizam a recuperação.
+
+Inspeção somente leitura de `close_table_with_payment` e do trigger `customer_table_lifecycle` confirmou que a confirmação do pagamento fecha os pedidos, deixa a mesa livre e revoga as sessões ao transitar para `free`. A regra já existe para todas as mesas. Consultar apenas o cardápio pode ter sessão válida e mesa `free`; isso não representa exclusividade nem impede outro cliente de abrir seu QR.
+
+Testes com SDK real e respostas HTTP simuladas verificam recuperação na Mesa 03 e reentrada nas sete mesas, sem novos envios de pedidos. Não houve alteração em QR, funções, triggers, RLS, produtos ou aplicativo operacional; o teste físico com o QR colado permanece a confirmar no local.
