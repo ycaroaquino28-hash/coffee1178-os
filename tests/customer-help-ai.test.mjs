@@ -26,6 +26,7 @@ test('model cannot create unknown IDs/prices or recommend alcohol on explicit al
  const id=catalog.find(p=>p.name==='Gin Rickey').productId;
  assert.deepEqual(validateAnswer({answer:'Veja as opções.',product_ids:[id]},'sem álcool').product_ids,[]);
  assert.doesNotMatch(validateAnswer({answer:'Custa R$ 1,00',product_ids:[]},'preço').answer,/1,00/);
+ assert.doesNotMatch(validateAnswer({answer:'São artesanais e disponíveis em estoque.',product_ids:[id]},'café').answer,/artesanais|disponíveis|em estoque/);
 });
 test('missing credentials or upstream errors are explicit failures, not fake AI answers',async()=>{
  let calls=0;let handler=createHelpHandler({configured:()=>false,complete:async()=>{calls++;}});

@@ -81,7 +81,9 @@ async function ask(question){
   if(typeof data?.answer!=='string'||!Array.isArray(data.product_ids)||data.product_ids.some(id=>!publicItems.some(p=>p.productId===id)))throw new Error('Não consegui validar a resposta. Consulte a equipe.');
   showItems('Para o seu momento.',data.product_ids.map(id=>publicItems.find(p=>p.productId===id)),null,data.answer);
  }catch(error){results.replaceChildren(node('p',error.name==='AbortError'?'A resposta demorou mais que o esperado. Tente novamente ou consulte a equipe.':error.message));}
- finally{clearTimeout(timer);asking=false;results.removeAttribute('aria-busy');input.disabled=false;widget.querySelectorAll('[data-help],.help-ask').forEach(b=>b.disabled=false);position();}
+ finally{clearTimeout(timer);asking=false;results.removeAttribute('aria-busy');input.disabled=false;widget.querySelectorAll('[data-help],.help-ask').forEach(b=>b.disabled=false);position();
+  requestAnimationFrame(()=>{if(!panel.hidden)panel.scrollTo({top:Math.max(0,results.offsetTop-widget.querySelector('.help-head').offsetHeight-12),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});});
+ }
 }
 const questions={'alcohol-free':'Quais são os drinks sem álcool do cardápio?','coffee':'O que combina com meu café? Sugira opções de confeitaria ou salgados do cardápio.','hours':'Quais são os horários de funcionamento?'};
 widget.querySelectorAll('[data-help]').forEach(button=>button.addEventListener('click',()=>{
