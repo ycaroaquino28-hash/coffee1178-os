@@ -35,3 +35,10 @@ O proprietário autorizou a publicação definitiva desta ajuda no cardápio exi
 Primeiros dois perfis editoriais: Jamerson Pêssego & Lime e Croissant Canastra. Nomes, preços e descrições permanecem na fonte canônica. O modelo pode inserir `{{preco:UUID}}`; o servidor valida que o UUID pertence à seleção e substitui pelo valor em centavos do catálogo. Valores monetários literais gerados continuam rejeitados/substituídos. Evita mandar o cliente procurar um preço já conhecido. Sugestões de acompanhamento são opcionais, sem alegar harmonização comprovada.
 
 Curiosidades são textos fixos revisados sobre whisky/cereais/maturação e sobre laminação do croissant, com referências públicas, guardados por UUID em `customer-help-editorial.mjs`. Não atribuem origem ou técnica não confirmada à receita da casa. Detalhes ficam recolhidos em "Uma curiosidade" e só abrem por ação do cliente. Não há geração livre de histórias pelo modelo.
+
+
+### Escopo final autorizado
+
+O proprietário ampliou a apresentação editorial para todos os produtos, exceto águas, sucos (incluindo Tial Kids), refrigerantes e ambas as tábuas. Cobertura atual: 38 produtos com curiosidade opcional, 8 exclusões explícitas. As exclusões permanecem normalmente no cardápio, sem bloco de curiosidade. Os textos tratam de ingredientes e técnicas; não inventam origem de receitas da casa, certificações, benefícios de saúde ou estoque.
+
+O cliente não precisa ler a curiosidade para continuar: `details/summary` inicia fechado. Preços são derivados do catálogo tanto nos cartões quanto nos marcadores de texto. Sugestões de acompanhamento continuam opcionais. O SDK usa a configuração padrão do provedor quando presente; foi necessário um fallback explícito para o par do gateway já injetado, após constatar a ausência das variáveis específicas. Diagnósticos temporários removidos, nenhuma chave exposta.

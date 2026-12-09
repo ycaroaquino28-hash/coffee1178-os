@@ -40,9 +40,9 @@ test('authorized customer production site can answer; unrelated production remai
  assert.equal((await handler(req({question:'Horários?'}),{deploy:{context:'production'},site:{id:'fdc1fbfe-1dd7-4ab6-9956-3bedf1ef3987'}})).status,200);
  assert.equal((await handler(req({question:'Horários?'}),{deploy:{context:'production'},site:{id:'operational-site'}})).status,404);
 });
-test('curated starter notes reference actual products without duplicate prices or invented recipe origins',async()=>{
+test('curated notes reference actual products without duplicate prices or invented recipe origins',async()=>{
  const {helpEditorial}=await import('../coffee1178-os-v1.0.1-stable/coffee1178-os-stable/assets/customer-help-editorial.mjs');
- assert.equal(Object.keys(helpEditorial).length,2);
+ assert.equal(Object.keys(helpEditorial).length,38);
  for(const [id,note] of Object.entries(helpEditorial)){assert.ok(catalog.some(p=>p.productId===id));assert.ok(note.curiosity&&note.source.startsWith('https://'));assert.ok(!('price' in note));for(const pair of note.pairWith)assert.ok(catalog.some(p=>p.productId===pair));}
  assert.match(instructions,/Nunca mande o cliente procurar o preço/);
 });
@@ -64,4 +64,10 @@ test('reviewed starter survives rejected stock phrasing with canonical descripti
  const id=catalog.find(p=>p.name==='Jamerson Pêssego & Lime').productId;
  const result=validateAnswer({answer:'Está disponível hoje.',product_ids:[id]},'Tem whisky?');
  assert.match(result.answer,/29,90/);assert.match(result.answer,/pêssego/);assert.match(result.answer,/sugestão/);assert.doesNotMatch(result.answer,/disponível/);
+});
+
+test('all catalog items have editorial notes except waters, juices, sodas and boards',async()=>{
+ const {helpEditorial,helpEditorialExclusions}=await import('../coffee1178-os-v1.0.1-stable/coffee1178-os-stable/assets/customer-help-editorial.mjs');
+ assert.equal(helpEditorialExclusions.length,8);
+ for(const item of catalog)assert.equal(Boolean(helpEditorial[item.productId]),!helpEditorialExclusions.includes(item.productId),item.name);
 });

@@ -25,11 +25,12 @@ with sync_playwright() as p:
  browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
  context=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block')
  context.route('https://cdn.jsdelivr.net/**',lambda r:r.fulfill(content_type='application/javascript',body=sdk,headers={'Access-Control-Allow-Origin':'*'}))
- ai_requests=[]
+ ai_requests=[];ai_override={}
  def answer_ai(route):
   body=route.request.post_data_json;assert list(body)==['question'];ai_requests.append(body['question'])
   question=body['question']
-  if 'horários' in question:payload={'answer':'Os horários ainda não estão informados neste cardápio. Consulte a equipe.','product_ids':[]}
+  if 'ids' in ai_override:payload={'answer':'Veja a informação do cardápio.','product_ids':ai_override.pop('ids')}
+  elif 'horários' in question:payload={'answer':'Os horários ainda não estão informados neste cardápio. Consulte a equipe.','product_ids':[]}
   elif 'sem álcool' in question:payload={'answer':'Veja estas opções sem álcool do cardápio.','product_ids':[p['id'] for p in products if p['name'] in ['Morango Tropical','Limão Tropical','Maracujá Tropical']]}
   else:payload={'answer':'Estas são opções do cardápio para acompanhar seu café.','product_ids':[next(p['id'] for p in products if p['name']=='Croissant Canastra')]}
   route.fulfill(content_type='application/json',body=json.dumps(payload))
@@ -93,6 +94,16 @@ with sync_playwright() as p:
  page.wait_for_function("!document.querySelector('.help-results').hasAttribute('aria-busy')")
  assert ai_requests[-1]=='Qual acompanhamento você sugere?'
  assert page.evaluate('localStorage.length')>=0
+ # Business exclusions keep their ordinary cards without a curiosity control.
+ for product in products:
+  if product['name'].startswith(('Água','Coca-Cola','Suco de Uva','Tábua')) or product['name']=='Tial Kids':
+   ai_override['ids']=[product['id']]
+   page.locator('#helpQuestion').fill('Me fale deste produto do cardápio.')
+   page.get_by_role('button',name='Perguntar',exact=True).click()
+   page.wait_for_function("!document.querySelector('.help-results').hasAttribute('aria-busy')")
+   assert page.locator('.help-item').count()==1
+   assert page.locator('.help-item h4').inner_text()==product['name']
+   assert page.locator('.help-curiosity').count()==0,product['name']
  context.route('**/.netlify/functions/menu-help',lambda r:r.fulfill(status=429,content_type='application/json',body='{}'))
  page.get_by_role('button',name='Sem álcool',exact=True).click();page.wait_for_function("!document.querySelector('.help-results').hasAttribute('aria-busy')")
  assert 'Aguarde um minuto' in page.locator('.help-results').inner_text()

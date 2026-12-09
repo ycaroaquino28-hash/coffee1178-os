@@ -1,14 +1,76 @@
-// Reviewed starter notes. IDs reference the canonical menu; never duplicate prices.
-// Curiosities are about ingredients/technique, not invented origins of house recipes.
-export const helpEditorial={
- '1a24b80e-fa11-4e8d-a11c-048e953cbde5':{
-  curiosity:'O whisky é um destilado de cereais. A madeira dos barris de maturação pode contribuir com aromas e cor — uma curiosidade sobre a bebida, não sobre a origem deste drink.',
-  source:'https://www.britannica.com/topic/whiskey',
-  pairWith:['953a9be2-83fd-49cd-92f9-d32d18a70446']
- },
- '8a451ca7-c780-40ba-ad3d-00a5675cb298':{
-  curiosity:'O folhado do croissant nasce da laminação: camadas alternadas de massa e manteiga que se separam ao assar, formando suas lâminas delicadas.',
-  source:'https://www.kingarthurbaking.com/recipes/bakers-croissants-recipe',
-  pairWith:['72d6bb60-9bc5-4575-b93a-94f43badc2bb']
- }
+// Curated facts about ingredients/techniques; never invented origins of house recipes.
+// IDs reference the canonical menu. Names, prices and recipes are not duplicated.
+const coffee='72d6bb60-9bc5-4575-b93a-94f43badc2bb',croissant='8a451ca7-c780-40ba-ad3d-00a5675cb298',brownie='beb6a672-52ec-4ca8-a861-0f192970dac4',potatoes='b78a24f3-44c5-4ba0-a7b5-c000e8dceffc';
+const sources={coffee:'https://www.britannica.com/topic/coffee',cocoa:'https://www.britannica.com/topic/chocolate',pastry:'https://www.kingarthurbaking.com/recipes/bakers-croissants-recipe',cheese:'https://www.britannica.com/topic/cheese',strawberry:'https://www.britannica.com/plant/strawberry',bread:'https://www.kingarthurbaking.com/blog/2016/01/28/what-is-the-maillard-reaction',gin:'https://www.britannica.com/topic/gin-liquor',infusion:'https://www.britannica.com/topic/tea'};
+const facts={
+ coffee:'O grão de café é a semente do fruto do cafeeiro. A torra transforma seus aromas antes de ele chegar à xícara.',
+ espresso:'Espresso é o nome de um método de extração com água sob pressão; diferentes grãos podem ser preparados dessa forma.',
+ latte:'Os desenhos de latte art são formados ao servir leite com microespuma sobre o espresso. A textura da espuma participa do desenho.',
+ cappuccino:'Na preparação clássica do cappuccino, espresso, leite aquecido e espuma se encontram para criar diferentes texturas na xícara.',
+ cocoa:'O chocolate é elaborado a partir das sementes do cacaueiro. Fermentação e torra participam da formação dos seus aromas.',
+ hazelnut:'A avelã é o fruto da aveleira. Seu sabor também aparece na confeitaria, em cremes e chocolates.',
+ cinnamon:'A canela vem da casca interna de árvores do gênero Cinnamomum. Ao secar, essa casca pode se enrolar, formando os conhecidos paus de canela.',
+ infusion:'Na infusão, a água quente extrai aromas das plantas. Tempo e temperatura influenciam o resultado na xícara.',
+ pastry:'O folhado do croissant nasce da laminação: camadas alternadas de massa e manteiga que se separam ao assar, formando suas lâminas delicadas.',
+ cassava:'O polvilho, tradicional no pão de queijo, é obtido da mandioca. Ele participa da textura característica dessa preparação.',
+ filling:'O requeijão é um derivado de leite da família dos queijos. Na culinária, aparece em preparações doces e salgadas.',
+ cheese:'Durante a maturação de um queijo, seu aroma, sabor e textura podem se transformar. É uma das razões da variedade de perfis entre queijos.',
+ potato:'A batata contém amido. Na panificação, o amido e a água participam da estrutura e da maciez das massas.',
+ toast:'Ao aquecer o pão, reações de Maillard ajudam a formar aromas e o dourado da superfície.',
+ brownie:'Na confeitaria, o ponto de forno influencia a textura dos brownies, que podem ficar mais densos ou mais aerados.',
+ strawberry:'Os pontinhos na superfície do morango são pequenos frutos chamados aquênios; cada um guarda uma semente.',
+ nuts:'Na confeitaria, castanhas são usadas para criar contraste de textura em massas e recheios.',
+ caramel:'O aquecimento do leite com açúcar transforma cor, aroma e consistência na preparação tradicional do doce de leite.',
+ ganache:'Na confeitaria clássica, a ganache combina chocolate e creme. As proporções mudam sua consistência, de cobertura fluida a recheio firme.',
+ citrus:'A casca das frutas cítricas concentra óleos aromáticos, que ajudam a explicar seu perfume característico.',
+ bubbles:'Em um espumante, as borbulhas são formadas por dióxido de carbono dissolvido na bebida.',
+ whisky:'O whisky é um destilado de cereais. A madeira dos barris de maturação pode contribuir com seus aromas e cor.',
+ gin:'O zimbro é o botânico que caracteriza o gin. Outros botânicos podem ampliar seu perfil aromático.',
+ mint:'Os aromas da hortelã vêm de compostos naturais presentes nas folhas. Por isso, ela é usada também para perfumar bebidas.',
+ tonic:'O amargor característico da água tônica está ligado ao quinino usado em sua composição.',
+ passion:'O maracujá é fruto de plantas do gênero Passiflora. Diferentes variedades apresentam cores e sabores distintos.',
+ golden:'Reações de Maillard ajudam a formar aromas e o dourado em alimentos submetidos ao calor, como a superfície das batatas.'
 };
+const note=(fact,source,pair)=>({curiosity:facts[fact],source,pairWith:[pair]});
+export const helpEditorial={
+ '72d6bb60-9bc5-4575-b93a-94f43badc2bb':note('coffee',sources.coffee,croissant),
+ '4f9bdb33-e5c5-4f67-bd52-111684f34046':note('coffee',sources.coffee,brownie),
+ '54457f0f-63f0-4981-b759-812ec1cf5274':note('espresso',sources.coffee,brownie),
+ '8338f8da-e433-40d0-bd51-f2fc4ba002db':note('latte',sources.coffee,croissant),
+ '3b46f49a-2621-4a5f-8c87-537d523c67c4':note('cappuccino',sources.coffee,croissant),
+ 'bae4dc90-af5a-4a33-8471-4575ced09a8a':note('hazelnut','https://www.britannica.com/plant/hazelnut',croissant),
+ '625c931d-31c9-40ee-a05f-c0d97b9456bc':note('cocoa',sources.cocoa,croissant),
+ '120ca94f-5925-420c-8522-972555a27b4a':note('cinnamon','https://www.britannica.com/plant/cinnamon',croissant),
+ 'dfcfa6f2-3cc4-42a0-a254-38c26b8f86c1':note('infusion',sources.infusion,croissant),
+ '9da87a77-8e24-4c74-9314-47b9a32edc7e':note('infusion',sources.infusion,croissant),
+ '8a451ca7-c780-40ba-ad3d-00a5675cb298':note('pastry',sources.pastry,coffee),
+ '7e97283d-fc7f-4675-956b-02665d540da4':note('pastry',sources.pastry,coffee),
+ '355c51fc-ae57-4390-b9b0-94e50d36ba31':note('strawberry',sources.strawberry,coffee),
+ '7f891078-afbb-4baa-905b-dfc925e15e0c':note('cassava','https://www.britannica.com/plant/cassava',coffee),
+ '8abb0c24-242d-4e95-96a1-d79f0c1ccde2':note('filling',sources.cheese,coffee),
+ 'f6cec94f-b4dc-4c56-a9bf-49f4e83e23b8':note('potato','https://www.britannica.com/plant/potato',coffee),
+ '9e0d939a-eb61-4b83-a29a-93bc0a1b8656':note('toast',sources.bread,coffee),
+ '74aba9dc-3324-4fcb-90a9-8bfc933e145b':note('cheese',sources.cheese,coffee),
+ 'da53e562-0d92-43e1-861d-cd741ed21b78':note('cheese',sources.cheese,coffee),
+ 'beb6a672-52ec-4ca8-a861-0f192970dac4':note('brownie','https://www.kingarthurbaking.com/recipes/fudge-brownies-recipe',coffee),
+ 'f63c4966-9988-4347-8c77-1a61913f4f99':note('strawberry',sources.strawberry,coffee),
+ '13597198-e5f9-46c5-aec3-04a71c910f84':note('nuts',sources.cocoa,coffee),
+ '560729aa-9072-4fbc-b306-f3e53e24fd48':note('caramel','https://www.britannica.com/topic/caramel',coffee),
+ 'c406974b-65ab-4289-9a47-1e0ac2d06832':note('coffee',sources.coffee,coffee),
+ '98e0913e-3ce3-4c63-a9b1-10c3c3a70d49':note('ganache','https://www.kingarthurbaking.com/recipes/chocolate-ganache-recipe',coffee),
+ 'e0213e28-2f63-4b77-bd84-8917c4780a5d':note('citrus','https://www.britannica.com/plant/orange-fruit',coffee),
+ '7823ab39-50fb-4b05-925d-ac43bca21a6d':note('cocoa',sources.cocoa,coffee),
+ '1b7c2332-0e8a-430d-977d-6fa3b4a48750':note('bubbles','https://www.britannica.com/topic/sparkling-wine',potatoes),
+ '1a24b80e-fa11-4e8d-a11c-048e953cbde5':note('whisky','https://www.britannica.com/topic/whiskey','953a9be2-83fd-49cd-92f9-d32d18a70446'),
+ '8b19f66e-a480-4ad3-af32-ebb95e94e696':note('espresso',sources.coffee,brownie),
+ 'e56b12e0-23b8-46b5-9533-cb2fae3ede78':note('gin',sources.gin,potatoes),
+ 'add78d8f-6844-41f0-8779-8edc396b2035':note('mint','https://www.britannica.com/plant/mint-plant',potatoes),
+ '44aad30e-1f6a-4b45-b425-901ae7da1caf':note('tonic','https://www.britannica.com/science/quinine',potatoes),
+ '40e7d6d1-b5b3-46e8-9153-e87be940642c':note('gin',sources.gin,potatoes),
+ 'b811a7d6-25ee-4a2b-a50f-4cf2bacfbacf':note('passion','https://www.britannica.com/plant/passion-fruit',potatoes),
+ 'b0d1ba24-9688-4d18-9b39-263e55a2367c':note('citrus','https://www.britannica.com/plant/lime-fruit',potatoes),
+ '49a1f1d3-6944-4286-a2e4-97cffc2dc7a2':note('strawberry',sources.strawberry,potatoes),
+ 'b78a24f3-44c5-4ba0-a7b5-c000e8dceffc':note('golden',sources.bread,'49a1f1d3-6944-4286-a2e4-97cffc2dc7a2')
+};
+// Explicit business exclusions: two waters, two sodas, grape juice/Tial Kids, G/P boards.
+export const helpEditorialExclusions=['7f50294c-65d9-428b-9be0-4f25f3a07ff7','9d49763c-b353-426e-9643-13c6e30dbec3','145c5004-b381-4061-a431-2e3185251b1d','bf586ace-5b11-4b38-9002-1cc693f42a1f','6f951d49-cab7-4382-ba98-000f345d0645','47f9e7fc-7c6f-415d-b67a-534142ec76e6','a1606d63-1b55-47da-915b-e1554bcfc80f','953a9be2-83fd-49cd-92f9-d32d18a70446'];
