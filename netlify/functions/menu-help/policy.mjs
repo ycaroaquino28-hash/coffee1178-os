@@ -19,7 +19,7 @@ export function validateAnswer(value,question){
  if(/\{\{|\}\}/.test(answer))throw Error('INVALID_PRICE_REFERENCE');
  return {answer,product_ids:ids};
 }
-export function createHelpHandler({complete,configured}){
+export function createHelpHandler({complete,configured,setupStatus}){
  return async(request,context={})=>{
   // Production authorized only on the existing customer site; no operational app.
   const deployment=context.deploy?.context;
@@ -33,7 +33,7 @@ export function createHelpHandler({complete,configured}){
   if(Object.keys(body).some(k=>k!=='question'))return reply({error:'Envie apenas a pergunta.'},400);
   const question=body.question.trim();
   if(/[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:\+?55\s*)?\(?\d{2}\)?[\s.-]*\d{4,5}[\s.-]*\d{4}|\b\d{3}[. -]?\d{3}[. -]?\d{3}[- ]?\d{2}\b/i.test(question))return reply({error:'Não envie dados pessoais. Pergunte apenas sobre o cardápio.'},400);
-  if(!configured())return reply({error:'A ajuda com IA está temporariamente indisponível. Consulte a equipe.'},503);
+  if(!configured())return reply({error:'A ajuda com IA está temporariamente indisponível. Consulte a equipe.',...(deployment==='deploy-preview'&&setupStatus?{setup:setupStatus()}:{} )},503);
   try{return reply(validateAnswer(await complete(question),question));}
   catch{return reply({error:'Não consegui responder agora. Tente novamente em instantes ou consulte a equipe.'},502);}
  };
