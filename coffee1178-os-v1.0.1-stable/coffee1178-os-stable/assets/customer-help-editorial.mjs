@@ -74,5 +74,5 @@ export const helpEditorial={
  '49a1f1d3-6944-4286-a2e4-97cffc2dc7a2':note('strawberry',sources.strawberry,potatoes),
  'b78a24f3-44c5-4ba0-a7b5-c000e8dceffc':note('golden',sources.bread,'49a1f1d3-6944-4286-a2e4-97cffc2dc7a2')
 };
-// Explicit business exclusions: two waters, two sodas, grape juice/Tial Kids, G/P boards.
-export const helpEditorialExclusions=['7f50294c-65d9-428b-9be0-4f25f3a07ff7','9d49763c-b353-426e-9643-13c6e30dbec3','145c5004-b381-4061-a431-2e3185251b1d','bf586ace-5b11-4b38-9002-1cc693f42a1f','6f951d49-cab7-4382-ba98-000f345d0645','47f9e7fc-7c6f-415d-b67a-534142ec76e6','a1606d63-1b55-47da-915b-e1554bcfc80f','953a9be2-83fd-49cd-92f9-d32d18a70446'];
+// Explicit business exclusions: waters, sodas, all three juices/Tial Kids and G/P boards.
+export const helpEditorialExclusions=['3ffd23d9-d18d-4e64-a430-baaa61af9395','b415fe04-45eb-46de-a946-916208ee60c1','7f50294c-65d9-428b-9be0-4f25f3a07ff7','9d49763c-b353-426e-9643-13c6e30dbec3','145c5004-b381-4061-a431-2e3185251b1d','bf586ace-5b11-4b38-9002-1cc693f42a1f','6f951d49-cab7-4382-ba98-000f345d0645','47f9e7fc-7c6f-415d-b67a-534142ec76e6','a1606d63-1b55-47da-915b-e1554bcfc80f','953a9be2-83fd-49cd-92f9-d32d18a70446'];

@@ -374,5 +374,21 @@
     "price_cents": 790,
     "active": true,
     "sort_order": 15
+  },
+  {
+    "id": "3ffd23d9-d18d-4e64-a430-baaa61af9395",
+    "name": "Suco de Pêssego em Lata",
+    "category": "COFFEE HOUSE • Bebidas",
+    "price_cents": 800,
+    "active": true,
+    "sort_order": 21
+  },
+  {
+    "id": "b415fe04-45eb-46de-a946-916208ee60c1",
+    "name": "Suco de Manga em Lata",
+    "category": "COFFEE HOUSE • Bebidas",
+    "price_cents": 800,
+    "active": true,
+    "sort_order": 22
   }
 ]

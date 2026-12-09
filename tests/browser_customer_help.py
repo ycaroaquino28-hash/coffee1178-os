@@ -107,7 +107,7 @@ with sync_playwright() as p:
  assert page.evaluate('localStorage.length')>=0
  # Business exclusions keep their ordinary cards without a curiosity control.
  for product in products:
-  if product['name'].startswith(('Água','Coca-Cola','Suco de Uva','Tábua')) or product['name']=='Tial Kids':
+  if product['name'].startswith(('Água','Coca-Cola','Suco de ','Tábua')) or product['name']=='Tial Kids':
    ai_override['ids']=[product['id']]
    page.locator('#helpQuestion').fill('Me fale deste produto do cardápio.')
    page.get_by_role('button',name='Perguntar',exact=True).click()

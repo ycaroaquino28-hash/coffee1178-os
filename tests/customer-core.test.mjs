@@ -86,8 +86,8 @@ test('all confirmed products are available and reconciliation has no price/missi
  const unique=[...new Map(Object.values(menus).flat().map(p=>[p.name,p])).values()];
  assert.deepEqual(unique.filter(p=>!availability(p,catalog,true).ok).map(p=>p.name).sort(),blocked);
  const rows=JSON.parse(fs.readFileSync(new URL('../docs/product-reconciliation.json',import.meta.url),'utf8'));
- assert.equal(rows.length,47);assert.equal(catalog.length,47);
- assert.equal(rows.filter(r=>r.situation==='igual').length,47);
+ assert.equal(rows.length,49);assert.equal(catalog.length,49);
+ assert.equal(rows.filter(r=>r.situation==='igual').length,49);
  assert.equal(rows.filter(r=>r.situation==='nome diferente').length,0);
  for(const item of unique){const r=rows.find(r=>r.product_id===item.productId);assert.equal(r.product_id,item.productId);assert.equal(item.name,r.supabase);assert.equal(r.site,item.name);assert.equal(r.site_price_cents,item.price);assert.equal(r.supabase_price_cents,item.price);}
 });
@@ -178,4 +178,11 @@ test('new empada keeps its own active SKU, official price and photo apart from t
  assert.equal(item.productId,'b30b6058-a9bc-4a3b-9d04-d39228c139b7');assert.equal(item.price,790);assert.equal(availability(item,catalog,true).ok,true);
  const old=menus.cafe.find(p=>p.name==='Tortinha de Frango');assert.equal(old.productId,'8abb0c24-242d-4e95-96a1-d79f0c1ccde2');assert.notEqual(item.productId,old.productId);
  assert.equal(photoFileMap[item.name],'./assets/menu/empada-frango-bacon.png');
+});
+
+test('all three Del Valle flavours cost 800 cents in both menus without changing Tial Kids',()=>{
+ for(const section of Object.values(menus)){
+  for(const name of ['Suco de Uva em Lata','Suco de Pêssego em Lata','Suco de Manga em Lata']){const item=section.find(p=>p.name===name);assert.ok(item);assert.equal(item.price,800);assert.equal(item.mappingReviewed,true);}
+  assert.equal(section.find(p=>p.name==='Tial Kids').price,450);
+ }
 });

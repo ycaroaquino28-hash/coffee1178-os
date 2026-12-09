@@ -31,6 +31,8 @@ with sync_playwright() as p:
    tea.get_by_role('button',name='Adicionar +').click();cidreira.get_by_role('button',name='Adicionar +').click();page.locator('#cartBtn').click();assert '11,80' in page.locator('#cartTotal').inner_text();assert page.locator('.cartrow').count()==2
    while page.locator('[data-minus]').count():page.locator('[data-minus]').first.click()
    page.locator('#closeCart').click()
+  for flavour in ['Suco de Uva em Lata','Suco de Pêssego em Lata','Suco de Manga em Lata']:
+   drink=page.locator('.product').filter(has=page.get_by_role('heading',name=flavour,exact=True));assert '8,00' in drink.locator('.price').inner_text()
   juice=page.locator('.product').filter(has=page.get_by_role('heading',name='Suco de Uva em Lata',exact=True));assert '8,00' in juice.locator('.price').inner_text()
   if mode=='qr':
    juice.get_by_role('button',name='Adicionar +').click();page.locator('#cartBtn').click();assert '8,00' in page.locator('#cartTotal').inner_text();page.locator('[data-minus]').click();page.locator('#closeCart').click()

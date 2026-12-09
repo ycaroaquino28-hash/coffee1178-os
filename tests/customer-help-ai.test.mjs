@@ -68,7 +68,7 @@ test('reviewed starter survives rejected stock phrasing with canonical descripti
 
 test('all catalog items have editorial notes except waters, juices, sodas and boards',async()=>{
  const {helpEditorial,helpEditorialExclusions}=await import('../coffee1178-os-v1.0.1-stable/coffee1178-os-stable/assets/customer-help-editorial.mjs');
- assert.equal(helpEditorialExclusions.length,8);
+ assert.equal(helpEditorialExclusions.length,10);
  for(const item of catalog)assert.equal(Boolean(helpEditorial[item.productId]),!helpEditorialExclusions.includes(item.productId),item.name);
 });
 

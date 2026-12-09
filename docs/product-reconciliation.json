@@ -297,6 +297,24 @@
     "review": "mapeado"
   },
   {
+    "site": "Suco de Pêssego em Lata",
+    "site_price_cents": 800,
+    "supabase": "Suco de Pêssego em Lata",
+    "supabase_price_cents": 800,
+    "product_id": "3ffd23d9-d18d-4e64-a430-baaa61af9395",
+    "situation": "igual",
+    "review": "mapeado"
+  },
+  {
+    "site": "Suco de Manga em Lata",
+    "site_price_cents": 800,
+    "supabase": "Suco de Manga em Lata",
+    "supabase_price_cents": 800,
+    "product_id": "b415fe04-45eb-46de-a946-916208ee60c1",
+    "situation": "igual",
+    "review": "mapeado"
+  },
+  {
     "site": "Tial Kids",
     "site_price_cents": 450,
     "supabase": "Tial Kids",

@@ -232,8 +232,22 @@ export const menus = {
     {
       "name": "Suco de Uva em Lata",
       "price": 800,
-      "note": "Suco de uva em lata.",
+      "note": "Suco Del Valle de uva em lata.",
       "productId": "6f951d49-cab7-4382-ba98-000f345d0645",
+      "mappingReviewed": true
+    },
+    {
+      "name": "Suco de Pêssego em Lata",
+      "price": 800,
+      "note": "Suco Del Valle de pêssego em lata.",
+      "productId": "3ffd23d9-d18d-4e64-a430-baaa61af9395",
+      "mappingReviewed": true
+    },
+    {
+      "name": "Suco de Manga em Lata",
+      "price": 800,
+      "note": "Suco Del Valle de manga em lata.",
+      "productId": "b415fe04-45eb-46de-a946-916208ee60c1",
       "mappingReviewed": true
     },
     {
@@ -375,8 +389,22 @@ export const menus = {
     {
       "name": "Suco de Uva em Lata",
       "price": 800,
-      "note": "Suco de uva em lata.",
+      "note": "Suco Del Valle de uva em lata.",
       "productId": "6f951d49-cab7-4382-ba98-000f345d0645",
+      "mappingReviewed": true
+    },
+    {
+      "name": "Suco de Pêssego em Lata",
+      "price": 800,
+      "note": "Suco Del Valle de pêssego em lata.",
+      "productId": "3ffd23d9-d18d-4e64-a430-baaa61af9395",
+      "mappingReviewed": true
+    },
+    {
+      "name": "Suco de Manga em Lata",
+      "price": 800,
+      "note": "Suco Del Valle de manga em lata.",
+      "productId": "b415fe04-45eb-46de-a946-916208ee60c1",
       "mappingReviewed": true
     },
     {
