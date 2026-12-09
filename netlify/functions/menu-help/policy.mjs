@@ -17,6 +17,17 @@ export function validateAnswer(value,question){
  if(/\b(?:artesana(?:l|is)|caseir[oa]s?|em estoque|dispon[ií]ve(?:l|is))\b/i.test(answer))answer=ids.length?'Estas são opções listadas no cardápio. Consulte os detalhes e confirme a disponibilidade com a equipe.':'Não tenho essa informação confirmada no cardápio. Consulte a equipe.';
  answer=answer.replace(/\{\{preco:([a-f0-9-]+)\}\}/g,(_,id)=>{if(!ids.includes(id))throw Error('INVALID_PRICE_REFERENCE');return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(byId.get(id).price/100);});
  if(/\{\{|\}\}/.test(answer))throw Error('INVALID_PRICE_REFERENCE');
+ const primary=byId.get(ids[0]),editorial=helpEditorial[ids[0]];
+ if(primary&&editorial){
+  const price=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(primary.price/100);
+  // Reviewed starters keep a precise, useful presentation even when a model
+  // phrase is rejected for an unsupported stock/preparation claim.
+  if(answer.startsWith('Estas são opções listadas')||answer.startsWith('Veja os valores nos cartões'))answer=`${primary.name} está no cardápio por ${price}. ${primary.note}`;
+  else if(!answer.includes(price))answer=`${primary.name} · ${price}. ${answer}`;
+  const pair=byId.get(editorial.pairWith[0]);
+  const restricted=/alerg|lactos|gluten|glúten|restri|diab|gravidez/i.test(question);
+  if(pair&&!restricted&&!ids.includes(pair.productId)&&ids.length<4){ids.push(pair.productId);answer+=` Como sugestão de acompanhamento, vale conhecer ${pair.name}.`;}
+ }
  return {answer,product_ids:ids};
 }
 // Default SDK environment remains preferred. Explicit gateway configuration is

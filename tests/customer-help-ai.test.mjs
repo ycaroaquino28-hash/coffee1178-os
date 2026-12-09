@@ -59,3 +59,9 @@ test('default SDK credentials remain preferred, gateway pair repairs missing pro
  assert.deepEqual(sdkGatewayFallback(undefined,'gateway-token','https://gateway.test'),{apiKey:'gateway-token',baseURL:'https://gateway.test'});
  assert.deepEqual(sdkGatewayFallback(undefined,undefined,undefined),{});
 });
+
+test('reviewed starter survives rejected stock phrasing with canonical description, price and optional pairing',()=>{
+ const id=catalog.find(p=>p.name==='Jamerson Pêssego & Lime').productId;
+ const result=validateAnswer({answer:'Está disponível hoje.',product_ids:[id]},'Tem whisky?');
+ assert.match(result.answer,/29,90/);assert.match(result.answer,/pêssego/);assert.match(result.answer,/sugestão/);assert.doesNotMatch(result.answer,/disponível/);
+});
