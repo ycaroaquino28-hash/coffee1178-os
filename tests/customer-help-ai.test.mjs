@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 await import('../scripts/build-help-catalog.mjs');
-const {createHelpHandler,validateAnswer,catalog,instructions}=await import('../netlify/functions/menu-help/policy.mjs');
+const {createHelpHandler,validateAnswer,catalog,instructions,sdkGatewayFallback}=await import('../netlify/functions/menu-help/policy.mjs');
 const context={deploy:{context:'deploy-preview'}};
 const req=(body,opts={})=>new Request('https://preview.test/.netlify/functions/menu-help',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),...opts});
 test('AI uses only shared public catalog; price/name sources are not duplicated',()=>{
@@ -52,4 +52,10 @@ test('prices in elegant prose are filled by the server from canonical cents, nev
  const result=validateAnswer({answer:'Sim, temos essa opção por {{preco:'+id+'}}.',product_ids:[id]},'whisky');
  assert.match(result.answer,/29,90/);assert.doesNotMatch(result.answer,/\{\{/);
  assert.throws(()=>validateAnswer({answer:'Custa {{preco:unknown}}.',product_ids:[id]},'whisky'));
+});
+
+test('default SDK credentials remain preferred, gateway pair repairs missing provider injection',()=>{
+ assert.deepEqual(sdkGatewayFallback('provider-token','gateway-token','https://gateway.test'),{});
+ assert.deepEqual(sdkGatewayFallback(undefined,'gateway-token','https://gateway.test'),{apiKey:'gateway-token',baseURL:'https://gateway.test'});
+ assert.deepEqual(sdkGatewayFallback(undefined,undefined,undefined),{});
 });

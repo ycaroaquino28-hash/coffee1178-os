@@ -19,6 +19,9 @@ export function validateAnswer(value,question){
  if(/\{\{|\}\}/.test(answer))throw Error('INVALID_PRICE_REFERENCE');
  return {answer,product_ids:ids};
 }
+// Default SDK environment remains preferred. Explicit gateway configuration is
+// a fallback only for deployments confirmed to omit provider-specific injection.
+export function sdkGatewayFallback(runtimeKey,gatewayKey,gatewayUrl){return runtimeKey?{}:gatewayKey&&gatewayUrl?{apiKey:gatewayKey,baseURL:gatewayUrl}:{};}
 export function createHelpHandler({complete,configured,setupStatus}){
  return async(request,context={})=>{
   // Production authorized only on the existing customer site; no operational app.
