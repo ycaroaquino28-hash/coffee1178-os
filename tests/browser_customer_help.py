@@ -1,0 +1,79 @@
+"""Public help: no private calls, responsive placement and existing cart preserved."""
+from pathlib import Path
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+import json
+from playwright.sync_api import sync_playwright
+from customer_sdk_mock import with_authorization
+root=Path(__file__).resolve().parents[1];site=root/'coffee1178-os-v1.0.1-stable/coffee1178-os-stable'
+products=json.loads((root/'tests/fixtures/products.json').read_text())
+class Handler(SimpleHTTPRequestHandler):
+ def log_message(self,*a):pass
+ def do_GET(self):
+  if self.path.split('?')[0]=='/pedido':self.path='/index.html'
+  super().do_GET()
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(site)));Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}'
+sdk=with_authorization('''export function createClient(){return {auth:{getSession:async()=>({data:{session:{user:{id:'help-test',is_anonymous:true}}}})},rpc:async(name)=>{
+ window.testCalls=(window.testCalls||[]).concat(name);
+ if(name==='start_customer_session')return {data:{table_number:5}};
+ if(name==='get_customer_menu')return {data:PRODUCTS};
+ if(name==='get_customer_orders')return {data:[]};
+ throw Error('Unexpected write/private RPC: '+name);
+}}}'''.replace('PRODUCTS',json.dumps(products)))
+with sync_playwright() as p:
+ browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
+ context=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block')
+ context.route('https://cdn.jsdelivr.net/**',lambda r:r.fulfill(content_type='application/javascript',body=sdk,headers={'Access-Control-Allow-Origin':'*'}))
+ context.route('**/config.js',lambda r:r.fulfill(content_type='application/javascript',body="window.COFFEE1178_CONFIG={SUPABASE_URL:'https://help-test.supabase.co',SUPABASE_KEY:'public-test'}"))
+ requests=[];context.on('request',lambda r:requests.append(r.url))
+ page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+ page.goto(url+'/');page.locator('.help-trigger').wait_for()
+ assert not page.locator('.help-panel').is_visible()
+ assert page.locator('#cartBtn').is_hidden()
+ assert page.evaluate('localStorage.length')==0
+ page.locator('.help-trigger').click();page.get_by_role('button',name='Sem álcool',exact=True).click()
+ assert page.locator('.help-results .help-item').count()==3
+ assert 'Gin' not in page.locator('.help-results').inner_text()
+ assert '13,90' in page.locator('.help-results').inner_text()
+ assert 'disponibilidade com a equipe' in page.locator('.help-results').inner_text()
+ page.get_by_role('button',name='O que combina com meu café?',exact=True).click()
+ assert page.locator('.help-results .help-item').count()>0
+ assert 'Croissant' in page.locator('.help-results').inner_text()
+ page.get_by_role('button',name='Ver horários',exact=True).click()
+ assert 'ainda não estão informados' in page.locator('.help-results').inner_text()
+ page.get_by_role('button',name='Fechar ajuda').click();assert not page.locator('.help-panel').is_visible()
+ page.locator('.help-trigger').click();page.keyboard.press('Escape');assert not page.locator('.help-panel').is_visible()
+ page.locator('.help-trigger').click();page.get_by_role('button',name='Sem álcool',exact=True).click()
+ page.get_by_role('button',name='Ver no cardápio',exact=True).nth(1).click()
+ assert not page.locator('.help-panel').is_visible();assert page.locator('#houseTab').get_attribute('aria-pressed')=='true'
+ assert not any('supabase' in r or 'cdn.jsdelivr' in r for r in requests),requests
+ # Changing the shared catalog changes help prices; no duplicate price table.
+ context.route('**/customer-menu.mjs*',lambda r:r.fulfill(content_type='application/javascript',body=(site/'assets/customer-menu.mjs').read_text().replace('"price": 1490','"price": 1690')))
+ page.reload();page.locator('.help-trigger').click();page.get_by_role('button',name='Sem álcool',exact=True).click();assert '16,90' in page.locator('.help-results').inner_text()
+ context.unroute('**/customer-menu.mjs*')
+ # QR mode, with ALL SDK calls mocked; help cannot cover or intercept the cart.
+ page.goto(url+'/pedido?t='+'a'*64);page.wait_for_function("document.getElementById('tableLabel').textContent==='Mesa 05'")
+ page.locator('.product').first.locator('[data-add]').click()
+ for width,height in [(320,568),(390,844),(844,390),(320,360)]:
+  page.set_viewport_size({'width':width,'height':height});page.wait_for_timeout(150)
+  trigger=page.locator('.help-trigger');cart=page.locator('#cartBtn')
+  t=trigger.bounding_box();c=cart.bounding_box();assert t['y']+t['height']<c['y'],(width,height,t,c)
+  trigger.click();assert page.locator('.help-panel').is_visible()
+  panel=page.locator('.help-panel').bounding_box();assert panel['y']>=0,(width,height,panel)
+  assert cart.evaluate('(e)=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}')
+  for name in ['Sem álcool','O que combina com meu café?','Ver horários']:
+   page.get_by_role('button',name=name,exact=True).click();assert page.locator('.help-results').inner_text()
+  cart.click();assert page.locator('#overlay').get_attribute('aria-hidden')=='false'
+  assert not page.locator('.help-panel').is_visible();assert trigger.is_hidden()
+  assert 'Café Tradicional' in page.locator('#cartItems').inner_text()
+  page.locator('#closeCart').click()
+ page.set_viewport_size({'width':390,'height':844});page.goto(url+'/')
+ page.locator('.help-trigger').wait_for();page.wait_for_timeout(200)
+ page.screenshot(path='/tmp/coffee-help-mobile-closed.png')
+ page.locator('.help-trigger').click();page.get_by_role('button',name='Sem álcool',exact=True).click()
+ page.screenshot(path='/tmp/coffee-help-mobile-open.png')
+ assert not errors,errors
+ print('PASS: public link has no private/auth calls or storage; three shortcuts, shared prices, view product, open/close/Escape; mobile portrait/landscape/reduced height; QR cart remains clickable and intact. Mock SDK only; no production writes. Chromium mobile, not physical phone.')
+ browser.close()
+server.shutdown()
