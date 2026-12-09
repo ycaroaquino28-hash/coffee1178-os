@@ -45,7 +45,13 @@ with sync_playwright() as p:
  page.emulate_media(reduced_motion='reduce');assert page.locator('.help-icon').evaluate("e=>getComputedStyle(e).animationName")=='none'
  page.emulate_media(reduced_motion='no-preference')
  assert page.evaluate('localStorage.length')==0
- page.locator('.help-trigger').click();page.get_by_role('button',name='Sem álcool',exact=True).click();page.wait_for_function("!document.querySelector('.help-results').hasAttribute('aria-busy')")
+ page.locator('.help-trigger').click()
+ assert page.locator('.help-panel').evaluate("e=>getComputedStyle(e).backgroundImage.startsWith('linear-gradient')")
+ assert page.locator('.help-panel').evaluate("e=>getComputedStyle(e).animationName")=='help-panel-enter'
+ page.emulate_media(reduced_motion='reduce');assert page.locator('.help-panel').evaluate("e=>getComputedStyle(e).animationName")=='none'
+ page.emulate_media(reduced_motion='no-preference');page.wait_for_timeout(500)
+ page.screenshot(path='/workspace/coffee-help-champagne-mobile.png')
+ page.get_by_role('button',name='Sem álcool',exact=True).click();page.wait_for_function("!document.querySelector('.help-results').hasAttribute('aria-busy')")
  assert page.locator('.help-results .help-item').count()==3
  assert 'Gin' not in page.locator('.help-results').inner_text()
  assert '13,90' in page.locator('.help-results').inner_text()
