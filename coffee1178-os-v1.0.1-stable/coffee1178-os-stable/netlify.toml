@@ -1,5 +1,5 @@
 [build]
-  command = ""
+  command = "npm --prefix ../../netlify/functions/menu-help ci --omit=dev --ignore-scripts --no-audit --no-fund"
   publish = "."
 
 [[redirects]]
@@ -64,3 +64,8 @@
   [headers.values]
     Cache-Control = "no-cache"
     Service-Worker-Allowed = "/operacional-staging/"
+
+# Preview-only AI endpoint; sources/dependencies stay outside the static publish directory.
+[functions]
+  directory = "../../netlify/functions"
+  node_bundler = "esbuild"

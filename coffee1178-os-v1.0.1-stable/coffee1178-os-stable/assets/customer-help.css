@@ -23,3 +23,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 .help-results:empty{display:none}.help-results{margin-top:19px}.help-results h3{font:400 21px/1.25 Georgia,serif;margin:0 0 9px}.help-results p{font-size:12px;line-height:1.5;margin:8px 0;color:#7b6658}.help-item{padding:13px 0;border-top:1px solid #e8ded2}.help-item h4{font-size:14px;line-height:1.4;margin:0}.help-item .help-price{display:block;margin-top:5px;color:#76523d;font-weight:650}.help-view{border:0;border-bottom:1px solid #b78058;background:none;color:#76523d;padding:6px 0;min-height:44px;font-size:12px}.help-results .help-availability{font-size:11px}
 body.cart-open .help-widget{visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.help-widget *{transition:none!important}}
+
+/* Mobile-visible motion, while retaining Tangerine's original measures/easing. */
+.help-trigger{height:56px;padding:0 22px 0 24px;font-size:1.0625rem;gap:12px;transition:background 200ms cubic-bezier(.22,.61,.36,1),border-color 200ms cubic-bezier(.22,.61,.36,1),transform 140ms cubic-bezier(.22,.61,.36,1);animation:help-invite 4.8s ease-in-out 1s infinite}
+.help-icon{width:20px;height:20px;animation:help-spark 4.8s cubic-bezier(.22,.61,.36,1) 1s infinite;transition:transform 600ms cubic-bezier(.22,.61,.36,1),color 200ms cubic-bezier(.22,.61,.36,1)}
+.help-trigger:hover .help-icon{animation:none;transform:rotate(28deg);color:#e1ad7d}.help-chevron{width:14px;height:14px}.help-trigger:hover .help-chevron{transform:translateX(3px)}
+.help-trigger[aria-expanded="true"]{animation:none}.help-trigger[aria-expanded="true"] .help-icon{animation:none;transform:rotate(0)}.help-trigger[aria-expanded="true"] .help-chevron{transform:rotate(90deg)}
+.help-panel:not([hidden]){animation:help-reveal 180ms ease-out}
+@keyframes help-spark{0%,65%,100%{transform:rotate(-12deg);color:#e0b18c}15%,30%{transform:rotate(28deg);color:#efc9a5}45%{transform:rotate(-8deg)}}
+@keyframes help-invite{0%,50%,100%{box-shadow:0 6px 20px #35261f29;transform:translateY(0)}20%{box-shadow:0 6px 24px #b7805866;transform:translateY(-3px)}35%{transform:translateY(0)}}
+@keyframes help-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.help-question-form{margin-top:17px}.help-question-form label{display:block;font-size:12px;color:#76523d;margin-bottom:7px}.help-question-form textarea{display:block;width:100%;border:1px solid #d6beaa;border-radius:12px;padding:10px;font:400 16px/1.4 system-ui;color:#35261f;background:#fffdf8;resize:vertical;min-height:72px}.help-question-form p{font-size:11px;color:#7b6658;margin:6px 0}.help-ask{min-height:44px;border:1px solid #b78058;background:#35261f;color:#f8efdf;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:600}.help-thinking{animation:help-thinking 1s ease-in-out infinite}@keyframes help-thinking{50%{opacity:.45}}
+.help-widget button:disabled{opacity:.55;cursor:wait}.help-question-form textarea:focus-visible{outline:2px solid #b78058;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.help-widget *{animation:none!important;transition:none!important}}

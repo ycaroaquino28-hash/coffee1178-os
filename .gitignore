@@ -2,3 +2,6 @@
 private-qr/
 config.js
 __pycache__/
+
+# Server-only AI SDK dependencies
+node_modules/
