@@ -1,7 +1,8 @@
-// Preview AI helper: sends only an explicit public-menu question to the server.
+// Public AI helper: sends only an explicit public-menu question to the server.
 // No customer auth, storage, order, admin or payment APIs.
 // Button adapted from Uiverse Tangerine Position; MIT notice in customer-help.css
 // and licenses/uiverse-tangerine-position-MIT.txt.
+import {helpEditorial} from './customer-help-editorial.mjs?v=editorial-20261209-01';
 import {menus} from './customer-menu.mjs?v=chas-beefeater-20261204-10';
 import {money} from './customer-core.mjs?v=tracking-20261106-01';
 const widget=document.createElement('aside');
@@ -54,6 +55,8 @@ function showItems(title,items,group,answer){
   const card=node('article','','help-item');
   card.append(node('h4',item.name),node('span',money(item.price),'help-price'));
   if(item.note)card.append(node('p',item.note));
+  const editorial=helpEditorial[item.productId];
+  if(editorial){const curiosity=node('details','','help-curiosity');curiosity.append(node('summary','Uma curiosidade'),node('p',editorial.curiosity));card.append(curiosity);}
   if(!item.mappingReviewed)card.append(node('p','Item em conferência. Consulte a equipe.'));
   const view=node('button','Ver no cardápio','help-view');view.type='button';
   view.addEventListener('click',()=>{

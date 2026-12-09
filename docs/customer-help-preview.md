@@ -27,3 +27,11 @@ Empacotamento isolado: o arquivo `package.json` da raiz do repositório já cont
 
 
 Validação hospedada em 09/12/2026: a função efetivamente publicada recebeu respostas reais da IA para Sem álcool, acompanhamento de café, horários e preço do Morango Tropical (cartão canônico R$ 14,90). Browser mobile verificou mudança de transform ao longo do tempo, reduced-motion, abertura/fechamento, ausência de acesso ao Supabase/provedor direto pelo navegador e ausência de erros JavaScript. Qualificadores não confirmados de estoque/preparo são substituídos por orientação factual. A resposta rola para a área visível após a pergunta, sem abrir o painel automaticamente. A produção permaneceu no deploy anterior e sem o helper.
+
+## Publicação autorizada — tom editorial e curiosidades iniciais
+
+O proprietário autorizou a publicação definitiva desta ajuda no cardápio existente. O handler aceita produção somente no Site ID `fdc1fbfe-1dd7-4ab6-9956-3bedf1ef3987`; outros sites de produção continuam rejeitados. Não há mudanças no app operacional ou no Supabase.
+
+Primeiros dois perfis editoriais: Jamerson Pêssego & Lime e Croissant Canastra. Nomes, preços e descrições permanecem na fonte canônica. O modelo pode inserir `{{preco:UUID}}`; o servidor valida que o UUID pertence à seleção e substitui pelo valor em centavos do catálogo. Valores monetários literais gerados continuam rejeitados/substituídos. Evita mandar o cliente procurar um preço já conhecido. Sugestões de acompanhamento são opcionais, sem alegar harmonização comprovada.
+
+Curiosidades são textos fixos revisados sobre whisky/cereais/maturação e sobre laminação do croissant, com referências públicas, guardados por UUID em `customer-help-editorial.mjs`. Não atribuem origem ou técnica não confirmada à receita da casa. Detalhes ficam recolhidos em "Uma curiosidade" e só abrem por ação do cliente. Não há geração livre de histórias pelo modelo.

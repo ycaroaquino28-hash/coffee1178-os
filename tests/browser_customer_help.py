@@ -52,6 +52,9 @@ with sync_playwright() as p:
  page.get_by_role('button',name='O que combina com meu café?',exact=True).click();page.wait_for_function("!document.querySelector('.help-results').hasAttribute('aria-busy')")
  assert page.locator('.help-results .help-item').count()>0
  assert 'Croissant' in page.locator('.help-results').inner_text()
+ curiosity=page.locator('.help-curiosity');assert curiosity.count()==1 and not curiosity.get_attribute('open')
+ curiosity.locator('summary').click();assert curiosity.evaluate('e=>e.open');assert 'laminação' in curiosity.inner_text()
+ curiosity.locator('summary').click();assert not curiosity.evaluate('e=>e.open')
  page.get_by_role('button',name='Ver horários',exact=True).click();page.wait_for_function("!document.querySelector('.help-results').hasAttribute('aria-busy')")
  assert 'ainda não estão informados' in page.locator('.help-results').inner_text()
  page.get_by_role('button',name='Fechar ajuda').click();assert not page.locator('.help-panel').is_visible()

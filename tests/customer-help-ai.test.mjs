@@ -8,7 +8,7 @@ test('AI uses only shared public catalog; price/name sources are not duplicated'
  assert.ok(catalog.length>=46);assert.match(instructions,/Horários e estoque atual NÃO estão informados/);
  assert.ok(catalog.some(p=>p.name==='Morango Tropical'&&p.price===1490));
 });
-test('production context, foreign origin and invalid/oversize input never reach model',async()=>{
+test('unapproved production site, foreign origin and invalid/oversize input never reach model',async()=>{
  let calls=0;const handler=createHelpHandler({configured:()=>true,complete:async()=>{calls++;}});
  assert.equal((await handler(req({question:'Oi'}),{deploy:{context:'production'}})).status,404);
  assert.equal((await handler(req({question:'Oi'},{headers:{'Content-Type':'application/json',Origin:'https://evil.test'}}),context)).status,403);
@@ -33,4 +33,23 @@ test('missing credentials or upstream errors are explicit failures, not fake AI 
  assert.equal((await handler(req({question:'Horários?'}),context)).status,503);assert.equal(calls,0);
  handler=createHelpHandler({configured:()=>true,complete:async()=>{throw Error('secret provider error');}});
  const response=await handler(req({question:'Horários?'}),context);assert.equal(response.status,502);assert.doesNotMatch(await response.text(),/secret/);
+});
+
+test('authorized customer production site can answer; unrelated production remains blocked',async()=>{
+ const handler=createHelpHandler({configured:()=>true,complete:async()=>({answer:'Confira o cardápio.',product_ids:[]})});
+ assert.equal((await handler(req({question:'Horários?'}),{deploy:{context:'production'},site:{id:'fdc1fbfe-1dd7-4ab6-9956-3bedf1ef3987'}})).status,200);
+ assert.equal((await handler(req({question:'Horários?'}),{deploy:{context:'production'},site:{id:'operational-site'}})).status,404);
+});
+test('curated starter notes reference actual products without duplicate prices or invented recipe origins',async()=>{
+ const {helpEditorial}=await import('../coffee1178-os-v1.0.1-stable/coffee1178-os-stable/assets/customer-help-editorial.mjs');
+ assert.equal(Object.keys(helpEditorial).length,2);
+ for(const [id,note] of Object.entries(helpEditorial)){assert.ok(catalog.some(p=>p.productId===id));assert.ok(note.curiosity&&note.source.startsWith('https://'));assert.ok(!('price' in note));for(const pair of note.pairWith)assert.ok(catalog.some(p=>p.productId===pair));}
+ assert.match(instructions,/Nunca mande o cliente procurar o preço/);
+});
+
+test('prices in elegant prose are filled by the server from canonical cents, never generated numbers',()=>{
+ const id=catalog.find(p=>p.name==='Jamerson Pêssego & Lime').productId;
+ const result=validateAnswer({answer:'Sim, temos essa opção por {{preco:'+id+'}}.',product_ids:[id]},'whisky');
+ assert.match(result.answer,/29,90/);assert.doesNotMatch(result.answer,/\{\{/);
+ assert.throws(()=>validateAnswer({answer:'Custa {{preco:unknown}}.',product_ids:[id]},'whisky'));
 });
