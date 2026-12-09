@@ -1,4 +1,4 @@
-import {menus} from '../../../coffee1178-os-v1.0.1-stable/coffee1178-os-stable/assets/customer-menu.mjs';
+import {menus} from './catalog.generated.mjs';
 export const catalog=[...new Map(Object.values(menus).flat().filter(p=>p.mappingReviewed).map(p=>[p.productId,p])).values()];
 const byId=new Map(catalog.map(p=>[p.productId,p]));
 const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff'};

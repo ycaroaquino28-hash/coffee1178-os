@@ -1,5 +1,5 @@
 [build]
-  command = "npm --prefix ../../netlify/functions/menu-help ci --omit=dev --ignore-scripts --no-audit --no-fund"
+  command = "node ../../scripts/prepare-help-functions.mjs && npm --prefix /tmp/coffee1178-help-preview-functions/menu-help ci --omit=dev --ignore-scripts --no-audit --no-fund"
   publish = "."
 
 [[redirects]]
@@ -67,5 +67,5 @@
 
 # Preview-only AI endpoint; sources/dependencies stay outside the static publish directory.
 [functions]
-  directory = "../../netlify/functions"
+  directory = "/tmp/coffee1178-help-preview-functions"
   node_bundler = "esbuild"

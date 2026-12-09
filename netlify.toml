@@ -1,7 +1,7 @@
 [build]
   base = "coffee1178-os-v1.0.1-stable/coffee1178-os-stable"
   publish = "."
-  command = "npm --prefix ../../netlify/functions/menu-help ci --omit=dev --ignore-scripts --no-audit --no-fund"
+  command = "node ../../scripts/prepare-help-functions.mjs && npm --prefix /tmp/coffee1178-help-preview-functions/menu-help ci --omit=dev --ignore-scripts --no-audit --no-fund"
 
 [[redirects]]
   from = "/operacional-staging"
@@ -69,5 +69,5 @@
 
 # Preview-only AI endpoint; sources/dependencies stay outside the static publish directory.
 [functions]
-  directory = "../../netlify/functions"
+  directory = "/tmp/coffee1178-help-preview-functions"
   node_bundler = "esbuild"

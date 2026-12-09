@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createHelpHandler,validateAnswer,catalog,instructions} from '../netlify/functions/menu-help/policy.mjs';
+await import('../scripts/build-help-catalog.mjs');
+const {createHelpHandler,validateAnswer,catalog,instructions}=await import('../netlify/functions/menu-help/policy.mjs');
 const context={deploy:{context:'deploy-preview'}};
 const req=(body,opts={})=>new Request('https://preview.test/.netlify/functions/menu-help',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),...opts});
 test('AI uses only shared public catalog; price/name sources are not duplicated',()=>{

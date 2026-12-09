@@ -5,3 +5,5 @@ __pycache__/
 
 # Server-only AI SDK dependencies
 node_modules/
+
+netlify/functions/menu-help/catalog.generated.mjs
