@@ -42,7 +42,7 @@ test('authorized customer production site can answer; unrelated production remai
 });
 test('curated notes reference actual products without duplicate prices or invented recipe origins',async()=>{
  const {helpEditorial}=await import('../coffee1178-os-v1.0.1-stable/coffee1178-os-stable/assets/customer-help-editorial.mjs');
- assert.equal(Object.keys(helpEditorial).length,38);
+ assert.equal(Object.keys(helpEditorial).length,39);
  for(const [id,note] of Object.entries(helpEditorial)){assert.ok(catalog.some(p=>p.productId===id));assert.ok(note.curiosity&&note.source.startsWith('https://'));assert.ok(!('price' in note));for(const pair of note.pairWith)assert.ok(catalog.some(p=>p.productId===pair));}
  assert.match(instructions,/Nunca mande o cliente procurar o preço/);
 });

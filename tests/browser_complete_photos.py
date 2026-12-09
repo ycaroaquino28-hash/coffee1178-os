@@ -14,7 +14,7 @@ class Handler(SimpleHTTPRequestHandler):
   if self.path.split('?')[0].rstrip('/')=='/pedido':self.path='/index.html'
   return super().do_GET()
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(site)));Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}'
-sdk='''export function createClient(){return {auth:{getSession:async()=>({data:{session:{user:{id:'mock-photo-user',is_anonymous:true}}}})},rpc:async(name,args)=>{if(name==='start_customer_session')return {data:{table_number:1}};if(name==='get_customer_menu')return {data:PRODUCTS};if(name==='get_customer_orders')return {data:[]};if(name==='create_customer_order'){window.testPayload=args;return {data:{id:'mock-brownie-order',number:88,total_cents:1590}}}throw Error(name)}}}'''.replace('PRODUCTS',json.dumps(products))
+sdk='''export function createClient(){return {auth:{getSession:async()=>({data:{session:{user:{id:'mock-photo-user',is_anonymous:true}}}})},rpc:async(name,args)=>{if(name==='start_customer_session')return {data:{table_number:1}};if(name==='get_customer_menu')return {data:PRODUCTS};if(name==='get_customer_orders')return {data:[]};if(name==='create_customer_order'){window.testPayload=args;return {data:{id:crypto.randomUUID(),number:88,total_cents:args.p_items.reduce((sum,i)=>sum+PRODUCTS.find(p=>p.id===i.product_id).price_cents*i.quantity,0)}}}throw Error(name)}}}'''.replace('PRODUCTS',json.dumps(products))
 sdk=with_authorization(sdk)
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);context=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
@@ -31,9 +31,22 @@ with sync_playwright() as p:
    tea.get_by_role('button',name='Adicionar +').click();cidreira.get_by_role('button',name='Adicionar +').click();page.locator('#cartBtn').click();assert '11,80' in page.locator('#cartTotal').inner_text();assert page.locator('.cartrow').count()==2
    while page.locator('[data-minus]').count():page.locator('[data-minus]').first.click()
    page.locator('#closeCart').click()
+  empada=page.locator('.product').filter(has=page.get_by_role('heading',name='Empada de Frango com Bacon',exact=True))
+  assert '7,90' in empada.locator('.price').inner_text();assert empada.locator('img').get_attribute('src').endswith('empada-frango-bacon.png')
+  empada.scroll_into_view_if_needed();empada.locator('img').evaluate('i=>i.decode()')
+  assert empada.locator('img').evaluate('i=>i.naturalWidth>1000&&Math.abs(i.clientWidth/i.clientHeight-i.naturalWidth/i.naturalHeight)<.03')
+  empada.screenshot(path='/workspace/empada-card-'+mode+'.png')
+  if mode=='qr':
+   empada.get_by_role('button',name='Adicionar +').click();page.locator('#cartBtn').click()
+   assert '7,90' in page.locator('#cartTotal').inner_text()
+   page.locator('.customer-note').fill('Bem aquecida')
+   page.locator('#sendOrder').click();page.wait_for_function("window.testPayload!==undefined")
+   payload=page.evaluate('window.testPayload');assert payload['p_items']==[{'product_id':'b30b6058-a9bc-4a3b-9d04-d39228c139b7','quantity':1,'note':'Bem aquecida'}];assert payload['p_expected_total_cents']==790
+   page.wait_for_function("!document.body.classList.contains('cart-open')")
   brownie=page.locator('.product').filter(has=page.get_by_role('heading',name='Brownie Meio Amargo com Nutella e Morango',exact=True))
   assert '15,90' in brownie.locator('.price').inner_text();assert brownie.locator('img').get_attribute('src').endswith('brownie-nutella-morango-aprovado.webp')
   if mode=='qr':
+   page.evaluate('delete window.testPayload')
    brownie.get_by_role('button',name='Adicionar +').click();page.locator('#cartBtn').click();assert '15,90' in page.locator('#cartTotal').inner_text()
    for width,height in [(320,568),(390,844),(844,390)]:
     page.set_viewport_size({'width':width,'height':height});page.wait_for_timeout(50)

@@ -3,6 +3,7 @@
 const coffee='72d6bb60-9bc5-4575-b93a-94f43badc2bb',croissant='8a451ca7-c780-40ba-ad3d-00a5675cb298',brownie='beb6a672-52ec-4ca8-a861-0f192970dac4',potatoes='b78a24f3-44c5-4ba0-a7b5-c000e8dceffc';
 const sources={coffee:'https://www.britannica.com/topic/coffee',cocoa:'https://www.britannica.com/topic/chocolate',pastry:'https://www.kingarthurbaking.com/recipes/bakers-croissants-recipe',cheese:'https://www.britannica.com/topic/cheese',strawberry:'https://www.britannica.com/plant/strawberry',bread:'https://www.kingarthurbaking.com/blog/2016/01/28/what-is-the-maillard-reaction',gin:'https://www.britannica.com/topic/gin-liquor',infusion:'https://www.britannica.com/topic/tea'};
 const facts={
+ empada:'Nas massas de tortas salgadas, a forma de incorporar a gordura à farinha influencia a textura. É uma técnica que também aparece no preparo de massas quebradiças.',
  coffee:'O grão de café é a semente do fruto do cafeeiro. A torra transforma seus aromas antes de ele chegar à xícara.',
  espresso:'Espresso é o nome de um método de extração com água sob pressão; diferentes grãos podem ser preparados dessa forma.',
  latte:'Os desenhos de latte art são formados ao servir leite com microespuma sobre o espresso. A textura da espuma participa do desenho.',
@@ -33,6 +34,7 @@ const facts={
 };
 const note=(fact,source,pair)=>({curiosity:facts[fact],source,pairWith:[pair]});
 export const helpEditorial={
+ 'b30b6058-a9bc-4a3b-9d04-d39228c139b7':note('empada','https://www.kingarthurbaking.com/recipes/all-butter-pie-crust-recipe',coffee),
  '72d6bb60-9bc5-4575-b93a-94f43badc2bb':note('coffee',sources.coffee,croissant),
  '4f9bdb33-e5c5-4f67-bd52-111684f34046':note('coffee',sources.coffee,brownie),
  '54457f0f-63f0-4981-b759-812ec1cf5274':note('espresso',sources.coffee,brownie),

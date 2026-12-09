@@ -135,6 +135,15 @@
     "review": "mapeado"
   },
   {
+    "site": "Empada de Frango com Bacon",
+    "site_price_cents": 790,
+    "supabase": "Empada de Frango com Bacon",
+    "supabase_price_cents": 790,
+    "product_id": "b30b6058-a9bc-4a3b-9d04-d39228c139b7",
+    "situation": "igual",
+    "review": "mapeado"
+  },
+  {
     "site": "Pão de Batata com Requeijão",
     "site_price_cents": 690,
     "supabase": "Pão de Batata com Requeijão",

@@ -1,4 +1,4 @@
-// Nomes e preços sincronizados com o catálogo de produção em 2026-12-02.
+// Nomes e preços sincronizados com o catálogo de produção em 2026-12-09.
 export const menus = {
   "cafe": [
     {
@@ -104,6 +104,13 @@ export const menus = {
       "price": 790,
       "note": "Tortinha salgada de frango com requeijão.",
       "productId": "8abb0c24-242d-4e95-96a1-d79f0c1ccde2",
+      "mappingReviewed": true
+    },
+    {
+      "name": "Empada de Frango com Bacon",
+      "price": 790,
+      "note": "Empada recheada com frango e bacon.",
+      "productId": "b30b6058-a9bc-4a3b-9d04-d39228c139b7",
       "mappingReviewed": true
     },
     {
@@ -382,6 +389,7 @@ export const menus = {
   ]
 };
 export const photoFileMap = {
+  "Empada de Frango com Bacon": "./assets/menu/empada-frango-bacon.png",
   "Jamerson Pêssego & Lime": "./assets/menu/jamerson-pessego-lime.png",
   "Café Tradicional": "image-6-.jpg",
   "Café Especial 1178": "image-20261103-143703-.jpg",

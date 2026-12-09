@@ -1,8 +1,8 @@
-# Conferência de produtos — 2026-12-04
+# Conferência de produtos — 2026-12-09
 
-Fonte: consulta somente de leitura ao catálogo de produção utilizado pelo Coffee 1178 OS (vljmywnyzgbssqeyxtbq). Nomes e preços do site sincronizados por UUID. Em 2026-12-04, o proprietário autorizou a correção para Morango Tropical e os preços das tábuas: G/Para Compartilhar a R$ 53,90 e P/Individual a R$ 35,90. As duas descrições incluem os acompanhamentos e frutas confirmados, sem ovo de codorna. Incluídos Brownie Meio Amargo com Nutella e Morango a R$ 15,90 e chás de Erva-doce/Erva-cidreira separados a R$ 5,90 cada com UUIDs reais, autorizados pelo proprietário. Fotos aprovadas da prévia aplicadas a Morango Tropical e Limão Tropical, preservando a foto real do Jamerson. Gin Rickey sincronizado com o cadastro atual do app a R$ 23,90. Gin Beefeater com Morango cadastrado a R$ 25,90 com receita confirmada e montagem autorizada. Chás com sachê dentro da xícara e sem ramos ao lado. QR Codes e código do aplicativo operacional preservados.
+Fonte: consulta somente de leitura ao catálogo de produção utilizado pelo Coffee 1178 OS (vljmywnyzgbssqeyxtbq). Nomes e preços do site sincronizados por UUID. Em 2026-12-04, o proprietário autorizou a correção para Morango Tropical e os preços das tábuas: G/Para Compartilhar a R$ 53,90 e P/Individual a R$ 35,90. As duas descrições incluem os acompanhamentos e frutas confirmados, sem ovo de codorna. Incluídos Brownie Meio Amargo com Nutella e Morango a R$ 15,90 e chás de Erva-doce/Erva-cidreira separados a R$ 5,90 cada com UUIDs reais, autorizados pelo proprietário. Fotos aprovadas da prévia aplicadas a Morango Tropical e Limão Tropical, preservando a foto real do Jamerson. Gin Rickey sincronizado com o cadastro atual do app a R$ 23,90. Gin Beefeater com Morango cadastrado a R$ 25,90 com receita confirmada e montagem autorizada. Chás com sachê dentro da xícara e sem ramos ao lado. Em 2026-12-09 foi cadastrada Empada de Frango com Bacon por R$ 7,90, como item separado da tortinha, com UUID real no catálogo compartilhado e imagem baseada nas fotos enviadas pelo proprietário. QR Codes e código do aplicativo operacional preservados.
 
-46 produtos únicos conferidos. Resultado: {"igual":46}.
+47 produtos únicos conferidos. Resultado: {"igual":47}.
 
 O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R$ 29,90. A fotografia anterior não representa esse produto e foi retirada; a foto original enviada pelo proprietário foi adicionada em 2026-12-02. O antigo drink de maçã verde agora é Morango Tropical; a descrição antiga não foi reaproveitada para uma receita diferente e a foto aprovada de morango foi aplicada. As fotos dos demais produtos foram preservadas por UUID.
 
@@ -23,6 +23,7 @@ O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R
 | Croissant com Nutella e Morango | R$ 24,90 | Croissant com Nutella e Morango | R$ 24,90 | igual | mapeado |
 | Pão de Queijo 90 g | R$ 4,00 | Pão de Queijo 90 g | R$ 4,00 | igual | mapeado |
 | Tortinha de Frango | R$ 7,90 | Tortinha de Frango | R$ 7,90 | igual | mapeado |
+| Empada de Frango com Bacon | R$ 7,90 | Empada de Frango com Bacon | R$ 7,90 | igual | mapeado |
 | Pão de Batata com Requeijão | R$ 6,90 | Pão de Batata com Requeijão | R$ 6,90 | igual | mapeado |
 | Pão Francês na Chapa com requeijão | R$ 7,90 | Pão Francês na Chapa com requeijão | R$ 7,90 | igual | mapeado |
 | Pão francês com Queijo Canastra & Presunto | R$ 9,90 | Pão francês com Queijo Canastra & Presunto | R$ 9,90 | igual | mapeado |

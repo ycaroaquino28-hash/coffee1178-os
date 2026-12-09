@@ -366,5 +366,13 @@
     "price_cents": 790,
     "active": true,
     "sort_order": 11
+  },
+  {
+    "id": "b30b6058-a9bc-4a3b-9d04-d39228c139b7",
+    "name": "Empada de Frango com Bacon",
+    "category": "CAFÉ • Salgados",
+    "price_cents": 790,
+    "active": true,
+    "sort_order": 15
   }
 ]

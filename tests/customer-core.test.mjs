@@ -86,8 +86,8 @@ test('all confirmed products are available and reconciliation has no price/missi
  const unique=[...new Map(Object.values(menus).flat().map(p=>[p.name,p])).values()];
  assert.deepEqual(unique.filter(p=>!availability(p,catalog,true).ok).map(p=>p.name).sort(),blocked);
  const rows=JSON.parse(fs.readFileSync(new URL('../docs/product-reconciliation.json',import.meta.url),'utf8'));
- assert.equal(rows.length,46);assert.equal(catalog.length,46);
- assert.equal(rows.filter(r=>r.situation==='igual').length,46);
+ assert.equal(rows.length,47);assert.equal(catalog.length,47);
+ assert.equal(rows.filter(r=>r.situation==='igual').length,47);
  assert.equal(rows.filter(r=>r.situation==='nome diferente').length,0);
  for(const item of unique){const r=rows.find(r=>r.product_id===item.productId);assert.equal(r.product_id,item.productId);assert.equal(item.name,r.supabase);assert.equal(r.site,item.name);assert.equal(r.site_price_cents,item.price);assert.equal(r.supabase_price_cents,item.price);}
 });
@@ -170,4 +170,12 @@ test('separate teas and strawberry Beefeater use confirmed names, prices and ing
  const teas=menus.cafe.filter(p=>p.name.startsWith('Chá de '));assert.equal(teas.length,2);assert.notEqual(teas[0].productId,teas[1].productId);for(const p of teas)assert.equal(p.price,590);assert.notEqual(photoFileMap[teas[0].name],photoFileMap[teas[1].name]);
  const p=menus.house.find(p=>p.productId==='add78d8f-6844-41f0-8779-8edc396b2035');assert.equal(p.name,'Gin Beefeater com Morango');assert.equal(p.price,2590);for(const v of ['Gin Beefeater','polpa de morango','xarope de açúcar','hortelã','gelo','água tônica'])assert(p.note.includes(v));assert(!p.note.includes('água com gás'));
  const soft=menus.house.find(p=>p.productId==='49a1f1d3-6944-4286-a2e4-97cffc2dc7a2');assert.notEqual(soft.productId,p.productId);assert(soft.note.includes('água com gás'));
+});
+
+test('new empada keeps its own active SKU, official price and photo apart from the existing tortinha',()=>{
+ const catalog=JSON.parse(fs.readFileSync(new URL('fixtures/products.json',import.meta.url),'utf8'));
+ const item=menus.cafe.find(p=>p.name==='Empada de Frango com Bacon');
+ assert.equal(item.productId,'b30b6058-a9bc-4a3b-9d04-d39228c139b7');assert.equal(item.price,790);assert.equal(availability(item,catalog,true).ok,true);
+ const old=menus.cafe.find(p=>p.name==='Tortinha de Frango');assert.equal(old.productId,'8abb0c24-242d-4e95-96a1-d79f0c1ccde2');assert.notEqual(item.productId,old.productId);
+ assert.equal(photoFileMap[item.name],'./assets/menu/empada-frango-bacon.png');
 });
