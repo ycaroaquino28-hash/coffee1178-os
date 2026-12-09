@@ -18,8 +18,12 @@ export function validateAnswer(value,question){
  answer=answer.replace(/\{\{preco:([a-f0-9-]+)\}\}/g,(_,id)=>{if(!ids.includes(id))throw Error('INVALID_PRICE_REFERENCE');return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(byId.get(id).price/100);});
  if(/\{\{|\}\}/.test(answer))throw Error('INVALID_PRICE_REFERENCE');
  const primary=byId.get(ids[0]),editorial=helpEditorial[ids[0]];
- if(primary&&editorial&&ids.length<3&&!/sem alcool|nao.*alcool/.test(question.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase())){
+ const normalize=text=>text.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+ const q=normalize(question);
+ const overview=/quais|opcoes|sugira|combina.*cafe/.test(q)&&!q.includes(primary?normalize(primary.name):'__none__');
+ if(primary&&editorial&&!/sem alcool|nao.*alcool/.test(q)&&(!overview||ids.length===1)){
   const price=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(primary.price/100);
+  if(ids.length>2){ids=[primary.productId];answer=`${primary.name} está no cardápio por ${price}. ${primary.note}`;}
   // Reviewed products keep a precise, useful presentation even when a model
   // phrase is rejected for an unsupported stock/preparation claim.
   if(answer.startsWith('Estas são opções listadas')||answer.startsWith('Veja os valores nos cartões'))answer=`${primary.name} está no cardápio por ${price}. ${primary.note}`;
