@@ -1,4 +1,6 @@
 [build]
+  # The public-menu AI also depends on server sources outside the static base.
+  ignore = "exit 1"
   base = "coffee1178-os-v1.0.1-stable/coffee1178-os-stable"
   publish = "."
   command = "node ../../scripts/prepare-help-functions.mjs && npm --prefix /tmp/coffee1178-help-preview-functions/menu-help ci --omit=dev --ignore-scripts --no-audit --no-fund && node ../../scripts/bundle-help-function.mjs"
