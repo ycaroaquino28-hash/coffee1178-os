@@ -77,3 +77,9 @@ test('single product questions keep a concise presentation and canonical price e
  const result=validateAnswer({answer:'Temos whisky e vários acompanhamentos.',product_ids:ids},'Tem algum drink de whisky?');
  assert.match(result.answer,/29,90/);assert.equal(result.product_ids.length,2);
 });
+
+test('an existing accompaniment is not followed by a second recommendation',()=>{
+ const ids=['1a24b80e-fa11-4e8d-a11c-048e953cbde5','b78a24f3-44c5-4ba0-a7b5-c000e8dceffc'];
+ const result=validateAnswer({answer:'Jamerson Pêssego & Lime. Uma sugestão são as Batatas Crocantes 1178.',product_ids:ids},'Tem whisky?');
+ assert.equal(result.product_ids.length,2);assert.match(result.answer,/29,90/);assert.doesNotMatch(result.answer,/Tábua/);
+});

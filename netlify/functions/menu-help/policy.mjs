@@ -27,10 +27,10 @@ export function validateAnswer(value,question){
   // Reviewed products keep a precise, useful presentation even when a model
   // phrase is rejected for an unsupported stock/preparation claim.
   if(answer.startsWith('Estas são opções listadas')||answer.startsWith('Veja os valores nos cartões'))answer=`${primary.name} está no cardápio por ${price}. ${primary.note}`;
-  else if(!answer.includes(price))answer=`${primary.name} · ${price}. ${answer}`;
+  else if(!answer.includes(price))answer=answer.includes(primary.name)?answer.replace(primary.name,`${primary.name} (${price})`):`${primary.name} · ${price}. ${answer}`;
   const pair=byId.get(editorial.pairWith[0]);
   const restricted=/alerg|lactos|gluten|glúten|restri|diab|gravidez/i.test(question);
-  if(pair&&!restricted&&!ids.includes(pair.productId)&&ids.length<4){ids.push(pair.productId);answer+=` Como sugestão de acompanhamento, vale conhecer ${pair.name}.`;}
+  if(pair&&!restricted&&ids.length===1){ids.push(pair.productId);if(!answer.includes(pair.name))answer+=` Como sugestão de acompanhamento, vale conhecer ${pair.name}.`;}
  }
  return {answer,product_ids:ids};
 }
