@@ -231,7 +231,7 @@ export const menus = {
     },
     {
       "name": "Suco de Uva em Lata",
-      "price": 700,
+      "price": 800,
       "note": "Suco de uva em lata.",
       "productId": "6f951d49-cab7-4382-ba98-000f345d0645",
       "mappingReviewed": true
@@ -374,7 +374,7 @@ export const menus = {
     },
     {
       "name": "Suco de Uva em Lata",
-      "price": 700,
+      "price": 800,
       "note": "Suco de uva em lata.",
       "productId": "6f951d49-cab7-4382-ba98-000f345d0645",
       "mappingReviewed": true

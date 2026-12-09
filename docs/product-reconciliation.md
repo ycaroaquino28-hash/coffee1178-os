@@ -1,6 +1,6 @@
 # Conferência de produtos — 2026-12-09
 
-Fonte: consulta somente de leitura ao catálogo de produção utilizado pelo Coffee 1178 OS (vljmywnyzgbssqeyxtbq). Nomes e preços do site sincronizados por UUID. Em 2026-12-04, o proprietário autorizou a correção para Morango Tropical e os preços das tábuas: G/Para Compartilhar a R$ 53,90 e P/Individual a R$ 35,90. As duas descrições incluem os acompanhamentos e frutas confirmados, sem ovo de codorna. Incluídos Brownie Meio Amargo com Nutella e Morango a R$ 15,90 e chás de Erva-doce/Erva-cidreira separados a R$ 5,90 cada com UUIDs reais, autorizados pelo proprietário. Fotos aprovadas da prévia aplicadas a Morango Tropical e Limão Tropical, preservando a foto real do Jamerson. Gin Rickey sincronizado com o cadastro atual do app a R$ 23,90. Gin Beefeater com Morango cadastrado a R$ 25,90 com receita confirmada e montagem autorizada. Chás com sachê dentro da xícara e sem ramos ao lado. Em 2026-12-09 foi cadastrada Empada de Frango com Bacon por R$ 7,90, como item separado da tortinha, com UUID real no catálogo compartilhado e imagem baseada nas fotos enviadas pelo proprietário. QR Codes e código do aplicativo operacional preservados.
+Fonte: consulta somente de leitura ao catálogo de produção utilizado pelo Coffee 1178 OS (vljmywnyzgbssqeyxtbq). Nomes e preços do site sincronizados por UUID. Em 2026-12-04, o proprietário autorizou a correção para Morango Tropical e os preços das tábuas: G/Para Compartilhar a R$ 53,90 e P/Individual a R$ 35,90. As duas descrições incluem os acompanhamentos e frutas confirmados, sem ovo de codorna. Incluídos Brownie Meio Amargo com Nutella e Morango a R$ 15,90 e chás de Erva-doce/Erva-cidreira separados a R$ 5,90 cada com UUIDs reais, autorizados pelo proprietário. Fotos aprovadas da prévia aplicadas a Morango Tropical e Limão Tropical, preservando a foto real do Jamerson. Gin Rickey sincronizado com o cadastro atual do app a R$ 23,90. Gin Beefeater com Morango cadastrado a R$ 25,90 com receita confirmada e montagem autorizada. Chás com sachê dentro da xícara e sem ramos ao lado. Em 2026-12-09 foi cadastrada Empada de Frango com Bacon por R$ 7,90, como item separado da tortinha, com UUID real no catálogo compartilhado e imagem baseada nas fotos enviadas pelo proprietário. Em 2026-12-09, o proprietário também atualizou o Del Valle (cadastro Suco de Uva em Lata) de R$ 7,00 para R$ 8,00. Tial Kids e refrigerantes permanecem inalterados. QR Codes e código do aplicativo operacional preservados.
 
 47 produtos únicos conferidos. Resultado: {"igual":47}.
 
@@ -40,7 +40,7 @@ O cadastro antes chamado Absolut & Red Bull agora é Jamerson Pêssego & Lime, R
 | Água com gás 500 ml | R$ 4,50 | Água com gás 500 ml | R$ 4,50 | igual | mapeado |
 | Coca-Cola Original 350 ml | R$ 7,00 | Coca-Cola Original 350 ml | R$ 7,00 | igual | mapeado |
 | Coca-Cola Zero 350 ml | R$ 7,00 | Coca-Cola Zero 350 ml | R$ 7,00 | igual | mapeado |
-| Suco de Uva em Lata | R$ 7,00 | Suco de Uva em Lata | R$ 7,00 | igual | mapeado |
+| Suco de Uva em Lata | R$ 8,00 | Suco de Uva em Lata | R$ 8,00 | igual | mapeado |
 | Tial Kids | R$ 4,50 | Tial Kids | R$ 4,50 | igual | mapeado |
 | Aperol Spritz | R$ 25,90 | Aperol Spritz | R$ 25,90 | igual | mapeado |
 | Jamerson Pêssego & Lime | R$ 29,90 | Jamerson Pêssego & Lime | R$ 29,90 | igual | mapeado |

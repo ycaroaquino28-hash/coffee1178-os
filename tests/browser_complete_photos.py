@@ -31,6 +31,9 @@ with sync_playwright() as p:
    tea.get_by_role('button',name='Adicionar +').click();cidreira.get_by_role('button',name='Adicionar +').click();page.locator('#cartBtn').click();assert '11,80' in page.locator('#cartTotal').inner_text();assert page.locator('.cartrow').count()==2
    while page.locator('[data-minus]').count():page.locator('[data-minus]').first.click()
    page.locator('#closeCart').click()
+  juice=page.locator('.product').filter(has=page.get_by_role('heading',name='Suco de Uva em Lata',exact=True));assert '8,00' in juice.locator('.price').inner_text()
+  if mode=='qr':
+   juice.get_by_role('button',name='Adicionar +').click();page.locator('#cartBtn').click();assert '8,00' in page.locator('#cartTotal').inner_text();page.locator('[data-minus]').click();page.locator('#closeCart').click()
   empada=page.locator('.product').filter(has=page.get_by_role('heading',name='Empada de Frango com Bacon',exact=True))
   assert '7,90' in empada.locator('.price').inner_text();assert empada.locator('img').get_attribute('src').endswith('empada-frango-bacon.png')
   empada.scroll_into_view_if_needed();empada.locator('img').evaluate('i=>i.decode()')

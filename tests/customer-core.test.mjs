@@ -72,7 +72,7 @@ test('expected checkout total is only sent as a consent guard',async()=>{
 
 test('approved commercial products use exact names, prices and UUIDs and can be ordered',()=>{
  const catalog=JSON.parse(fs.readFileSync(new URL('fixtures/products.json',import.meta.url),'utf8'));
- const approved=[['Coca-Cola Original 350 ml',700,'145c5004-b381-4061-a431-2e3185251b1d'],['Coca-Cola Zero 350 ml',700,'bf586ace-5b11-4b38-9002-1cc693f42a1f'],['Suco de Uva em Lata',700,'6f951d49-cab7-4382-ba98-000f345d0645'],["Leite e Canela",890,'120ca94f-5925-420c-8522-972555a27b4a']];
+ const approved=[['Coca-Cola Original 350 ml',700,'145c5004-b381-4061-a431-2e3185251b1d'],['Coca-Cola Zero 350 ml',700,'bf586ace-5b11-4b38-9002-1cc693f42a1f'],['Suco de Uva em Lata',800,'6f951d49-cab7-4382-ba98-000f345d0645'],["Leite e Canela",890,'120ca94f-5925-420c-8522-972555a27b4a']];
  for(const [name,price,id] of approved){
   const entries=Object.values(menus).flat().filter(p=>p.name===name);assert(entries.length);
   for(const item of entries){assert.equal(item.productId,id);assert.equal(item.price,price);assert.equal(item.mappingReviewed,true);assert.equal(availability(item,catalog,true).ok,true);}

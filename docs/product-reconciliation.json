@@ -289,9 +289,9 @@
   },
   {
     "site": "Suco de Uva em Lata",
-    "site_price_cents": 700,
+    "site_price_cents": 800,
     "supabase": "Suco de Uva em Lata",
-    "supabase_price_cents": 700,
+    "supabase_price_cents": 800,
     "product_id": "6f951d49-cab7-4382-ba98-000f345d0645",
     "situation": "igual",
     "review": "mapeado"

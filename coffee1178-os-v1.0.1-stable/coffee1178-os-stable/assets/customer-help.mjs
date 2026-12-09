@@ -4,7 +4,7 @@
 // and licenses/uiverse-tangerine-position-MIT.txt.
 import {publicHours} from './customer-public-hours.mjs?v=hours-20261209-01';
 import {helpEditorial} from './customer-help-editorial.mjs?v=empada-20261209-01';
-import {menus} from './customer-menu.mjs?v=empada-20261209-01';
+import {menus} from './customer-menu.mjs?v=del-valle-20261209-02';
 import {money} from './customer-core.mjs?v=tracking-20261106-01';
 const widget=document.createElement('aside');
 widget.className='help-widget';widget.setAttribute('aria-label','Ajuda com o cardápio');
