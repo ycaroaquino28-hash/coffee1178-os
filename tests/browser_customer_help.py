@@ -30,7 +30,7 @@ with sync_playwright() as p:
   body=route.request.post_data_json;assert list(body)==['question'];ai_requests.append(body['question'])
   question=body['question']
   if 'ids' in ai_override:payload={'answer':'Veja a informação do cardápio.','product_ids':ai_override.pop('ids')}
-  elif 'horários' in question:payload={'answer':'Os horários ainda não estão informados neste cardápio. Consulte a equipe.','product_ids':[]}
+  elif 'horários' in question:payload={'answer':'Veja os horários cadastrados.','product_ids':[],'hours':True}
   elif 'sem álcool' in question:payload={'answer':'Veja estas opções sem álcool do cardápio.','product_ids':[p['id'] for p in products if p['name'] in ['Morango Tropical','Limão Tropical','Maracujá Tropical']]}
   else:payload={'answer':'Estas são opções do cardápio para acompanhar seu café.','product_ids':[next(p['id'] for p in products if p['name']=='Croissant Canastra')]}
   route.fulfill(content_type='application/json',body=json.dumps(payload))
@@ -62,8 +62,13 @@ with sync_playwright() as p:
  curiosity=page.locator('.help-curiosity');assert curiosity.count()==1 and not curiosity.get_attribute('open')
  curiosity.locator('summary').click();assert curiosity.evaluate('e=>e.open');assert 'laminação' in curiosity.inner_text()
  curiosity.locator('summary').click();assert not curiosity.evaluate('e=>e.open')
+ before_hours=len(ai_requests)
  page.get_by_role('button',name='Ver horários',exact=True).click();page.wait_for_function("!document.querySelector('.help-results').hasAttribute('aria-busy')")
- assert 'ainda não estão informados' in page.locator('.help-results').inner_text()
+ assert len(ai_requests)==before_hours
+ assert page.locator('.help-hours-row').count()==3
+ hours=page.locator('.help-results').inner_text()
+ for text in ['Quarta, quinta e sexta','15h às 20h','Sábado','8h30 às 18h','Domingo','8h30 às 13h45','Coffee & House','1º sábado de cada mês','16h às 22h30']:assert text in hours,text
+ page.wait_for_timeout(500);page.screenshot(path='/workspace/coffee-help-hours-mobile.png')
  page.get_by_role('button',name='Fechar ajuda').click();assert not page.locator('.help-panel').is_visible()
  page.locator('.help-trigger').click();page.keyboard.press('Escape');assert not page.locator('.help-panel').is_visible()
  page.locator('.help-trigger').click();page.get_by_role('button',name='Sem álcool',exact=True).click();page.wait_for_function("!document.querySelector('.help-results').hasAttribute('aria-busy')")

@@ -2,6 +2,7 @@
 // No customer auth, storage, order, admin or payment APIs.
 // Button adapted from Uiverse Tangerine Position; MIT notice in customer-help.css
 // and licenses/uiverse-tangerine-position-MIT.txt.
+import {publicHours} from './customer-public-hours.mjs?v=hours-20261209-01';
 import {helpEditorial} from './customer-help-editorial.mjs?v=editorial-20261209-01';
 import {menus} from './customer-menu.mjs?v=chas-beefeater-20261204-10';
 import {money} from './customer-core.mjs?v=tracking-20261106-01';
@@ -67,6 +68,17 @@ function showItems(title,items,group,answer){
   });card.append(view);results.append(card);
  }
 }
+function showHours(){
+ results.replaceChildren(node('h3','Nossos horários.'));
+ const cafe=node('section','','help-hours-cafe');cafe.setAttribute('aria-label',publicHours.cafe.name);
+ cafe.append(node('h4',publicHours.cafe.name));
+ const rows=document.createElement('dl');
+ for(const slot of publicHours.cafe.slots){const row=node('div','','help-hours-row');row.append(node('dt',slot.days),node('dd',slot.time));rows.append(row);}
+ cafe.append(rows);
+ const house=node('section','','help-hours-event');house.setAttribute('aria-label',publicHours.house.name);
+ house.append(node('small','EDIÇÃO MENSAL','help-hours-kicker'),node('h4',publicHours.house.name),node('p',publicHours.house.recurrence),node('strong',publicHours.house.time),node('small',publicHours.house.tagline,'help-hours-tagline'));
+ results.append(cafe,house);
+}
 let asking=false;
 const form=widget.querySelector('.help-question-form'),input=widget.querySelector('#helpQuestion');
 async function ask(question){
@@ -82,7 +94,7 @@ async function ask(question){
   if(!response.ok)throw new Error(response.status===429?'Muitas perguntas em sequência. Aguarde um minuto e tente novamente.':data?.error||'A IA não está disponível agora. Tente novamente em instantes.');
   const publicItems=[...new Map(Object.values(menus).flat().map(p=>[p.productId,p])).values()];
   if(typeof data?.answer!=='string'||!Array.isArray(data.product_ids)||data.product_ids.some(id=>!publicItems.some(p=>p.productId===id)))throw new Error('Não consegui validar a resposta. Consulte a equipe.');
-  showItems('Para o seu momento.',data.product_ids.map(id=>publicItems.find(p=>p.productId===id)),null,data.answer);
+  if(data.hours===true)showHours();else showItems('Para o seu momento.',data.product_ids.map(id=>publicItems.find(p=>p.productId===id)),null,data.answer);
  }catch(error){results.replaceChildren(node('p',error.name==='AbortError'?'A resposta demorou mais que o esperado. Tente novamente ou consulte a equipe.':error.message));}
  finally{clearTimeout(timer);asking=false;results.removeAttribute('aria-busy');input.disabled=false;widget.querySelectorAll('[data-help],.help-ask').forEach(b=>b.disabled=false);position();
   requestAnimationFrame(()=>{if(!panel.hidden)panel.scrollTo({top:Math.max(0,results.offsetTop-widget.querySelector('.help-head').offsetHeight-12),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});});
@@ -91,7 +103,8 @@ async function ask(question){
 const questions={'alcohol-free':'Quais são os drinks sem álcool do cardápio?','coffee':'O que combina com meu café? Sugira opções de confeitaria ou salgados do cardápio.','hours':'Quais são os horários de funcionamento?'};
 widget.querySelectorAll('[data-help]').forEach(button=>button.addEventListener('click',()=>{
  widget.querySelectorAll('[data-help]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
- ask(questions[button.dataset.help]);
+ if(button.dataset.help==='hours'){showHours();position();requestAnimationFrame(()=>panel.scrollTo({top:Math.max(0,results.offsetTop-widget.querySelector('.help-head').offsetHeight-12),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}));}
+ else ask(questions[button.dataset.help]);
 }));
 form.addEventListener('submit',event=>{event.preventDefault();ask(input.value);});
 position();

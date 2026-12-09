@@ -5,7 +5,7 @@ const {createHelpHandler,validateAnswer,catalog,instructions,sdkGatewayFallback}
 const context={deploy:{context:'deploy-preview'}};
 const req=(body,opts={})=>new Request('https://preview.test/.netlify/functions/menu-help',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),...opts});
 test('AI uses only shared public catalog; price/name sources are not duplicated',()=>{
- assert.ok(catalog.length>=46);assert.match(instructions,/Horários e estoque atual NÃO estão informados/);
+ assert.ok(catalog.length>=46);assert.match(instructions,/HORÁRIOS PÚBLICOS/);assert.match(instructions,/O estoque atual NÃO está informado/);
  assert.ok(catalog.some(p=>p.name==='Morango Tropical'&&p.price===1490));
 });
 test('unapproved production site, foreign origin and invalid/oversize input never reach model',async()=>{
@@ -30,9 +30,9 @@ test('model cannot create unknown IDs/prices or recommend alcohol on explicit al
 });
 test('missing credentials or upstream errors are explicit failures, not fake AI answers',async()=>{
  let calls=0;let handler=createHelpHandler({configured:()=>false,complete:async()=>{calls++;}});
- assert.equal((await handler(req({question:'Horários?'}),context)).status,503);assert.equal(calls,0);
+ assert.equal((await handler(req({question:'Qual drink combina com petiscos?'}),context)).status,503);assert.equal(calls,0);
  handler=createHelpHandler({configured:()=>true,complete:async()=>{throw Error('secret provider error');}});
- const response=await handler(req({question:'Horários?'}),context);assert.equal(response.status,502);assert.doesNotMatch(await response.text(),/secret/);
+ const response=await handler(req({question:'Qual drink combina com petiscos?'}),context);assert.equal(response.status,502);assert.doesNotMatch(await response.text(),/secret/);
 });
 
 test('authorized customer production site can answer; unrelated production remains blocked',async()=>{
@@ -82,4 +82,15 @@ test('an existing accompaniment is not followed by a second recommendation',()=>
  const ids=['1a24b80e-fa11-4e8d-a11c-048e953cbde5','b78a24f3-44c5-4ba0-a7b5-c000e8dceffc'];
  const result=validateAnswer({answer:'Jamerson Pêssego & Lime. Uma sugestão são as Batatas Crocantes 1178.',product_ids:ids},'Tem whisky?');
  assert.equal(result.product_ids.length,2);assert.match(result.answer,/29,90/);assert.doesNotMatch(result.answer,/Tábua/);
+});
+
+test('owner hours use one source, separate monthly House schedule and never require AI credits',async()=>{
+ const {publicHours,publicHoursText}=await import('../coffee1178-os-v1.0.1-stable/coffee1178-os-stable/assets/customer-public-hours.mjs');
+ assert.deepEqual(publicHours.cafe.slots.map(s=>s.time),['15h às 20h','8h30 às 18h','8h30 às 13h45']);
+ assert.equal(publicHours.house.recurrence,'1º sábado de cada mês');assert.equal(publicHours.house.time,'16h às 22h30');
+ let calls=0;const handler=createHelpHandler({configured:()=>false,complete:async()=>{calls++;}});
+ for(const question of ['Quais são os horários?','Quando acontece o Coffee & House?','Está aberto na segunda?']){
+  const response=await handler(req({question}),context);assert.equal(response.status,200);
+  const data=await response.json();assert.equal(data.hours,true);assert.equal(data.answer,publicHoursText());assert.deepEqual(data.product_ids,[]);assert.doesNotMatch(data.answer,/fechado|segunda|terça/i);
+ }assert.equal(calls,0);
 });

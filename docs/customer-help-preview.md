@@ -42,3 +42,11 @@ Curiosidades são textos fixos revisados sobre whisky/cereais/maturação e sobr
 O proprietário ampliou a apresentação editorial para todos os produtos, exceto águas, sucos (incluindo Tial Kids), refrigerantes e ambas as tábuas. Cobertura atual: 38 produtos com curiosidade opcional, 8 exclusões explícitas. As exclusões permanecem normalmente no cardápio, sem bloco de curiosidade. Os textos tratam de ingredientes e técnicas; não inventam origem de receitas da casa, certificações, benefícios de saúde ou estoque.
 
 O cliente não precisa ler a curiosidade para continuar: `details/summary` inicia fechado. Preços são derivados do catálogo tanto nos cartões quanto nos marcadores de texto. Sugestões de acompanhamento continuam opcionais. O SDK usa a configuração padrão do provedor quando presente; foi necessário um fallback explícito para o par do gateway já injetado, após constatar a ausência das variáveis específicas. Diagnósticos temporários removidos, nenhuma chave exposta.
+
+### Horários públicos fornecidos pelo proprietário
+
+Fonte única em `assets/customer-public-hours.mjs`: Cafeteria — quarta, quinta e sexta 15h às 20h; sábado 8h30 às 18h; domingo 8h30 às 13h45. Coffee & House — 1º sábado de cada mês, 16h às 22h30. Os horários são programações distintas; não se infere fechamento em segunda/terça nem se substitui automaticamente o horário regular de sábado pela edição mensal.
+
+Mantém um painel de ajuda compartilhado. O atalho "Ver horários" exibe diretamente os dados públicos, com um cartão espresso/champanhe próprio para a edição mensal e o texto aprovado "ENTRE O CAFÉ E A NOITE". Não cria outro menu ou site. A fonte é compartilhada com o contexto de IA e com respostas estruturadas a perguntas explícitas sobre horários; essas respostas factuais não exigem credenciais nem consumo de modelo. Estoque continua sem informação pública em tempo real.
+
+58 testes unitários e verificação mobile local passaram: horários exatos, distinção mensal, nenhuma inferência de dias não informados, disponibilidade dos horários sem créditos de IA, abrir/fechar e carrinho preservados. A captura `/workspace/coffee-help-hours-mobile.png` mostra o resultado. Hospedagem continua pendente da liberação de créditos do Netlify.

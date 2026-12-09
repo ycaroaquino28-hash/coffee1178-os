@@ -66,3 +66,7 @@ body.cart-open .help-widget{visibility:hidden;pointer-events:none}
 @keyframes help-panel-enter{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes help-option-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.help-panel,.help-panel *{animation:none!important;transition:none!important}}
+
+/* Public hours: one shared help panel, a distinct monthly House programme. */
+.help-hours-cafe h4{margin:15px 0 8px;font-size:14px;color:#493224}.help-hours-cafe dl{margin:0}.help-hours-row{padding:11px 0;border-bottom:1px solid #e3ceb3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:12px}.help-hours-row dt{color:#715b48}.help-hours-row dd{margin:0;font-weight:650;color:#493224;font-variant-numeric:tabular-nums}
+.help-hours-event{margin-top:18px;padding:18px 16px;border-radius:15px;background:linear-gradient(135deg,#79583e,#38271f);border:1px solid #bf9569;color:#fff1d9}.help-hours-event h4{font:400 23px/1.2 Georgia,serif;margin:7px 0 10px;color:#fff1d9}.help-hours-event .help-hours-kicker{font-size:10px;color:#e6c69d}.help-panel .help-hours-event p{color:#f3ddbf;margin:8px 0;font-size:13px}.help-hours-event strong{display:block;font-size:19px;font-weight:600;color:#fff7e9;font-variant-numeric:tabular-nums}.help-hours-event .help-hours-tagline{display:block;margin-top:17px;font-size:9px;color:#e6c69d}
