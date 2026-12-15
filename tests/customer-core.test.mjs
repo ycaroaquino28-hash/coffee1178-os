@@ -86,8 +86,8 @@ test('all confirmed products are available and reconciliation has no price/missi
  const unique=[...new Map(Object.values(menus).flat().map(p=>[p.name,p])).values()];
  assert.deepEqual(unique.filter(p=>!availability(p,catalog,true).ok).map(p=>p.name).sort(),blocked);
  const rows=JSON.parse(fs.readFileSync(new URL('../docs/product-reconciliation.json',import.meta.url),'utf8'));
- assert.equal(rows.length,49);assert.equal(catalog.length,49);
- assert.equal(rows.filter(r=>r.situation==='igual').length,49);
+ assert.equal(rows.length,51);assert.equal(catalog.length,51);
+ assert.equal(rows.filter(r=>r.situation==='igual').length,51);
  assert.equal(rows.filter(r=>r.situation==='nome diferente').length,0);
  for(const item of unique){const r=rows.find(r=>r.product_id===item.productId);assert.equal(r.product_id,item.productId);assert.equal(item.name,r.supabase);assert.equal(r.site,item.name);assert.equal(r.site_price_cents,item.price);assert.equal(r.supabase_price_cents,item.price);}
 });
@@ -185,4 +185,19 @@ test('all three Del Valle flavours cost 800 cents in both menus without changing
   for(const name of ['Suco de Uva em Lata','Suco de Pêssego em Lata','Suco de Manga em Lata']){const item=section.find(p=>p.name===name);assert.ok(item);assert.equal(item.price,800);assert.equal(item.mappingReviewed,true);}
   assert.equal(section.find(p=>p.name==='Tial Kids').price,450);
  }
+});
+
+test('new drinks have distinct real IDs, official prices, explicit categories and photos',()=>{
+ const db=JSON.parse(fs.readFileSync(new URL('fixtures/products.json',import.meta.url),'utf8'));
+ for(const [name,id,price,category,file] of [
+  ['Espresso Tônica','0f4b73f3-55d2-415b-9de8-0074c9fca3d1',1490,'Drinks sem álcool','espresso-tonica.png'],
+  ['Berlin Mango','2fca5724-f3bf-429e-9cf4-7639b49cafd4',2390,'Drinks alcoólicos','berlin-mango.png']
+ ]){
+  const entries=Object.values(menus).flat().filter(p=>p.productId===id);assert.equal(entries.length,1);
+  const p=entries[0];assert.equal(p.name,name);assert.equal(p.price,price);assert.equal(p.category,category);
+  assert.equal(availability(p,db,true).ok,true);assert.equal(db.filter(x=>x.name===name).length,1);
+  assert(photoFileMap[name].endsWith(file));assert(fs.existsSync(new URL('../coffee1178-os-v1.0.1-stable/coffee1178-os-stable/assets/menu/'+file,import.meta.url)));
+ }
+ const espresso=menus.house.find(p=>p.name==='Espresso Tônica');assert.match(espresso.preparationNote,/extraído quente.*lentamente.*camadas/);
+ assert.equal(menus.house.find(p=>p.name==='Berlin Mango').note,'Vodka Absolut, manga, limão, leite condensado e gelo.');
 });

@@ -390,5 +390,21 @@
     "price_cents": 800,
     "active": true,
     "sort_order": 22
+  },
+  {
+    "id": "2fca5724-f3bf-429e-9cf4-7639b49cafd4",
+    "name": "Berlin Mango",
+    "category": "COFFEE HOUSE • Drinks Alcoólicos",
+    "price_cents": 2390,
+    "active": true,
+    "sort_order": 24
+  },
+  {
+    "id": "0f4b73f3-55d2-415b-9de8-0074c9fca3d1",
+    "name": "Espresso Tônica",
+    "category": "COFFEE HOUSE • Drinks sem Álcool",
+    "price_cents": 1490,
+    "active": true,
+    "sort_order": 23
   }
 ]

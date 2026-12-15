@@ -34,6 +34,8 @@ const facts={
 };
 const note=(fact,source,pair)=>({curiosity:facts[fact],source,pairWith:[pair]});
 export const helpEditorial={
+ '0f4b73f3-55d2-415b-9de8-0074c9fca3d1':note('tonic','https://www.britannica.com/science/quinine',brownie),
+ '2fca5724-f3bf-429e-9cf4-7639b49cafd4':note('citrus','https://www.britannica.com/plant/citrus',potatoes),
  'b30b6058-a9bc-4a3b-9d04-d39228c139b7':note('empada','https://www.kingarthurbaking.com/recipes/all-butter-pie-crust-recipe',coffee),
  '72d6bb60-9bc5-4575-b93a-94f43badc2bb':note('coffee',sources.coffee,croissant),
  '4f9bdb33-e5c5-4f67-bd52-111684f34046':note('coffee',sources.coffee,brownie),

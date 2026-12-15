@@ -42,7 +42,7 @@ test('authorized customer production site can answer; unrelated production remai
 });
 test('curated notes reference actual products without duplicate prices or invented recipe origins',async()=>{
  const {helpEditorial}=await import('../coffee1178-os-v1.0.1-stable/coffee1178-os-stable/assets/customer-help-editorial.mjs');
- assert.equal(Object.keys(helpEditorial).length,39);
+ assert.equal(Object.keys(helpEditorial).length,41);
  for(const [id,note] of Object.entries(helpEditorial)){assert.ok(catalog.some(p=>p.productId===id));assert.ok(note.curiosity&&note.source.startsWith('https://'));assert.ok(!('price' in note));for(const pair of note.pairWith)assert.ok(catalog.some(p=>p.productId===pair));}
  assert.match(instructions,/Nunca mande o cliente procurar o preço/);
 });
@@ -93,4 +93,10 @@ test('owner hours use one source, separate monthly House schedule and never requ
   const response=await handler(req({question}),context);assert.equal(response.status,200);
   const data=await response.json();assert.equal(data.hours,true);assert.equal(data.answer,publicHoursText());assert.deepEqual(data.product_ids,[]);assert.doesNotMatch(data.answer,/fechado|segunda|terça/i);
  }assert.equal(calls,0);
+});
+
+test('alcohol-free recommendations accept Espresso Tônica and reject vodka Berlin Mango',()=>{
+ const espresso=catalog.find(p=>p.name==='Espresso Tônica').productId;
+ const berlin=catalog.find(p=>p.name==='Berlin Mango').productId;
+ assert.deepEqual(validateAnswer({answer:'Veja as opções.',product_ids:[espresso,berlin]},'Quero drinks sem álcool').product_ids,[espresso]);
 });

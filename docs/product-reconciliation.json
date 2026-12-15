@@ -387,6 +387,24 @@
     "review": "mapeado"
   },
   {
+    "site": "Berlin Mango",
+    "site_price_cents": 2390,
+    "supabase": "Berlin Mango",
+    "supabase_price_cents": 2390,
+    "product_id": "2fca5724-f3bf-429e-9cf4-7639b49cafd4",
+    "situation": "igual",
+    "review": "mapeado"
+  },
+  {
+    "site": "Espresso Tônica",
+    "site_price_cents": 1490,
+    "supabase": "Espresso Tônica",
+    "supabase_price_cents": 1490,
+    "product_id": "0f4b73f3-55d2-415b-9de8-0074c9fca3d1",
+    "situation": "igual",
+    "review": "mapeado"
+  },
+  {
     "site": "Maracujá Tropical",
     "site_price_cents": 1390,
     "supabase": "Maracujá Tropical",

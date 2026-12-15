@@ -1,4 +1,4 @@
-// Nomes e preços sincronizados com o catálogo de produção em 2026-12-09.
+// Nomes e preços sincronizados com o catálogo de produção em 2026-12-15.
 export const menus = {
   "cafe": [
     {
@@ -311,6 +311,23 @@ export const menus = {
       "mappingReviewed": true
     },
     {
+      "name": "Berlin Mango",
+      "price": 2390,
+      "note": "Vodka Absolut, manga, limão, leite condensado e gelo.",
+      "productId": "2fca5724-f3bf-429e-9cf4-7639b49cafd4",
+      "mappingReviewed": true,
+      "category": "Drinks alcoólicos"
+    },
+    {
+      "name": "Espresso Tônica",
+      "price": 1490,
+      "note": "Café espresso, água tônica e gelo.",
+      "preparationNote": "O espresso é extraído quente e colocado lentamente sobre a água tônica bem gelada e o gelo, formando uma apresentação em camadas.",
+      "productId": "0f4b73f3-55d2-415b-9de8-0074c9fca3d1",
+      "mappingReviewed": true,
+      "category": "Drinks sem álcool"
+    },
+    {
       "name": "Maracujá Tropical",
       "price": 1390,
       "note": "Drink sem álcool com maracujá.",
@@ -416,7 +433,10 @@ export const menus = {
     }
   ]
 };
+
 export const photoFileMap = {
+  "Espresso Tônica": "./assets/menu/espresso-tonica.png",
+  "Berlin Mango": "./assets/menu/berlin-mango.png",
   "Empada de Frango com Bacon": "./assets/menu/empada-frango-bacon.png",
   "Jamerson Pêssego & Lime": "./assets/menu/jamerson-pessego-lime.png",
   "Café Tradicional": "image-6-.jpg",

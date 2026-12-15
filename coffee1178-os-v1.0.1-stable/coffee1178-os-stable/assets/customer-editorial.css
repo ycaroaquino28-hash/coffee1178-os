@@ -125,3 +125,9 @@ body .hero,body.house .hero{transition:none}
 /* Preserve each drink's complete photograph, with no dark padded frame. */
 body.house .product-media,.product-media.drink-full{padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;aspect-ratio:auto}
 body.house .product-media img,.product-media.drink-full img{display:block;width:100%;height:auto;object-fit:contain}
+
+/* New drink preparation disclosure only. */
+.product-preparation {font-size:12px;color:var(--muted)}
+.product-preparation summary {cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.product-preparation summary:focus-visible {outline:2px solid var(--coffee);outline-offset:3px}
+.product-preparation p.full-note {margin-bottom:8px}
