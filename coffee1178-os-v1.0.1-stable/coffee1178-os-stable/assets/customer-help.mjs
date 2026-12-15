@@ -3,8 +3,8 @@
 // Button adapted from Uiverse Tangerine Position; MIT notice in customer-help.css
 // and licenses/uiverse-tangerine-position-MIT.txt.
 import {publicHours} from './customer-public-hours.mjs?v=hours-20261209-01';
-import {helpEditorial} from './customer-help-editorial.mjs?v=mango-tropical-20261215-02';
-import {menus} from './customer-menu.mjs?v=mango-tropical-20261215-02';
+import {helpEditorial} from './customer-help-editorial.mjs?v=mango-casca-20261215-03';
+import {menus} from './customer-menu.mjs?v=mango-casca-20261215-03';
 import {money} from './customer-core.mjs?v=tracking-20261106-01';
 const widget=document.createElement('aside');
 widget.className='help-widget';widget.setAttribute('aria-label','Ajuda com o cardápio');

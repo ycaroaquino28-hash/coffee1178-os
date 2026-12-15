@@ -331,7 +331,7 @@ export const menus = {
       "name": "Mango Tropical",
       "price": 1590,
       "note": "Manga, limão, leite condensado e gelo. Sem álcool.",
-      "preparationNote": "Finalizado com meia-lua de limão na borda e um pequeno ramo de hortelã.",
+      "preparationNote": "Finalizado com meia-lua de limão na borda e uma tira fina e curva de casca de manga.",
       "productId": "eb082b9d-1d25-4227-a64a-b43d04c014c5",
       "mappingReviewed": true,
       "category": "Drinks sem álcool"
