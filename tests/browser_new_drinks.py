@@ -25,7 +25,7 @@ with sync_playwright() as p:
   page.goto(url+('/pedido?t='+'a'*64 if mode=='qr' else '/'),wait_until='networkidle')
   if mode=='qr':page.wait_for_function("document.getElementById('tableLabel').textContent==='Mesa 01'")
   page.get_by_role('button',name='Coffee & House',exact=True).click()
-  for name,price in [('Espresso Tônica','14,90'),('Berlin Mango','23,90')]:
+  for name,price in [('Espresso Tônica','14,90'),('Berlin Mango','23,90'),('Mango Tropical','15,90')]:
    card=page.locator('.product').filter(has=page.get_by_role('heading',name=name,exact=True));assert card.count()==1;assert price in card.locator('.price').inner_text()
    card.scroll_into_view_if_needed();card.locator('img').evaluate('i=>i.decode()');assert card.locator('img').evaluate('i=>i.naturalWidth>1000&&Math.abs(i.clientWidth/i.clientHeight-i.naturalWidth/i.naturalHeight)<.03')
    for width,height in [(320,568),(390,844),(844,390),(320,360)]:
@@ -35,11 +35,11 @@ with sync_playwright() as p:
    if mode=='qr':card.get_by_role('button',name='Adicionar +').click()
    else:assert card.locator('button.add').count()==0
   if mode=='qr':
-   page.locator('#cartBtn').click();assert '38,80' in page.locator('#cartTotal').inner_text();assert page.locator('.cartrow').count()==2
+   page.locator('#cartBtn').click();assert '54,70' in page.locator('#cartTotal').inner_text();assert page.locator('.cartrow').count()==3
    page.locator('.customer-note').first.fill('Sem casca de limão')
    for width,height in [(320,568),(390,844),(844,390),(320,360)]:
     page.set_viewport_size({'width':width,'height':height});page.locator('#sendOrder').scroll_into_view_if_needed();page.wait_for_timeout(150);assert page.locator('#sendOrder').evaluate('e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===e}')
-   page.locator('#sendOrder').click();page.wait_for_function('window.testPayload!==undefined');payload=page.evaluate('window.testPayload');assert payload['p_expected_total_cents']==3880;assert len(payload['p_items'])==2;assert set(i['product_id'] for i in payload['p_items'])=={'0f4b73f3-55d2-415b-9de8-0074c9fca3d1','2fca5724-f3bf-429e-9cf4-7639b49cafd4'}
+   page.locator('#sendOrder').click();page.wait_for_function('window.testPayload!==undefined');payload=page.evaluate('window.testPayload');assert payload['p_expected_total_cents']==5470;assert len(payload['p_items'])==3;assert set(i['product_id'] for i in payload['p_items'])=={'0f4b73f3-55d2-415b-9de8-0074c9fca3d1','2fca5724-f3bf-429e-9cf4-7639b49cafd4','eb082b9d-1d25-4227-a64a-b43d04c014c5'}
  assert not errors,errors
  browser.close()
 server.shutdown();print('PASS: new photos/prices, public and simulated QR, 4 mobile viewports, cart total/notes/send; no real orders')

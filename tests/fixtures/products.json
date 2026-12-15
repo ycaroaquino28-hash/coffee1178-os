@@ -406,5 +406,13 @@
     "price_cents": 1490,
     "active": true,
     "sort_order": 23
+  },
+  {
+    "id": "eb082b9d-1d25-4227-a64a-b43d04c014c5",
+    "name": "Mango Tropical",
+    "category": "COFFEE HOUSE • Drinks sem Álcool",
+    "price_cents": 1590,
+    "active": true,
+    "sort_order": 25
   }
 ]

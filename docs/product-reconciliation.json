@@ -405,6 +405,15 @@
     "review": "mapeado"
   },
   {
+    "site": "Mango Tropical",
+    "site_price_cents": 1590,
+    "supabase": "Mango Tropical",
+    "supabase_price_cents": 1590,
+    "product_id": "eb082b9d-1d25-4227-a64a-b43d04c014c5",
+    "situation": "igual",
+    "review": "mapeado"
+  },
+  {
     "site": "Maracujá Tropical",
     "site_price_cents": 1390,
     "supabase": "Maracujá Tropical",

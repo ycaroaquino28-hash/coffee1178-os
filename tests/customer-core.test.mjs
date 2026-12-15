@@ -86,8 +86,8 @@ test('all confirmed products are available and reconciliation has no price/missi
  const unique=[...new Map(Object.values(menus).flat().map(p=>[p.name,p])).values()];
  assert.deepEqual(unique.filter(p=>!availability(p,catalog,true).ok).map(p=>p.name).sort(),blocked);
  const rows=JSON.parse(fs.readFileSync(new URL('../docs/product-reconciliation.json',import.meta.url),'utf8'));
- assert.equal(rows.length,51);assert.equal(catalog.length,51);
- assert.equal(rows.filter(r=>r.situation==='igual').length,51);
+ assert.equal(rows.length,52);assert.equal(catalog.length,52);
+ assert.equal(rows.filter(r=>r.situation==='igual').length,52);
  assert.equal(rows.filter(r=>r.situation==='nome diferente').length,0);
  for(const item of unique){const r=rows.find(r=>r.product_id===item.productId);assert.equal(r.product_id,item.productId);assert.equal(item.name,r.supabase);assert.equal(r.site,item.name);assert.equal(r.site_price_cents,item.price);assert.equal(r.supabase_price_cents,item.price);}
 });
@@ -200,4 +200,15 @@ test('new drinks have distinct real IDs, official prices, explicit categories an
  }
  const espresso=menus.house.find(p=>p.name==='Espresso Tônica');assert.match(espresso.preparationNote,/extraído quente.*lentamente.*camadas/);
  assert.equal(menus.house.find(p=>p.name==='Berlin Mango').note,'Vodka Absolut, manga, limão, leite condensado e gelo.');
+});
+
+test('Mango Tropical is separate from vodka Berlin with approved price and lime/mint garnish',()=>{
+ const db=JSON.parse(fs.readFileSync(new URL('fixtures/products.json',import.meta.url),'utf8'));
+ const entries=Object.values(menus).flat().filter(p=>p.name==='Mango Tropical');assert.equal(entries.length,1);
+ const p=entries[0],berlin=menus.house.find(x=>x.name==='Berlin Mango');
+ assert.equal(p.productId,'eb082b9d-1d25-4227-a64a-b43d04c014c5');assert.equal(p.price,1590);assert.equal(p.category,'Drinks sem álcool');
+ assert.equal(p.note,'Manga, limão, leite condensado e gelo. Sem álcool.');assert.match(p.preparationNote,/meia-lua de limão.*hortelã/);
+ assert(availability(p,db,true).ok);assert.equal(photoFileMap[p.name],'./assets/menu/mango-tropical.png');
+ assert.notEqual(p.productId,berlin.productId);assert.equal(berlin.price,2390);assert.match(berlin.note,/Vodka Absolut/);
+ assert.equal(photoFileMap[berlin.name],'./assets/menu/berlin-mango.png');
 });

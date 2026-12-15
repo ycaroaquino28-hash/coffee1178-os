@@ -34,6 +34,7 @@ const facts={
 };
 const note=(fact,source,pair)=>({curiosity:facts[fact],source,pairWith:[pair]});
 export const helpEditorial={
+ 'eb082b9d-1d25-4227-a64a-b43d04c014c5':note('citrus','https://www.britannica.com/plant/citrus',potatoes),
  '0f4b73f3-55d2-415b-9de8-0074c9fca3d1':note('tonic','https://www.britannica.com/science/quinine',brownie),
  '2fca5724-f3bf-429e-9cf4-7639b49cafd4':note('citrus','https://www.britannica.com/plant/citrus',potatoes),
  'b30b6058-a9bc-4a3b-9d04-d39228c139b7':note('empada','https://www.kingarthurbaking.com/recipes/all-butter-pie-crust-recipe',coffee),
